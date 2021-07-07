@@ -398,6 +398,29 @@ python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin 
                                    --embedding word --remove_embedding_layernorm --encoder bilstm
 ```
 
+We can use *--crf_target* to denote to use CRF in sequence labeling downstream task. Notice that *--crf_target* doesn't support multi-GPU mode:
+```
+CUDA_VISIBLE_DEVICES=0 python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin-500000 \
+                                                   --vocab_path models/google_zh_vocab.txt \
+                                                   --config_path models/birnn_config.json \
+                                                   --train_path datasets/msra_ner/train.tsv \
+                                                   --dev_path datasets/msra_ner/dev.tsv \
+                                                   --test_path datasets/msra_ner/test.tsv \
+                                                   --label2id_path datasets/msra_ner/label2id.json \
+                                                   --epochs_num 5  --batch_size 16  --learning_rate 5e-4 \
+                                                   --embedding word --remove_embedding_layernorm \
+                                                   --encoder bilstm --crf_target
+
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin \
+                                                          --vocab_path models/google_zh_vocab.txt \
+                                                          --config_path models/birnn_config.json \
+                                                          --test_path datasets/msra_ner/test_nolabel.tsv \
+                                                          --prediction_path datasets/msra_ner/prediction.tsv \
+                                                          --label2id_path datasets/msra_ner/label2id.json \
+                                                          --embedding word --remove_embedding_layernorm \
+                                                          --encoder bilstm --crf_target
+```
+
 ## Machine reading comprehension
 run_cmrc.py adds one feedforward layer upon encoder layer.
 ```
