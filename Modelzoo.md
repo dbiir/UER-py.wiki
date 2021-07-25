@@ -172,6 +172,7 @@ python3 preprocess.py --corpus_path corpora/book_review.txt \
                       --dynamic_masking --target t5
 
 python3 pretrain.py --dataset_path dataset.pt \
+                    --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin \
                     --vocab_path models/google_zh_with_sentinel_vocab.txt \
                     --config_path models/t5/small_config.json \
                     --output_model_path models/book_review_t5_model.bin \
@@ -185,7 +186,7 @@ python3 pretrain.py --dataset_path dataset.pt \
 ```
 or use it on downstream classification dataset：
 ```
-python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin-250000 \
+python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin \
                                   --vocab_path models/google_zh_with_sentinel_vocab.txt \
                                   --config_path models/t5/small_config.json \
                                   --train_path datasets/tnews_text2text/train.tsv \
