@@ -184,7 +184,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer \
                     --target t5 --tie_weights
 ```
-or use it on downstream classification dataset：
+or use it on downstream dataset：
 ```
 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin \
                                   --vocab_path models/google_zh_with_sentinel_vocab.txt \
