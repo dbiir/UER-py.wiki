@@ -183,6 +183,26 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer \
                     --target t5 --tie_weights
 ```
+or use it on downstream classification dataset：
+```
+python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin-250000 \
+                                  --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                                  --config_path models/t5/small_config.json \
+                                  --train_path datasets/tnews_text2text/train.tsv \
+                                  --dev_path datasets/tnews_text2text/dev.tsv \
+                                  --seq_length 128 --tgt_seq_length 8 --batch_size 32 --epochs 3 --report_steps 100 \
+                                  --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word  \
+                                  --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+
+python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
+                                         --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                                         --config_path models/t5/small_config.json \
+                                         --test_path datasets/tnews_text2text/test_nolabel.tsv \
+                                         --prediction_path datasets/tnews_text2text/prediction.tsv \
+                                         --seq_length 128 --tgt_seq_length 8 --batch_size 32 \
+                                         --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word \
+                                         --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+```
 
 ## Fine-tuned Chinese RoBERTa Weights
 This is the set of fine-tuned Chinese RoBERTa weights. All of them use *models/bert/base_config.json* configuration file.
