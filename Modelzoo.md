@@ -191,7 +191,7 @@ python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall
                                   --config_path models/t5/small_config.json \
                                   --train_path datasets/tnews_text2text/train.tsv \
                                   --dev_path datasets/tnews_text2text/dev.tsv \
-                                  --seq_length 128 --tgt_seq_length 8 --batch_size 32 --epochs 3 --report_steps 100 \
+                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --batch_size 32 --epochs 3 \
                                   --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word  \
                                   --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
 
@@ -204,6 +204,7 @@ python3 inference/run_text2text_infer.py --load_model_path models/finetuned_mode
                                          --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word \
                                          --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
 ```
+Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/sSMLD4Mf).
 
 ## Fine-tuned Chinese RoBERTa Weights
 This is the set of fine-tuned Chinese RoBERTa weights. All of them use *models/bert/base_config.json* configuration file.
