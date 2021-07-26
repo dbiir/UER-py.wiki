@@ -558,3 +558,28 @@ python3  inference/run_c3_infer.py --load_model_path models/finetuned_model.bin 
                                    --factorized_embedding_parameterization --parameter_sharing \
                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
 ```
+
+## Fine-tuning in a text2text manner
+T5 proposes to use seq2seq model to unify NLU and NLG tasks. run_text2text.py loads a seq2seq model and finetune the model in a text2text manner, i.e.  the input and output are always text strings. The example of using *run_text2text.py* for tnews task:
+```
+python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin \
+                                  --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                                  --config_path models/t5/small_config.json \
+                                  --train_path datasets/tnews_text2text/train.tsv \
+                                  --dev_path datasets/tnews_text2text/dev.tsv \
+                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --batch_size 32 --epochs 3 \
+                                  --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word  \
+                                  --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+```
+We download the pre-trained T5 model and finetune upon it. Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/sSMLD4Mf).
+The example of doing inference:
+```
+python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
+                                         --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                                         --config_path models/t5/small_config.json \
+                                         --test_path datasets/tnews_text2text/test_nolabel.tsv \
+                                         --prediction_path datasets/tnews_text2text/prediction.tsv \
+                                         --seq_length 128 --tgt_seq_length 8 --batch_size 32 \
+                                         --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word \
+                                         --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+```
