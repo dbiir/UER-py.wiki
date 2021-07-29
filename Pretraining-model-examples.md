@@ -188,11 +188,11 @@ The corpus format of ELMo is identical with GPT-2. We can pre-train ELMo through
 ### T5
 T5 proposes to use seq2seq model to unify NLU and NLG tasks. With extensive experiments, T5 recommend to use encoder-decoder architecture and BERT-style objective function (the model predicts the masked words). The example of using T5 for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 128 \
                       --dynamic_masking --target t5
 
-python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
+python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                     --config_path models/t5/small_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
@@ -207,11 +207,11 @@ The corpus format of T5 is identical with GPT-2. *--relative_position_embedding*
 ### T5-v1_1
 T5-v1_1 includes several improvements compared to the original T5 model. The example of using T5-v1_1 for pre-training:
 ```
-python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 128 \
                       --dynamic_masking --target t5
 
-python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
+python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                     --config_path models/t5-v1_1/small_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
