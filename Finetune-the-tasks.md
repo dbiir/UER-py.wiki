@@ -32,7 +32,10 @@ usage: run_classifier.py [-h] [--pretrained_model_path PRETRAINED_MODEL_PATH]
                          [--report_steps REPORT_STEPS] [--seed SEED]
                          [--pooling {mean,max,first,last}]
                          [--tokenizer {bert,char,space}] [--soft_targets]
-                         [--soft_alpha SOFT_ALPHA]
+                         [--soft_alpha SOFT_ALPHA] [--use_adv]
+                         [--adv_type {fgm,pgd}] [--fgm_epsilon FGM_EPSILON]
+                         [--pgd_k PGD_K] [--pgd_epsilon PGD_EPSILON]
+                         [--pgd_alpha PGD_ALPHA]
 ```
 The example of using *run_classifier.py*：
 ```
@@ -235,6 +238,18 @@ python3 finetune/run_classifier.py --pretrained_model_path mixed_corpus_bert_tin
 *--soft_targets* denotes that the model uses logits (soft label) for training. Mean-squared-error (MSE) is used as loss function. <br>
 *--soft_alpha* specifies the weight of the soft label loss. The loss function is weighted average of cross-entropy loss (for hard label) and mean-squared-error loss (for soft label).
 
+UER-py supports adversarial training methods. <br>
+The example of using adversarial training on *run_classifier.py*：
+```
+python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                                   --train_path datasets/douban_book_review/train.tsv \
+                                   --dev_path datasets/douban_book_review/dev.tsv \
+                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --epochs_num 3 --batch_size 64 \
+                                   --embedding word_pos_seg --encoder transformer --mask fully_visible \
+                                   --use_adv --adv_type fgm
+```
+
 ## Document-based question answering
 *run_dbqa.py* uses the same network architecture with *run_classifier.py* .
 ```
@@ -263,7 +278,10 @@ usage: run_dbqa.py [-h] [--pretrained_model_path PRETRAINED_MODEL_PATH]
                    [--report_steps REPORT_STEPS] [--seed SEED]
                    [--pooling {mean,max,first,last}]
                    [--tokenizer {bert,char,space}] [--soft_targets]
-                   [--soft_alpha SOFT_ALPHA]
+                   [--soft_alpha SOFT_ALPHA] [--use_adv]
+                   [--adv_type {fgm,pgd}] [--fgm_epsilon FGM_EPSILON]
+                   [--pgd_k PGD_K] [--pgd_epsilon PGD_EPSILON]
+                   [--pgd_alpha PGD_ALPHA]
 ```
 The document-based question answering (DBQA) can be converted to classification task. Column text_a contains question and column text_b contains sentence which may has answer.
 The example of using *run_dbqa.py*:
@@ -306,6 +324,17 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --prediction_path datasets/nlpcc-dbqa/prediction.tsv --labels_num 2 \
                                           --factorized_embedding_parameterization --parameter_sharing \
                                           --embedding word_pos_seg --encoder transformer --mask fully_visible
+```
+The example of using adversarial training on *run_dbqa.py*：
+```
+python3 finetune/run_dbqa.py --pretrained_model_path models/google_zh_model.bin \
+                             --vocab_path models/google_zh_vocab.txt \
+                             --train_path datasets/nlpcc-dbqa/train.tsv \
+                             --dev_path datasets/nlpcc-dbqa/dev.tsv \
+                             --test datasets/nlpcc-dbqa/test.tsv \
+                             --epochs_num 3 --batch_size 64 \
+                             --embedding word_pos_seg --encoder transformer --mask fully_visible \
+                             --use_adv --adv_type fgm
 ```
 
 ## Sequence labeling
@@ -514,7 +543,10 @@ usage: run_c3.py [-h] [--pretrained_model_path PRETRAINED_MODEL_PATH]
                  [--dropout DROPOUT] [--epochs_num EPOCHS_NUM]
                  [--report_steps REPORT_STEPS] [--seed SEED]
                  [--max_choices_num MAX_CHOICES_NUM]
-                 [--tokenizer {bert,char,space}]
+                 [--tokenizer {bert,char,space}] [--use_adv]
+                 [--adv_type {fgm,pgd}] [--fgm_epsilon FGM_EPSILON]
+                 [--pgd_k PGD_K] [--pgd_epsilon PGD_EPSILON]
+                 [--pgd_alpha PGD_ALPHA]
 ```
 The example of using *run_c3.py* for multiple choice task:
 ```
@@ -557,6 +589,14 @@ python3  inference/run_c3_infer.py --load_model_path models/finetuned_model.bin 
                                    --max_choices_num 4 --seq_length 512 \
                                    --factorized_embedding_parameterization --parameter_sharing \
                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
+```
+The example of using adversarial training on *run_c3.py*：
+```
+python3 finetune/run_c3.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                           --train_path datasets/c3/train.json --dev_path datasets/c3/dev.json \
+                           --epochs_num 8 --batch_size 8 --seq_length 512 --max_choices_num 4 \
+                           --embedding word_pos_seg --encoder transformer --mask fully_visible \
+                             --use_adv --adv_type fgm
 ```
 
 ## Fine-tuning in a text2text manner
