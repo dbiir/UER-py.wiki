@@ -579,6 +579,64 @@ python3  inference/run_c3_infer.py --load_model_path models/finetuned_model.bin 
                                    --factorized_embedding_parameterization --parameter_sharing \
                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
 ```
+## IDiom Cloze
+ChID is a Chinese idiom cloze for cloze test. Given the context and alternative idioms, one need to fill in the appropriate idioms in the text.
+
+```
+usage: run_chid.py [-h] [--pretrained_model_path PRETRAINED_MODEL_PATH]
+                   [--output_model_path OUTPUT_MODEL_PATH]
+                   [--vocab_path VOCAB_PATH] [--spm_model_path SPM_MODEL_PATH]
+                   --train_path TRAIN_PATH --dev_path DEV_PATH
+                   [--test_path TEST_PATH] [--config_path CONFIG_PATH]
+                   [--embedding {patch_pos,patch,vil,bistream,tristream,word,word_pos,word_pos_seg,word_sinusoidalpos}]
+                   [--max_seq_length MAX_SEQ_LENGTH]
+                   [--relative_position_embedding]
+                   [--relative_attention_buckets_num RELATIVE_ATTENTION_BUCKETS_NUM]
+                   [--remove_embedding_layernorm] [--remove_attention_scale]
+                   [--encoder {transformer,bistream,tristream,rnn,lstm,gru,birnn,bilstm,bigru,gatedcnn}]
+                   [--mask {fully_visible,causal,causal_with_prefix}]
+                   [--layernorm_positioning {pre,post}]
+                   [--feed_forward {dense,gated}] [--remove_transformer_bias]
+                   [--layernorm {normal,t5}] [--bidirectional]
+                   [--factorized_embedding_parameterization]
+                   [--parameter_sharing] [--has_residual_attention]
+                   [--image_height IMAGE_HEIGHT] [--image_width IMAGE_WIDTH]
+                   [--patch_size PATCH_SIZE] [--num_channels NUM_CHANNELS]
+                   [--learning_rate LEARNING_RATE] [--warmup WARMUP] [--fp16]
+                   [--fp16_opt_level {O0,O1,O2,O3}]
+                   [--optimizer {adamw,adafactor}]
+                   [--scheduler {linear,cosine,cosine_with_restarts,polynomial,constant,constant_with_warmup}]
+                   [--batch_size BATCH_SIZE] [--seq_length SEQ_LENGTH]
+                   [--dropout DROPOUT] [--epochs_num EPOCHS_NUM]
+                   [--report_steps REPORT_STEPS] [--seed SEED]
+                   --train_answer_path TRAIN_ANSWER_PATH --dev_answer_path
+                   DEV_ANSWER_PATH [--max_choices_num MAX_CHOICES_NUM]
+```
+
+The example of using *run_chid.py* for idiom cloze task:
+
+```
+
+python3 run_chid.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                    --train_path datasets/chid/train.json \
+                    --train_answer_path datasets/chid/train_answer.json \
+                    --dev_path datasets/chid/dev.json \
+                    --dev_answer_path datasets/chid/dev_answer.json \
+                    --seq_length 64 --max_choices_num 10 --batch_size 24 \
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible
+```
+
+The example of doing inference:
+
+```
+python3 inference/run_chid_infer.py --load_model_path models/finetuned_model.bin \
+                                    --vocab_path models/google_zh_vocab.txt \
+                                    --test_path  datasets/chid/test.json \
+                                    --prediction_path datasets/chid/prediction.json \
+                                    --seq_length 64 --max_choices_num 10 \
+                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
+```
+
 
 ## Fine-tuning in a text2text manner
 T5 proposes to use seq2seq model to unify NLU and NLG tasks. run_text2text.py loads a seq2seq model and finetune the model in a text2text manner, i.e.  the input and output are always text strings. The example of using *run_text2text.py* for tnews task:
