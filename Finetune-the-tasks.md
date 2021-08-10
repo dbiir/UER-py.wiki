@@ -431,6 +431,7 @@ python3  inference/run_c3_infer.py --load_model_path models/finetuned_model.bin 
                                    --factorized_embedding_parameterization --parameter_sharing \
                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
 ```
+
 ## IDiom Cloze
 ChID is a Chinese idiom cloze for cloze test. Given the context and alternative idioms, one need to fill in the appropriate idioms in the text.
 The example of using *run_chid.py* for idiom cloze task:
