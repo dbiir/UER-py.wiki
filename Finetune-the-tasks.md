@@ -448,7 +448,7 @@ The example of doing inference:
 ```
 python3 inference/run_chid_infer.py --load_model_path models/finetuned_model.bin \
                                     --vocab_path models/google_zh_vocab.txt \
-                                    --test_path  datasets/chid/test.json \
+                                    --test_path datasets/chid/test.json \
                                     --prediction_path datasets/chid/prediction.json \
                                     --seq_length 64 --max_choices_num 10 \
                                     --embedding word_pos_seg --encoder transformer --mask fully_visible
