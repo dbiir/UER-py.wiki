@@ -220,8 +220,8 @@ UER-py supports to finetune siamese network on classification dataset. The two n
 python3 finetune/run_classifier_siamese.py --pretrained_model_path models/google_zh_model.bin \
                                            --vocab_path models/google_zh_vocab.txt \
                                            --config_path models/sbert/base_config.json \
-                                           --train_path datasets/ChineseTextualInference/train.tsv
-                                           --dev_path datasets/ChineseTextualInference/dev.tsv
+                                           --train_path datasets/ChineseTextualInference/train.tsv \
+                                           --dev_path datasets/ChineseTextualInference/dev.tsv \
                                            --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_siamese_infer.py --load_model_path models/finetuned_model.bin \
