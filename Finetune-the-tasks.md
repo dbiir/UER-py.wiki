@@ -215,6 +215,23 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_mode
                                    --use_adv --adv_type fgm
 ```
 
+UER-py supports to finetune siamese network on classification dataset. The two networks process two pieces of text respectively and their outputs are put together to predict the label of text pair. The example of using Transformer encoder for classification on [ChineseTextualInference](https://share.weiyun.com/2l7SiC2L) dataset:
+```
+python3 finetune/run_classifier_siamese.py --pretrained_model_path models/google_zh_model.bin \
+                                           --vocab_path models/google_zh_vocab.txt \
+                                           --config_path models/sbert/base_config.json \
+                                           --train_path datasets/ChineseTextualInference/train.tsv
+                                           --dev_path datasets/ChineseTextualInference/dev.tsv
+                                           --epochs_num 3 --batch_size 32
+
+python3 inference/run_classifier_siamese_infer.py --load_model_path models/finetuned_model.bin \
+                                                  --vocab_path models/google_zh_vocab.txt \
+                                                  --config_path models/sbert/base_config.json \
+                                                  --test_path datasets/ChineseTextualInference/dev.tsv \
+                                                  --prediction_path datasets/ChineseTextualInference/prediction.tsv \
+                                                  --labels_num 3
+```
+
 ## Document-based question answering
 *run_dbqa.py* uses the same network architecture with *run_classifier.py* .
 The document-based question answering (DBQA) can be converted to classification task. Column text_a contains question and column text_b contains sentence which may has answer.
