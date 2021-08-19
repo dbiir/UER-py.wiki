@@ -231,6 +231,21 @@ python3 inference/run_classifier_siamese_infer.py --load_model_path models/finet
                                                   --prediction_path datasets/ChineseTextualInference/prediction.tsv \
                                                   --labels_num 3
 ```
+The example of using LSTM encoder for classification on ChineseTextualInference dataset:
+```
+python3 finetune/run_classifier_siamese.py --vocab_path models/google_zh_vocab.txt \
+                                           --config_path models/sbert/lstm_config.json \
+                                           --train_path datasets/ChineseTextualInference/train.tsv \
+                                           --dev_path datasets/ChineseTextualInference/dev.tsv \
+                                           --learning_rate 1e-4 --epochs_num 3 --batch_size 32
+
+python3 inference/run_classifier_siamese_infer.py --load_model_path models/finetuned_model.bin \
+                                                  --vocab_path models/google_zh_vocab.txt \
+                                                  --config_path models/sbert/lstm_config.json \
+                                                  --test_path datasets/ChineseTextualInference/dev.tsv \
+                                                  --prediction_path datasets/ChineseTextualInference/prediction.tsv \
+                                                  --labels_num 3
+```
 
 ## Document-based question answering
 *run_dbqa.py* uses the same network architecture with *run_classifier.py* .
