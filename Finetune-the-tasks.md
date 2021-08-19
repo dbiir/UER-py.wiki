@@ -215,7 +215,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_mode
                                    --use_adv --adv_type fgm
 ```
 
-UER-py supports to finetune siamese network on classification dataset. The two networks process two pieces of text respectively and their outputs are put together to predict the label of text pair. The example of using Transformer encoder for classification on [ChineseTextualInference](https://share.weiyun.com/6wC1kbcq) dataset:
+UER-py supports to finetune siamese network on classification dataset. The two networks process two pieces of text respectively and their outputs are put together to predict the label of text pair. The example of using siamese network with Transformer encoder on [ChineseTextualInference](https://share.weiyun.com/6wC1kbcq) dataset:
 ```
 python3 finetune/run_classifier_siamese.py --pretrained_model_path models/google_zh_model.bin \
                                            --vocab_path models/google_zh_vocab.txt \
@@ -231,7 +231,7 @@ python3 inference/run_classifier_siamese_infer.py --load_model_path models/finet
                                                   --prediction_path datasets/ChineseTextualInference/prediction.tsv \
                                                   --labels_num 3
 ```
-The example of using LSTM encoder for classification on ChineseTextualInference dataset:
+The example of using siamese network with LSTM encoder on ChineseTextualInference dataset:
 ```
 python3 finetune/run_classifier_siamese.py --vocab_path models/google_zh_vocab.txt \
                                            --config_path models/sbert/lstm_config.json \
