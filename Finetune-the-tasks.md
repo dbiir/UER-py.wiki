@@ -510,3 +510,25 @@ python3 inference/run_text2text_infer.py --load_model_path models/finetuned_mode
                                          --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word \
                                          --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
 ```
+
+## SimCSE
+SimCSE proposes to use dropout to construct positive sample for contrastive learning. The example of using *run_simcse.py* for unsupervised representation learning:
+```
+python3 finetune/run_simcse.py --pretrained_model_path models/google_zh_model.bin
+                               --vocab_path models/google_zh_vocab.txt
+                               --config_path models/bert/base_config.json
+                               --train_path datasets/Chinses-STS-B/train_unsup.tsv
+                               --dev_path datasets/Chinses-STS-B/dev.tsv
+                               --seq_length 64 --learning_rate 1e-5 --batch_size 64 --epochs_num 1
+                               --pooling first --temperature 0.05
+```
+We download the pre-trained BERT model and finetune upon it. Users can download Chinese-STS-B dataset from [here](https://share.weiyun.com/xxMN4oZI). The train set consists of unsupervised text (*--train_path datasets/Chinses-STS-B/train_unsup.tsv*), The development set contains sentence pair and similarity score (*--dev_path datasets/Chinses-STS-B/dev.tsv*).
+The example of extracting features with the model finetuned by SimCSE: 
+```
+python3 scripts/extract_features.py --load_model_path models/finetuned_model.bin
+                                    --vocab_path models/google_zh_vocab.txt
+                                    --config_path models/bert/base_config.json
+                                    --test_path datasets/tencent_profile.txt
+                                    --prediction_path features.pt
+                                    --pooling first
+```
