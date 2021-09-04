@@ -522,7 +522,7 @@ python3 finetune/run_simcse.py --pretrained_model_path models/google_zh_model.bi
                                --seq_length 64 --learning_rate 1e-5 --batch_size 64 --epochs_num 1
                                --pooling first --temperature 0.05
 ```
-We download the pre-trained BERT model and finetune upon it. Users can download Chinese-STS-B dataset from [here](https://share.weiyun.com/xxMN4oZI). The train set consists of unsupervised text (*--train_path datasets/Chinses-STS-B/train_unsup.tsv*), The development set contains sentence pair and similarity score (*--dev_path datasets/Chinses-STS-B/dev.tsv*).
+We download the pre-trained BERT model and finetune upon it. Users can download Chinese-STS-B dataset from [here](https://share.weiyun.com/xxMN4oZI). The train set consists of unsupervised sentence (*--train_path datasets/Chinses-STS-B/train_unsup.tsv*). The development set contains sentence pair and similarity score (*--dev_path datasets/Chinses-STS-B/dev.tsv*).
 The example of extracting features with the model finetuned by SimCSE: 
 ```
 python3 scripts/extract_features.py --load_model_path models/finetuned_model.bin
