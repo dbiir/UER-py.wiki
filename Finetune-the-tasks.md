@@ -517,8 +517,8 @@ SimCSE proposes to use dropout to construct positive sample for contrastive lear
 python3 finetune/run_simcse.py --pretrained_model_path models/google_zh_model.bin
                                --vocab_path models/google_zh_vocab.txt
                                --config_path models/bert/base_config.json
-                               --train_path datasets/Chinses-STS-B/train_unsup.tsv
-                               --dev_path datasets/Chinses-STS-B/dev.tsv
+                               --train_path datasets/Chinese-STS-B/train_unsup.tsv
+                               --dev_path datasets/Chinese-STS-B/dev.tsv
                                --seq_length 64 --learning_rate 1e-5 --batch_size 64 --epochs_num 1
                                --pooling first --temperature 0.05
 ```
