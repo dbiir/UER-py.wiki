@@ -494,7 +494,7 @@ python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall
                                   --config_path models/t5/small_config.json \
                                   --train_path datasets/tnews_text2text/train.tsv \
                                   --dev_path datasets/tnews_text2text/dev.tsv \
-                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --batch_size 32 --epochs 3 \
+                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --batch_size 32 --epochs_num 3 \
                                   --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word  \
                                   --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
 ```
