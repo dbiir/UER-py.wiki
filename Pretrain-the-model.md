@@ -191,8 +191,8 @@ The following steps show an example of doing incremental pre-training upon *wiki
 Suppose that the training corpus is *corpora/book_review.txt* . First we do segmentation and obtain *book_review_seg.txt* . *book_review_seg.txt* is of MLM target format and words are separated by space. Then we build vocabulary upon the corpus:
 ```
 python3 scripts/build_vocab.py --corpus_path corpora/book_review_seg.txt \
-                               --vocab_path models/book_review_word_vocab.txt \
-                               --tokenizer space \
+                               --output_path models/book_review_word_vocab.txt \
+                               --delimiter space \
                                --min_count 50
 ```
 Then we adapt the pre-trained model *wiki_bert_word_model.bin* . Embedding layer and output layer before softmax are adapted according to the difference between the old vocabulary and the new vocabulary. The embedding of new word is randomly initialized. The adapted model is compatible with the new vocabulary:
