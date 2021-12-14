@@ -438,8 +438,8 @@ In most cases, we use *--vocab_path models/google_zh_vocab.txt* and *--tokenizer
 *--tokenizer bert* is based on character when processing Chinese. To pre-train word-based model and fine-tine it, we firstly do word segmentation on corpus and words are separated by spaces. Then we build vocabulary based on the corpus:
 ```
 python3 scripts/build_vocab.py --corpus_path corpora/book_review_seg.txt \
-                               --vocab_path models/book_review_word_vocab.txt \
-                               --tokenizer space --workers_num 8 --min_count 5 
+                               --output_path models/book_review_word_vocab.txt \
+                               --delimiter space --workers_num 8 --min_count 5 
 ```
 *--tokenizer space* is used in pre-process and pre-training stages since spaces are used to separate words. The examples of pre-process and pre-train word-based model:
 ```
