@@ -79,7 +79,7 @@ python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 *--dup_factor* specifies the number of times to duplicate the input data (with different masks). The default value is 5 . <br>
@@ -93,7 +93,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --span_masking --span_geo_prob 0.3 --span_max_length 5 \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 
@@ -112,7 +112,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --vocab_path models/google_zh_vocab.txt \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 *--whole_word_masking* denotes that whole word masking is used. <br>
@@ -129,7 +129,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --whole_word_masking \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 BERT-WMM implemented in UER is only applicable to Chinese. [jieba](https://github.com/fxsjy/jieba) is used as word segmentation tool (see *uer/utils/data.py*):
