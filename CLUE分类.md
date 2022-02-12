@@ -1,4 +1,4 @@
-以下是[CLUE分类任务](https://www.cluebenchmarks.com/classification.html)解决方案的简要介绍。 我们提交了两个结果， *UER* 和 *UER-ensemble* ， *UER* 的结果基于[ *mixed_corpus_bert_large_model.bin* ](https://share.weiyun.com/5G90sMJ) 预训练权重； *UER-ensemble* 的结果基于大量模型的集成。本节主要关注单模型。关于模型集成的更多详细信息，请参见[这里](https://github.com/dbiir/UER-py/wiki/SMP2020-EWECT)。
+以下是[CLUE分类任务](https://www.cluebenchmarks.com/classification.html)解决方案的简要介绍。本章节主要关注单模型。关于模型集成的更多详细信息，请参见[这里](tps://github.com/dbiir/UER-py/wiki/SMP2020微博情绪分类技术评测)。
 
 ### AFQMC
 首先做多任务学习，选择LCQMC和XNLI作为辅助任务：
@@ -8,8 +8,7 @@ python3 finetune/run_classifier_mt.py --pretrained_model_path models/mixed_corpu
                                       --config_path models/bert/large_config.json \
                                       --dataset_path_list datasets/afqmc/ datasets/lcqmc/ datasets/xnli/ \
                                       --output_model_path models/afqmc_multitask_classifier_model.bin \
-                                      --epochs_num 1 --batch_size 64 \
-                                      --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                      --epochs_num 1 --batch_size 64
 ```
 之后加载 *afqmc_multitask_classifier_model.bin* 在AFQMC上微调：
 ```
@@ -19,8 +18,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/afqmc_multitas
                                    --train_path datasets/afqmc/train.tsv \
                                    --dev_path datasets/afqmc/dev.tsv \
                                    --output_model_path models/afqmc_classifier_model.bin \
-                                   --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32
 ```
 最后用 *afqmc_classifier_model.bin* 做预测：
 ```
@@ -29,8 +27,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/afqmc_classif
                                           --config_path models/bert/large_config.json \
                                           --test_path datasets/afqmc/test_nolabel.tsv \
                                           --prediction_path datasets/afqmc/prediction.tsv \
-                                          --labels_num 2 --seq_length 128 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --seq_length 128 --labels_num 2
 ```
 
 ### CMNLI
@@ -41,8 +38,7 @@ python3 finetune/run_classifier_mt.py --pretrained_model_path models/mixed_corpu
                                       --config_path models/bert/large_config.json \
                                       --dataset_path_list datasets/cmnli/ datasets/xnli/ \
                                       --output_model_path models/cmnli_multitask_classifier_model.bin \
-                                      --epochs_num 1 --batch_size 64 \
-                                      --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                      --epochs_num 1 --batch_size 64
 ```
 之后加载 *cmnli_multitask_classifier_model.bin* 在CMNLI上微调：
 ```
@@ -52,8 +48,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cmnli_multitas
                                    --train_path datasets/cmnli/train.tsv \
                                    --dev_path datasets/cmnli/dev.tsv \
                                    --output_model_path models/cmnli_classifier_model.bin \
-                                   --epochs_num 1 --batch_size 64 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 1 --batch_size 64
 ```
 最后用 *cmnli_classifier_model.bin* 做预测:
 ```
@@ -62,8 +57,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/cmnli_classif
                                           --config_path models/bert/large_config.json \
                                           --test_path datasets/cmnli/test_nolabel.tsv \
                                           --prediction_path datasets/cmnli/prediction.tsv \
-                                          --labels_num 3 --seq_length 128 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --seq_length 128 --labels_num 3
 ```
 
 ### IFLYTEK
@@ -75,16 +69,14 @@ python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_b
                                    --train_path datasets/iflytek/train.tsv \
                                    --dev_path datasets/iflytek/dev.tsv \
                                    --output_model_path models/iflytek_classifier_model.bin \
-                                   --epochs_num 3 --batch_size 32 --seq_length 256 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32 --seq_length 256
 
 python3 inference/run_classifier_infer.py --load_model_path models/iflytek_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/large_config.json \
                                           --test_path datasets/iflytek/test_nolabel.tsv \
                                           --prediction_path datasets/iflytek/prediction.tsv \
-                                          --labels_num 119 --seq_length 256 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --seq_length 256 --labels_num 119
 ```
 
 ### CSL
@@ -97,69 +89,64 @@ python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_b
                                    --train_path datasets/csl/train.tsv \
                                    --dev_path datasets/csl/dev.tsv \
                                    --output_model_path models/csl_classifier_model.bin \
-                                   --epochs_num 3 --batch_size 32 --seq_length 384 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32 --seq_length 384
 
 python3 inference/run_classifier_infer.py --load_model_path models/csl_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/large_config.json \
                                           --test_path datasets/csl/test_nolabel.tsv \
                                           --prediction_path datasets/csl/prediction.tsv \
-                                          --labels_num 2 --seq_length 384 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --seq_length 384 --labels_num 2
 ```
 
 ### CLUEWSC2020：
 在CLUEWSC2020数据集上做微调和预测示例：
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
-                                   --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/bert/large_config.json \
-                                   --train_path datasets/cluewsc2020/train.tsv \
-                                   --dev_path datasets/cluewsc2020/dev.tsv \
-                                   --output_model_path models/cluewsc2020_classifier_model.bin \
-                                   --epochs_num 20 --batch_size 8 --learning_rate 5e-6 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                    --vocab_path models/google_zh_vocab.txt \
+                                    --config_path models/bert/large_config.json \
+                                    --train_path datasets/cluewsc2020/train.tsv \
+                                    --dev_path datasets/cluewsc2020/dev.tsv \
+                                    --output_model_path models/cluewsc2020_classifier_model.bin \
+                                    --learning_rate 5e-6 --epochs_num 20 --batch_size 8
 
 python3 inference/run_classifier_infer.py --load_model_path models/cluewsc2020_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/large_config.json \
                                           --test_path datasets/cluewsc2020/test_nolabel.tsv \
                                           --prediction_path datasets/cluewsc2020/prediction.tsv \
-                                          --labels_num 119 --seq_length 128 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --seq_length 128 --labels_num 2
 ```
-CLUEWSC2020的一个技巧是使用WSC的训练集（CLUEWSC2020的旧版本）作为训练样本。
+提升CLUEWSC2020效果的一个技巧是加入WSC（CLUEWSC2020的旧版本）的训练集作为训练样本。
 
 ### TNEWS
 在TNEWS数据集上做微调和预测示例：
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
-                                   --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/bert/large_config.json \
-                                   --train_path datasets/tnews/train.tsv \
-                                   --dev_path datasets/tnews/dev.tsv \
-                                   --output_model_path models/tnews_classifier_model.bin \
-                                   --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                    --vocab_path models/google_zh_vocab.txt \
+                                    --config_path models/bert/large_config.json \
+                                    --train_path datasets/tnews/train.tsv \
+                                    --dev_path datasets/tnews/dev.tsv \
+                                    --output_model_path models/tnews_classifier_model.bin \
+                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/tnews_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/large_config.json \
                                           --test_path datasets/tnews/test_nolabel.tsv \
                                           --prediction_path datasets/tnews/prediction.tsv \
-                                          --labels_num 15 --seq_length 128 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --seq_length 128 --labels_num 15
 ```
 
 ### OCNLI
 首先做多任务学习，选择XNLI和CMNLI作为辅助任务：
 ```
 python3 finetune/run_classifier_mt.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
-                                      --vocab_path models/google_zh_vocab.txt --config_path models/bert/large_config.json \
+                                      --vocab_path models/google_zh_vocab.txt \
+                                      --config_path models/bert/large_config.json \
                                       --dataset_path_list datasets/ocnli/ datasets/cmnli/ datasets/xnli/ \
                                       --output_model_path models/ocnli_multitask_classifier_model.bin \
-                                      --epochs_num 1 --batch_size 64 --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                      --epochs_num 1 --batch_size 64
 ```
 之后加载 *ocnli_multitask_classifier_model.bin* 在OCNLI上微调：
 ```
@@ -169,8 +156,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/ocnli_multitas
                                    --train_path datasets/ocnli/train.tsv \
                                    --dev_path datasets/ocnli/dev.tsv \
                                    --output_model_path models/ocnli_classifier_model.bin \
-                                   --epochs_num 1 --batch_size 64 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 1 --batch_size 64
 ```
 最后用 *ocnli_classifier_model.bin* 做预测:
 ```
@@ -179,6 +165,5 @@ python3 inference/run_classifier_infer.py --load_model_path models/ocnli_classif
                                           --config_path models/bert/large_config.json \
                                           --test_path datasets/ocnli/test_nolabel.tsv \
                                           --prediction_path datasets/ocnli/prediction.tsv \
-                                          --labels_num 3 --seq_length 128 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --seq_length 128 --labels_num 3
 ```
