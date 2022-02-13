@@ -2,49 +2,46 @@ SMP2020-EWECT consists of two tasks, usual task and virus task. We take usual ta
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/review_roberta_large_model.bin \
                                                                --vocab_path models/google_zh_vocab.txt \
-                                                               --output_model_path models/ewect_usual_classifier_model_0.bin \
                                                                --config_path models/bert/large_config.json \
+                                                               --output_model_path models/ewect_usual_classifier_model_0.bin \
                                                                --train_path datasets/smp2020-ewect/usual/train.tsv \
                                                                --train_features_path datasets/smp2020-ewect/usual/train_features_0.npy \
-                                                               --folds_num 5 --epochs_num 3 --batch_size 64 --seed 17 \
-                                                               --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                                               --epochs_num 3 --batch_size 64 --seed 17 --folds_num 5
 
 CUDA_VISIBLE_DEVICES=0,1,2,3 python3 finetune/run_classifier_cv.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
                                                                    --vocab_path models/google_zh_vocab.txt \
-                                                                   --output_model_path models/ewect_usual_classifier_model_1.bin \
                                                                    --config_path models/bert/large_config.json \
+                                                                   --output_model_path models/ewect_usual_classifier_model_1.bin \
                                                                    --train_path datasets/smp2020-ewect/usual/train.tsv \
                                                                    --train_features_path datasets/smp2020-ewect/usual/train_features_1.npy \
-                                                                   --folds_num 5 --epochs_num 3 --batch_size 64 --seq_length 160 \
-                                                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                                                   --epochs_num 3 --batch_size 64 --seq_length 160 --folds_num 5
 
 CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_path models/cluecorpussmall_gpt2_seq1024_model.bin-250000 \
                                                              --vocab_path models/google_zh_vocab.txt \
-                                                             --output_model_path models/ewect_usual_classifier_model_2.bin \
                                                              --config_path models/gpt2/config.json \
+                                                             --output_model_path models/ewect_usual_classifier_model_2.bin \
                                                              --train_path datasets/smp2020-ewect/usual/train.tsv \
                                                              --train_features_path datasets/smp2020-ewect/usual/train_features_2.npy \
-                                                             --folds_num 5 --epochs_num 3 --batch_size 32 --seq_length 100 \
-                                                             --embedding word_pos --remove_embedding_layernorm \
-                                                             --encoder transformer --mask causal --layernorm_position pre --pooling mean
+                                                             --epochs_num 3 --batch_size 32 --seq_length 100 --folds_num 5 \
+                                                             --pooling mean
 
 CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_path models/cluecorpussmall_elmo_model.bin-500000 \
-                                                             --vocab_path models/google_zh_vocab.txt \
                                                              --config_path models/birnn_config.json \
+                                                             --vocab_path models/google_zh_vocab.txt \
                                                              --output_model_path models/ewect_usual_classifier_model_3.bin \
                                                              --train_path datasets/smp2020-ewect/usual/train.tsv \
                                                              --train_features_path datasets/smp2020-ewect/usual/train_features_3.npy \
-                                                             --epochs_num 3 --batch_size 64 --learning_rate 5e-4 --folds_num 5 \
-                                                             --embedding word --remove_embedding_layernorm --encoder bilstm --pooling max
+                                                             --learning_rate 5e-4 --epochs_num 3 --batch_size 64 --folds_num 5 \
+                                                             --pooling max
 
 CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_path models/cluecorpussmall_gatedcnn_lm_model.bin-500000 \
-                                                             --vocab_path models/google_zh_vocab.txt \
                                                              --config_path models/gatedcnn_9_config.json \
+                                                             --vocab_path models/google_zh_vocab.txt \
                                                              --output_model_path models/ewect_usual_classifier_model_4.bin \
                                                              --train_path datasets/smp2020-ewect/usual/train.tsv \
                                                              --train_features_path datasets/smp2020-ewect/usual/train_features_4.npy \
-                                                             --epochs_num 3 --batch_size 64 --learning_rate 5e-5 --folds_num 5 \
-                                                             --embedding word --remove_embedding_layernorm --encoder gatedcnn --pooling mean
+                                                             --learning_rate 5e-5 --epochs_num 3 --batch_size 64 --folds_num 5 \
+                                                             --pooling mean
 ```
 *--output_model_path* specifies the path of fine-tuned classifier models. K classifier models are obtained in K-fold cross validation. These classifier models are then used for inference on development set to obtain features (*--test_features_path*) :
 ```
@@ -53,16 +50,14 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model
                                                                     --config_path models/bert/large_config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
                                                                     --test_features_path datasets/smp2020-ewect/usual/test_features_0.npy \
-                                                                    --folds_num 5 --labels_num 6 \
-                                                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                                                    --folds_num 5 --labels_num 6
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_1.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/large_config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
                                                                     --test_features_path datasets/smp2020-ewect/usual/test_features_1.npy \
-                                                                    --folds_num 5 --labels_num 6 --seq_length 160 \
-                                                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                                                    --folds_num 5 --labels_num 6 --seq_length 160
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_2.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
@@ -70,16 +65,15 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
                                                                     --test_features_path datasets/smp2020-ewect/usual/test_features_2.npy \
                                                                     --folds_num 5 --labels_num 6 --seq_length 100 \
-                                                                    --embedding word_pos --remove_embedding_layernorm \
-                                                                    --encoder transformer --mask causal --layernorm_position pre --pooling mean
+                                                                    --pooling mean
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_3.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/birnn_config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
                                                                     --test_features_path datasets/smp2020-ewect/usual/test_features_3.npy \
-                                                                     --folds_num 5 --labels_num 6 \
-                                                                    --embedding word --remove_embedding_layernorm --encoder bilstm --pooling max
+                                                                    --folds_num 5 --labels_num 6 \
+                                                                    --pooling max
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_4.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
@@ -87,7 +81,7 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
                                                                     --test_features_path datasets/smp2020-ewect/usual/test_features_4.npy \
                                                                     --folds_num 5 --labels_num 6 \
-                                                                    --embedding word --remove_embedding_layernorm --encoder gatedcnn --pooling mean
+                                                                    --pooling mean
 ```
 
 We then use the LightGBM to handle the features of train set and development set. To find the proper hyper-parameters for LightGBM, we exploit bayesian optimization and cross validation is used for evaluation:
