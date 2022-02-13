@@ -275,6 +275,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_mode
                                                                --folds_num 5 --epochs_num 3 --batch_size 32
 ```
 The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). Notice that *models/bert/large_config.json* configuration file is used.
+
 The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/hn7kp9bs) pre-trained model:
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/review_roberta_large_model.bin \
@@ -294,55 +295,52 @@ Sometimes large model does not converge. We need to try different random seeds b
 BERT is slow. It could be great if we can speed up the model and still achieve competitive performance. To achieve this goal, we select a 2-layers LSTM encoder to substitute 12-layers Transformer encoder. We firstly download [*cluecorpussmall_lstm_lm_model.bin*](https://share.weiyun.com/XFc4hcn6) for 2-layers LSTM encoder. The model is pre-trained on [CLUECorpusSmall](https://github.com/CLUEbenchmark/CLUECorpus2020) corpus for 500,000 steps:
 ```
 python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --seq_length 256 --target lm
+                      --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --output_model_path models/cluecorpussmall_lstm_lm_model.bin \
                     --config_path models/rnn_config.json \
+                    --output_model_path models/cluecorpussmall_lstm_lm_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 500000 --save_checkpoint_steps 100000 \
-                    --learning_rate 1e-3 --batch_size 64 \
-                    --embedding word --remove_embedding_layernorm --encoder lstm --target lm
+                    --learning_rate 1e-3 --batch_size 64
 ```
 Then we remove the training step suffix of pre-trained model and fine-tune it on downstream classification dataset:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_lstm_lm_model.bin \
-                                   --vocab_path models/google_zh_vocab.txt --config_path models/rnn_config.json \
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/rnn_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --learning_rate 1e-3 --batch_size 64 --epochs_num 5 \
-                                   --embedding word --remove_embedding_layernorm --encoder lstm --pooling mean
+                                   --learning_rate 1e-3 --epochs_num 5 --batch_size 64 \
+                                   --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/rnn_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
-                                          --labels_num 2 \
-                                          --embedding word --remove_embedding_layernorm --encoder lstm --pooling mean
+                                           --pooling mean --labels_num 2
 ```
 We can achieve over 84.6 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training can only achieve around 81 accuracy.
 <br>
 
-UER-py also includes many other pre-training models. <br>
-We download [*cluecorpussmall_elmo_model.bin*](https://share.weiyun.com/xezGTd86) for pre-trained ELMo model. The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
+UER-py also includes many other pre-training models. We download [*cluecorpussmall_elmo_model.bin*](https://share.weiyun.com/xezGTd86) for pre-trained ELMo model. The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
 ```
 python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --seq_length 256 --target bilm
+                      --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor bilm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --output_model_path models/cluecorpussmall_elmo_model.bin \
                     --config_path models/birnn_config.json \
+                    --output_model_path models/cluecorpussmall_elmo_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 500000 --save_checkpoint_steps 100000 \
-                    --learning_rate 5e-4 --batch_size 64 \
-                    --embedding word --remove_embedding_layernorm --encoder bilstm --target bilm
+                    --learning_rate 5e-4 --batch_size 64
 ```
 We remove the training step suffix of pre-trained model. Then we do further pre-training and fine-tune on Chnsenticorp sentiment classification dataset:
 ```
 python3 preprocess.py --corpus_path corpora/chnsenticorp.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --seq_length 192 --target bilm
+                      --dataset_path dataset.pt --processes_num 8 --seq_length 192 --data_processor bilm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --pretrained_model_path models/cluecorpussmall_elmo_model.bin \
@@ -350,8 +348,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/chnsenticorp_elmo_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 \
-                    --batch_size 64 --learning_rate 5e-4 \
-                    --embedding word --remove_embedding_layernorm --encoder bilstm --target bilm
+                    --learning_rate 5e-4 --batch_size 64
 
 mv models/chnsenticorp_elmo_model.bin-5000 models/chnsenticorp_elmo_model.bin
 
@@ -361,16 +358,15 @@ python3 finetune/run_classifier.py --pretrained_model_path models/chnsenticorp_e
                                    --train_path datasets/chnsenticorp/train.tsv \
                                    --dev_path datasets/chnsenticorp/dev.tsv \
                                    --test_path datasets/chnsenticorp/test.tsv \
-                                   --epochs_num 5  --batch_size 64 --seq_length 192 --learning_rate 5e-4 \
-                                   --embedding word --remove_embedding_layernorm --encoder bilstm --pooling max
+                                   --learning_rate 5e-4 --epochs_num 5 --batch_size 64 --seq_length 192 \
+                                   --pooling max
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/birnn_config.json \
                                           --test_path datasets/chnsenticorp/test_nolabel.tsv \
                                           --prediction_path datasets/chnsenticorp/prediction.tsv \
-                                          --labels_num 2 --seq_length 192 \
-                                          --embedding word --remove_embedding_layernorm --encoder bilstm --pooling max
+                                          --seq_length 192 --pooling max --labels_num 2
 ```
 *corpora/chnsenticorp.txt* is obtained from Chnsenticorp dataset and labels are removed.
 
@@ -382,29 +378,27 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --train_path datasets/chnsenticorp/train.tsv \
                                    --dev_path datasets/chnsenticorp/dev.tsv \
                                    --test_path datasets/chnsenticorp/test.tsv \
-                                   --epochs_num 5  --batch_size 64 --learning_rate 5e-5 \
-                                   --embedding word --remove_embedding_layernorm --encoder gatedcnn --pooling mean
+                                   --learning_rate 5e-5 --epochs_num 5 --batch_size 64 \
+                                   --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/gatedcnn_9_config.json \
                                           --test_path datasets/chnsenticorp/test_nolabel.tsv \
                                           --prediction_path datasets/chnsenticorp/prediction.tsv \
-                                          --labels_num 2 \
-                                          --embedding word --remove_embedding_layernorm --encoder gatedcnn --pooling mean
+                                          --pooling mean --labels_num 2
 ```
 Users can download *cluecorpussmall_gatedcnn_lm_model.bin* from [here](https://share.weiyun.com/VLe8O6kM). The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
 ```
 python3 preprocess.py --corpus_path corpora/cluecorpussmall.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --seq_length 256 --target lm
+                      --dataset_path dataset.pt --processes_num 8 --seq_length 256 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/gatedcnn_9_config.json \
                     --output_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 500000 --save_checkpoint_steps 100000 --report_steps 100 \
-                    --learning_rate 1e-4 --batch_size 64 \
-                    --embedding word --remove_embedding_layernorm --encoder gatedcnn --target lm
+                    --learning_rate 1e-4 --batch_size 64
 ```
 
 <br>
@@ -419,18 +413,15 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos --remove_embedding_layernorm \
-                                   --encoder transformer --mask causal --layernorm_positioning pre --pooling mean
+                                   --pooling mean
 ```
 The example of using GPT-2 to generate text:
 ```
-python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gpt2_seq1024_model.bin-250000 \
+python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gpt2_seq1024_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
+                               --config_path models/gpt2/config.json \
                                --test_path beginning.txt --prediction_path generated_text.txt \
-                               --config_path models/gpt2/config.json --seq_length 128 \
-                               --embedding word_pos --remove_embedding_layernorm \
-                               --encoder transformer --mask causal --layernorm_positioning pre \
-                               --target lm --tie_weights
+                               --seq_length 128
 ```
 Users can download *cluecorpussmall_gpt2_seq1024_model.bin* from [here](https://share.weiyun.com/0eAlQWRB).
 
@@ -438,20 +429,18 @@ The example of using [LSTM language model](https://share.weiyun.com/XFc4hcn6) to
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
+                               --config_path models/rnn_config.json \
                                --test_path beginning.txt --prediction_path generated_text.txt \
-                               --config_path models/rnn_config.json --seq_length 128 \
-                               --embedding word --remove_embedding_layernorm \
-                               --encoder lstm --target lm
+                               --seq_length 128
 ```
 
 The example of using [GatedCNN language model](https://share.weiyun.com/VLe8O6kM) to generate text:
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
+                               --config_path models/gatedcnn_9_config.json \
                                --test_path beginning.txt --prediction_path generated_text.txt \
-                               --config_path models/gatedcnn_9_config.json --seq_length 128 \
-                               --embedding word --remove_embedding_layernorm \
-                               --encoder gatedcnn --target lm
+                               --seq_length 128
 ```
 
 <br>
@@ -463,76 +452,81 @@ In most cases, we use *--vocab_path models/google_zh_vocab.txt* and *--tokenizer
 ```
 python3 scripts/build_vocab.py --corpus_path corpora/book_review_seg.txt \
                                --output_path models/book_review_word_vocab.txt \
-                               --delimiter space --workers_num 8 --min_count 5 
+                               --delimiter space --workers_num 8 --min_count 5
 ```
 *--tokenizer space* is used in pre-process and pre-training stages since spaces are used to separate words. The examples of pre-process and pre-train word-based model:
 ```
 python3 preprocess.py --corpus_path corpora/book_review_seg.txt \
                       --vocab_path models/book_review_word_vocab.txt --tokenizer space \
+                      --config_path models/bert/base_config.json \
                       --dataset_path book_review_word_dataset.pt \
-                      --processes_num 8 --seq_length 128 --dynamic_masking --target mlm
+                      --processes_num 8 --seq_length 128 --dynamic_masking --data_processor mlm
 
 python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --vocab_path models/book_review_word_vocab.txt  --tokenizer space \
+                    --config_path models/bert/base_config.json \
                     --output_model_path models/book_review_word_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --report_steps 500 \
                     --learning_rate 1e-4 --batch_size 64 \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --data_processor mlm --target mlm --tie_weights
 ```
-In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/text datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on *datasets/douban_book_review/* dataset to obtain *datasets/douban_book_review_seg/*:
+In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/text datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/douban_book_review/* folder and put them in *datasets/douban_book_review_seg/* folder:
 ```
 mv models/book_review_word_model.bin-5000 models/book_review_word_model.bin
 
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_word_model.bin \
                                    --vocab_path models/book_review_word_vocab.txt --tokenizer space \
+                                   --config_path models/bert/base_config.json \
                                    --train_path datasets/douban_book_review_seg/train.tsv \
                                    --dev_path datasets/douban_book_review_seg/dev.tsv \
                                    --test_path datasets/douban_book_review_seg/test.tsv \
-                                   --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/book_review_word_vocab.txt --tokenizer space \
+                                          --config_path models/bert/base_config.json \
                                           --test_path datasets/douban_book_review_seg/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review_seg/prediction.tsv \
-                                          --labels_num 2 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --labels_num 2
 ```
 
 The example of using SentencePiece:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt \
                       --spm_model_path models/cluecorpussmall_spm.model \
-                      --dataset_path book_review_word_sp_dataset.pt \
-                      --processes_num 8 --seq_length 128 --dynamic_masking --target mlm
+                      --dataset_path book_review_word_sentencepiece_dataset.pt \
+                      --processes_num 8 --seq_length 128 --dynamic_masking \
+                      --data_processor mlm
 
-python3 pretrain.py --dataset_path book_review_word_sp_dataset.pt \
+python3 pretrain.py --dataset_path book_review_word_sentencepiece_dataset.pt \
                     --spm_model_path models/cluecorpussmall_spm.model \
-                    --output_model_path models/book_review_word_sp_model.bin \
+                    --output_model_path models/book_review_word_sentencepiece_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --report_steps 500 \
                     --learning_rate 1e-4 --batch_size 64 \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
+                    --data_processor mlm --target mlm --tie_weights
 
-mv models/book_review_word_sp_model.bin-5000 models/book_review_word_sp_model.bin
+mv models/book_review_word_sentencepiece_model.bin-5000 models/book_review_word_sentencepiece_model.bin
 
-python3 finetune/run_classifier.py --pretrained_model_path models/book_review_word_sp_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/book_review_word_sentencepiece_model.bin \
                                    --spm_model_path models/cluecorpussmall_spm.model \
+                                   --config_path models/bert/base_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --spm_model_path models/cluecorpussmall_spm.model \
+                                          --config_path models/bert/base_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv --labels_num 2 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --labels_num 2
 ```
+The text is tokenized by the SentencePiece model trained on the CLUECorpusSmall corpus (*--spm_model_path models/cluecorpussmall_spm.model*).
 
 To use character-based tokenizer, one can use *--vocab_path models/google_zh_vocab.txt* and *--tokenizer char* to substitute *--spm_model_path models/cluecorpussmall_spm.model* and other options are the same as above.
-*--vocab_path models/google_zh_vocab.txt* can be used since it is also character-based for Chinese.
+*models/google_zh_vocab.txt* can be used since it is based on character for Chinese.
 
-More details can be found in [Tokenization and vocabulary](https://github.com/dbiir/UER-py/wiki/https://github.com/dbiir/UER-py/wiki/Tokenization-and-vocabulary)
+More details can be found in [Tokenization and vocabulary](https://github.com/dbiir/UER-py/wiki/https://github.com/dbiir/UER-py/wiki/Tokenization-and-vocabulary).
