@@ -1,5 +1,5 @@
 ## Pre-training and text classification with BERT
-This section uses several commonly-used examples to demonstrate how to use UER-py. More details are discussed in Instructions. We firstly use BERT model on [Douban book review classification dataset](https://embedding.github.io/evaluation/). We pre-train model on book review corpus and then fine-tune it on classification dataset. There are three input files: book review corpus, book review classification dataset, and vocabulary. All files are encoded in UTF-8 and included in this project.
+This section uses several commonly-used examples to demonstrate how to use UER-py. More details are discussed in [Instructions](https://github.com/dbiir/UER-py/wiki/Instructions) section. We firstly use BERT model on Douban book review classification dataset. We pre-train model on book review corpus and then fine-tune it on book review classification dataset. There are three input files: book review corpus, book review classification dataset, and vocabulary. All files are encoded in UTF-8 and included in this project.
 
 The format of the corpus for BERT is as follows (one sentence per line and documents are delimited by empty lines)：
 ```
@@ -12,7 +12,7 @@ doc2-sent1
 doc3-sent1
 doc3-sent2
 ```
-The book review corpus is obtained from book review classification dataset. We remove labels and split a review into two parts from the middle (See *book_review_bert.txt* in *corpora* folder). 
+The book review corpus is obtained from book review classification dataset. We remove labels and split a review into two parts from the middle to construct a document with two sentences (see *book_review_bert.txt* in *corpora* folder). 
 
 The format of the classification dataset is as follows:
 ```
@@ -25,63 +25,81 @@ Label and instance are separated by \t . The first row is a list of column names
 
 We use Google's Chinese vocabulary file *models/google_zh_vocab.txt*, which contains 21128 Chinese characters.
 
-We firstly pre-process the book review corpus. We need to specify the model's target in pre-processing stage (*--target*):
+We firstly pre-process the book review corpus. In the pre-processing stage, the corpus needs to be processed into the format required by the specified pre-training model. (*--data_processor*):
 ```
 python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --target bert
+                      --dataset_path dataset.pt --processes_num 8 --data_processor bert
 ```
-Notice that ``six>=1.12.0`` is required.
+Notice that *six>=1.12.0* is required.
 
-Pre-processing is time-consuming. Using multiple processes can largely accelerate the pre-processing speed (*--processes_num*). BERT tokenizer is used in default (*--tokenizer bert*). After pre-processing, the raw text is converted to *dataset.pt*, which is the input of *pretrain.py*. Then we download Google's pre-trained Chinese BERT model [*google_zh_model.bin*](https://share.weiyun.com/A1C49VPb) (in UER format and the original model is from [here](https://github.com/google-research/bert)), and put it in *models* folder. We load the pre-trained Chinese BERT model and further pre-train it on book review corpus. Pre-training model is composed of embedding, encoder, and target layers. To build a pre-training model, we should explicitly specify model's embedding (*--embedding*), encoder (*--encoder* and *--mask*), and target (*--target*). Suppose we have a machine with 8 GPUs:
+
+Pre-processing is time-consuming. Using multiple processes can largely accelerate the pre-processing speed (*--processes_num*). BERT tokenizer is used in default (*--tokenizer bert*). After pre-processing, the raw text is converted to *dataset.pt*, which is the input of *pretrain.py*. Then we download Google's pre-trained Chinese BERT model [*google_zh_model.bin*](https://share.weiyun.com/A1C49VPb) (in UER format and the original model is from [here](https://github.com/google-research/bert)), and put it in *models* folder. We load the pre-trained Chinese BERT model and further pre-train it on book review corpus. Pre-training model is usually composed of embedding, encoder, and target layers. To build a pre-training model, we should provide related information. Configuration file (*--config_path*) specifies the modules and hyper-parameters used by pre-training models. More details can be found in *models/bert/base_config.json*. Suppose we have a machine with 8 GPUs:
 ```
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --pretrained_model_path models/google_zh_model.bin \
+                    --config_path models/bert/base_config.json \
                     --output_model_path models/book_review_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
-                    --total_steps 5000 --save_checkpoint_steps 1000 --batch_size 32 \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target bert
+                    --total_steps 5000 --save_checkpoint_steps 1000 --batch_size 32
 
 mv models/book_review_model.bin-5000 models/book_review_model.bin
 ```
-*--mask* specifies the attention mask types. BERT uses bidirectional LM. The word token can attend to all tokens and therefore we use *fully_visible* mask type. The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *--embedding word_pos_seg* is specified. By default, *models/bert/base_config.json* is used as configuration file, which specifies the model hyper-parameters. There are multiple ways to specify the hyper-parameters and their priority order is as follows: command line, configuration file, and default setting. The hyper-parameters specified in command line can overwrite those specified in configuration file and default setting.
 Notice that the model trained by *pretrain.py* is attacted with the suffix which records the training step (*--total_steps*). We could remove the suffix for ease of use.
 
-
-Then we fine-tune the pre-trained model on downstream classification dataset. We use [*book_review_model.bin*](https://share.weiyun.com/xOFsYxZA), which is the output of *pretrain.py*:
+Then we fine-tune the pre-trained model on downstream classification dataset. We use embedding and encoder layers of [*book_review_model.bin*](https://share.weiyun.com/xOFsYxZA), which is the output of *pretrain.py*:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32
 ``` 
-It is noticeable that we don't need to specify the target in fine-tuning stage. Pre-training target is replaced with task-specific target.
-
-The default path of the fine-tuned classifier model is *models/finetuned_model.bin* . Then we do inference with the fine-tuned model. 
+The default path of the fine-tuned classifier model is *models/finetuned_model.bin* . It is noticeable that the actual batch size of pre-training is *--batch_size* times *--world_size* ; The actual batch size of classification is *--batch_size* . 
+Then we do inference with the fine-tuned model. 
 ```
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/bert/base_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
-                                          --labels_num 2 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --labels_num 2
 ```
-*--test_path* specifies the path of the file to be predicted. The file should contain text_a column. <br>
-*--prediction_path* specifies the path of the file with prediction results. <br>
+*--test_path* specifies the path of the file to be predicted. The file should contain text_a column.
+*--prediction_path* specifies the path of the file with prediction results.
 We need to explicitly specify the number of labels by *--labels_num*. Douban book review is a two-way classification dataset.
 
 We can also use *google_zh_model.bin* and fine-tune it on downstream classification dataset:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32
 ```
+
+As mentioned above, the information related to the model is generally placed in the configuration file. Here we further introduce the BERT-base configuration file *models/bert/base_config.json* :
+```
+{
+  "emb_size": 768,
+  "feedforward_size": 3072,
+  "hidden_size": 768,
+  "hidden_act": "gelu",
+  "heads_num": 12,
+  "layers_num": 12,
+  "max_seq_length": 512,
+  "dropout": 0.1,
+  "data_processor": "bert"
+  "embedding": "word_pos_seg",
+  "encoder": "transformer",
+  "mask": "fully_visible",
+  "target": ["mlm", "sp"],
+}
+```
+The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *"embedding": "word_pos_seg"* is used. BERT uses Transformer encoder (*"encoder": "transformer"*). Since the word token can attend to all tokens, we use *fully_visible* mask type (*"mask": "fully_visible"*). In terms of target, BERT uses Masked LM and Next Sentence Prediction (*"target": \["mlm", "sp"\]*). The format of the *dataset.pt* should be specified in pre-training stage (*"data_processor": "bert"*) and should be coincident with the format in preprocess stage (*--data_processor bert*).
 
 <br>
 
@@ -89,60 +107,64 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_mode
 We recommend to use *CUDA_VISIBLE_DEVICES* to specify which GPUs are visible (all GPUs are used in default). Suppose GPU 0 and GPU 2 are available:
 ```
 python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --target bert
+                      --dataset_path dataset.pt --processes_num 8 --data_processor bert
 
 CUDA_VISIBLE_DEVICES=0,2 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                                              --pretrained_model_path models/google_zh_model.bin \
+                                             --config_path models/bert/base_config.json \
                                              --output_model_path models/book_review_model.bin \
                                              --world_size 2 --gpu_ranks 0 1 \
-                                             --total_steps 5000 --save_checkpoint_steps 1000 --batch_size 32 \
-                                             --embedding word_pos_seg --encoder transformer --mask fully_visible --target bert
+                                             --total_steps 5000 --save_checkpoint_steps 1000 --batch_size 32
 
 mv models/book_review_model.bin-5000 models/book_review_model.bin
 
 CUDA_VISIBLE_DEVICES=0,2 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_model.bin \
                                                             --vocab_path models/google_zh_vocab.txt \
+                                                            --config_path models/bert/base_config.json \
                                                             --train_path datasets/douban_book_review/train.tsv \
                                                             --dev_path datasets/douban_book_review/dev.tsv \
                                                             --test_path datasets/douban_book_review/test.tsv \
                                                             --output_model_path models/classifier_model.bin \
-                                                            --epochs_num 3 --batch_size 32 \
-                                                            --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                                            --epochs_num 3 --batch_size 32
 
 CUDA_VISIBLE_DEVICES=0,2 python3 inference/run_classifier_infer.py --load_model_path models/classifier_model.bin \
                                                                    --vocab_path models/google_zh_vocab.txt \
+                                                                   --config_path models/bert/base_config.json \
                                                                    --test_path datasets/douban_book_review/test_nolabel.tsv \
                                                                    --prediction_path datasets/douban_book_review/prediction.tsv \
-                                                                   --labels_num 2 \
-                                                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                                                   --labels_num 2
 ```
-Notice that we explicitly specify the fine-tuned model path by *--output_model_path* in fine-tuning stage. The actual batch size of pre-training is *--batch_size* times *--world_size* ; The actual batch size of classification is *--batch_size* . 
+Notice that we explicitly specify the fine-tuned model path by *--output_model_path* in fine-tuning stage.
 
 <br>
 
 ## Pre-training with MLM target
-BERT consists of next sentence prediction (NSP) target. However, NSP target is not suitable for sentence-level reviews since we have to split a sentence into multiple parts to construct document. UER-py facilitates the use of different targets. Using masked language modeling (MLM) as target could be a properer choice for pre-training of reviews:
+预测是否是下一个句子（NSP）是BERT的目标任务之一，但是，NSP任务不适合句子级别的评论，因为我们需要将句子切分为多个部分去构造文档。 UER-py可以让用户自由选择不同的目标任务。这里我们选择使用遮罩语言模型（MLM）作为目标任务,去掉NSP目标任务，只使用MLM目标任务对书籍评论语料可能是更合适的选择：
+BERT consists of Next Sentence Prediction (NSP) target. However, NSP target is not suitable for sentence-level reviews since we have to split a sentence into multiple parts to construct document. UER-py facilitates the use of different targets. Using Masked Language Modeling (MLM) as target (discard NSP target) could be a properer choice for pre-training of reviews:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --target mlm
+                      --dataset_path dataset.pt --processes_num 8 --dynamic_masking --data_processor mlm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --pretrained_model_path models/google_zh_model.bin \
+                    --config_path models/bert/base_config.json \
                     --output_model_path models/book_review_mlm_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
-                    --total_steps 5000 --save_checkpoint_steps 2500 --batch_size 32 \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --total_steps 5000 --save_checkpoint_steps 1000 --batch_size 32 \
+                    --data_processor mlm --target mlm
 
 mv models/book_review_mlm_model.bin-5000 models/book_review_mlm_model.bin
 
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_mlm_model.bin \
                                                             --vocab_path models/google_zh_vocab.txt \
+                                                            --config_path models/bert/base_config.json \
                                                             --train_path datasets/douban_book_review/train.tsv \
                                                             --dev_path datasets/douban_book_review/dev.tsv \
                                                             --test_path datasets/douban_book_review/test.tsv \
-                                                            --epochs_num 3 --batch_size 32 \
-                                                            --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                                            --epochs_num 3 --batch_size 32
 ```
+In pre-training stage, we still use BERT-base configuration file *models/bert/base_config.json* . Since target is changed, we specify *--data_processor mlm --target mlm* in command line. There are multiple ways to specify the hyper-parameters and their priority order is as follows: command line, configuration file, and default setting. The hyper-parameters specified in command line can overwrite those specified in configuration file and default setting.
+Dynamic masking strategy (*--dynamic_masking*) is used in pre-training stage. Dynamic masking decreases the size of *dataset.pt* and usually benefits the performance. It is recommended to use dynamic masking.
 Different targets require different corpus formats. The format of the corpus for MLM target is as follows (one document per line):
 ```
 doc1
@@ -150,6 +172,121 @@ doc2
 doc3
 ``` 
 Notice that *corpora/book_review.txt* (instead of *corpora/book_review_bert.txt*) is used when the target is switched to MLM. 
+
+<br>
+
+## Downstream task fine-tuning with BERT
+Besides classification, UER-py also supports other downstream tasks. For example, *run_classifier.py* can be also used for text pair classification. We can download the text pair classification dataset LCQMC in [Datasets](https://github.com/dbiir/UER-py/wiki/Datasets) section and fine-tune the pre-trained model on it: 
+```
+python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
+                                   --train_path datasets/lcqmc/train.tsv \
+                                   --dev_path datasets/lcqmc/dev.tsv \
+                                   --test_path datasets/lcqmc/test.tsv \
+                                   --output_model_path models/classifier_model.bin \
+                                   --batch_size 32 --epochs_num 3 --seq_length 128
+```
+For text pair classification, the dataset should contain text_a, text_b, and label columns.
+Then we do inference with the fine-tuned text pair classification model:
+```
+python3 inference/run_classifier_infer.py --load_model_path models/classifier_model.bin \
+                                          --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/bert/base_config.json \
+                                          --test_path datasets/lcqmc/test.tsv \
+                                          --prediction_path datasets/lcqmc/prediction.tsv \
+                                          --seq_length 128 --labels_num 2
+```
+The file to be predicted (*--test_path*) should contain text_a and text_b columns.
+
+We could use *run_ner.py* for named entity recognition:
+```
+python3 finetune/run_ner.py --pretrained_model_path models/google_zh_model.bin \
+                            --vocab_path models/google_zh_vocab.txt \
+                            --config_path models/bert/base_config.json \
+                            --train_path datasets/msra_ner/train.tsv \
+                            --dev_path datasets/msra_ner/dev.tsv \
+                            --test_path datasets/msra_ner/test.tsv \
+                            --output_model_path models/ner_model.bin \
+                            --label2id_path datasets/msra_ner/label2id.json \
+                            --epochs_num 5 --batch_size 16
+```
+*--label2id_path* specifies the path of label2id file for named entity recognition.
+Then we do inference with the fine-tuned ner model:
+```
+python3 inference/run_ner_infer.py --load_model_path models/ner_model.bin \
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
+                                   --test_path datasets/msra_ner/test_nolabel.tsv \
+                                   --prediction_path datasets/msra_ner/prediction.tsv \
+                                   --label2id_path datasets/msra_ner/label2id.json
+```
+
+We could use *run_cmrc.py* for machine reading comprehension:
+```
+python3 finetune/run_cmrc.py --pretrained_model_path models/google_zh_model.bin \
+                             --vocab_path models/google_zh_vocab.txt \
+                             --config_path models/bert/base_config.json \
+                             --train_path datasets/cmrc2018/train.json --dev_path datasets/cmrc2018/dev.json \
+                             --output_model_path models/cmrc_model.bin \
+                             --epochs_num 2 --batch_size 8 --seq_length 512
+```
+We don't specify the *--test_path* because CMRC2018 dataset doesn't provide labels for testset. 
+Then we do inference with the fine-tuned cmrc model:
+```
+python3 inference/run_cmrc_infer.py --load_model_path models/cmrc_model.bin \
+                                    --vocab_path models/google_zh_vocab.txt \
+                                    --config_path models/bert/base_config.json \
+                                    --test_path datasets/cmrc2018/test.json \
+                                    --prediction_path datasets/cmrc2018/prediction.json \
+                                    --seq_length 512
+```
+
+<br>
+
+## Cross validation for classification
+UER-py supports cross validation for classification. The example of using cross validation on [SMP2020-EWECT](http://39.97.118.137/), a competition dataset:
+```
+CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_path models/google_zh_model.bin \
+                                                             --vocab_path models/google_zh_vocab.txt \
+                                                             --config_path models/bert/base_config.json \
+                                                             --train_path datasets/smp2020-ewect/virus/train.tsv \
+                                                             --train_features_path datasets/smp2020-ewect/virus/train_features.npy \
+                                                             --output_model_path models/classifier_model.bin \
+                                                             --epochs_num 3 --batch_size 32 --folds_num 5
+```
+The results of *google_zh_model.bin* are 79.1/63.8 (Accuracy/Marco F1).
+*--folds_num* specifies the number of rounds of cross-validation.
+*--output_path* specifies the path of the fine-tuned model. *--folds_num* models are saved and the *fold ID* suffix is added to the model's name.
+*--train_features_path* specifies the path of out-of-fold (OOF) predictions. *run_classifier_cv.py* generates probabilities over classes on each fold by training a model on the other folds in the dataset. *train_features.npy* can be used as features for stacking. More details are introduced in [*Competition solutions*](https://github.com/dbiir/UER-py/wiki/Competition-solutions) section.
+
+We can further try different pre-trained models. For example, we download [*RoBERTa-wwm-ext-large from HIT*](https://github.com/ymcui/Chinese-BERT-wwm) and convert it into UER's format:
+```
+python3 scripts/convert_bert_from_huggingface_to_uer.py --input_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_model.bin \
+                                                                    --output_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_uer_model.bin \
+                                                                    --layers_num 24
+
+CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_uer_model.bin \
+                                                               --vocab_path models/google_zh_vocab.txt \
+                                                               --config_path models/bert/large_config.json \
+                                                               --train_path datasets/smp2020-ewect/virus/train.tsv \
+                                                               --train_features_path datasets/smp2020-ewect/virus/train_features.npy \
+                                                               --output_model_path models/classifier_model.bin \
+                                                               --folds_num 5 --epochs_num 3 --batch_size 32
+```
+The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). Notice that *models/bert/large_config.json* configuration file is used.
+The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/hn7kp9bs) pre-trained model:
+```
+CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/review_roberta_large_model.bin \
+                                                               --vocab_path models/google_zh_vocab.txt \
+                                                               --config_path models/bert/large_config.json \
+                                                               --train_path datasets/smp2020-ewect/virus/train.tsv \
+                                                               --train_features_path datasets/smp2020-ewect/virus/train_features.npy \
+                                                               --output_model_path models/classifier_model.bin \
+                                                               --folds_num 5 --learning_rate 1e-5 --epochs_num 3 --batch_size 32 --seed 11
+```
+The results are 81.3/68.4 (Accuracy/Marco F1), which are very competitive compared with other open-source pre-trained models. The corpus used by the above pre-trained model is highly similar with SMP2020-EWECT, a Weibo review dataset. <br>
+Sometimes large model does not converge. We need to try different random seeds by specifying *--seed*. 
 
 <br>
 
@@ -268,119 +405,6 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --total_steps 500000 --save_checkpoint_steps 100000 --report_steps 100 \
                     --learning_rate 1e-4 --batch_size 64 \
                     --embedding word --remove_embedding_layernorm --encoder gatedcnn --target lm
-```
-
-<br>
-
-## Cross validation for classification
-UER-py supports cross validation for classification. The example of using cross validation on [SMP2020-EWECT](http://39.97.118.137/), a competition dataset:
-```
-CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_path models/google_zh_model.bin \
-                                                             --vocab_path models/google_zh_vocab.txt \
-                                                             --config_path models/bert/base_config.json \
-                                                             --output_model_path models/classifier_model.bin \
-                                                             --train_features_path datasets/smp2020-ewect/virus/train_features.npy \
-                                                             --train_path datasets/smp2020-ewect/virus/train.tsv \
-                                                             --epochs_num 3 --batch_size 32 --folds_num 5 \
-                                                             --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-The results of *google_zh_model.bin* are 79.1/63.8 (Accuracy/Marco F1). <br>
-*--folds_num* specifies the number of rounds of cross-validation. <br>
-*--output_path* specifies the path of the fine-tuned model. *--folds_num* models are saved and the *fold ID* suffix is added to the model's name. <br>
-*--train_features_path* specifies the path of out-of-fold (OOF) predictions. *run_classifier_cv.py* generates probabilities over classes on each fold by training a model on the other folds in the dataset. *train_features.npy* can be used as features for stacking. More details are introduced in [*Competition solutions*](https://github.com/dbiir/UER-py/wiki/Competition-solutions) section. <br>
-
-We can further try different pre-trained models. For example, we download [*RoBERTa-wwm-ext-large from HIT*](https://github.com/ymcui/Chinese-BERT-wwm) and convert it into UER's format:
-```
-python3 scripts/convert_bert_from_huggingface_to_uer.py --input_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_model.bin \
-                                                        --output_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_model_uer.bin \
-                                                        --layers_num 24
-
-CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_uer_model.bin \
-                                                               --vocab_path models/google_zh_vocab.txt \
-                                                               --config_path models/bert/large_config.json \
-                                                               --train_path datasets/smp2020-ewect/virus/train.tsv \
-                                                               --train_features_path datasets/smp2020-ewect/virus/train_features.npy \
-                                                               --epochs_num 3 --batch_size 64 --folds_num 5 \
-                                                               --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). <br>
-The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/hn7kp9bs) pre-trained model:
-```
-CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/review_bert_large_mlm_model.bin \
-                                                               --vocab_path models/google_zh_vocab.txt \
-                                                               --config_path models/bert/large_config.json \
-                                                               --train_path datasets/smp2020-ewect/virus/train.tsv \
-                                                               --train_features_path datasets/smp2020-ewect/virus/train_features.npy \
-                                                               --folds_num 5 --epochs_num 3 --batch_size 64 --seed 17 \
-                                                               --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-The results are 81.3/68.4 (Accuracy/Marco F1), which are very competitive compared with other open-source pre-trained models. The corpus used by the above pre-trained model is highly similar with SMP2020-EWECT, a Weibo review dataset. <br>
-Sometimes large model does not converge. We need to try different random seeds by specifying *--seed*. 
-
-<br>
-
-## Downstream task fine-tuning with BERT
-Besides classification, UER-py also supports other downstream tasks. For example, *run_classifier.py* can be also used for text pair classification. We can download the text pair classification dataset LCQMC in Datasets section and fine-tune the pre-trained model on it: 
-```
-python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
-                                   --train_path datasets/lcqmc/train.tsv \
-                                   --dev_path datasets/lcqmc/dev.tsv \
-                                   --test_path datasets/lcqmc/test.tsv \
-                                   --output_model_path models/classifier_model.bin \
-                                   --batch_size 32 --epochs_num 3 --seq_length 128 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-For text pair classification, the dataset should contain text_a, text_b, and label columns.
-
-Then we do inference with the fine-tuned text pair classification model:
-```
-python3 inference/run_classifier_infer.py --load_model_path models/classifier_model.bin \
-                                          --vocab_path models/google_zh_vocab.txt \
-                                          --test_path datasets/lcqmc/test.tsv \
-                                          --prediction_path datasets/lcqmc/prediction.tsv \
-                                          --labels_num 2 --seq_length 128 \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-The file to be predicted (*--test_path*) should contain text_a and text_b columns.
-<br>
-
-We could use *run_ner.py* for named entity recognition:
-```
-python3 finetune/run_ner.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
-                            --train_path datasets/msra_ner/train.tsv \
-                            --dev_path datasets/msra_ner/dev.tsv \
-                            --test_path datasets/msra_ner/test.tsv \
-                            --output_model_path models/ner_model.bin \
-                            --label2id_path datasets/msra_ner/label2id.json \
-                            --epochs_num 5 --batch_size 16 \
-                            --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-*--label2id_path* specifies the path of label2id file for named entity recognition.
-Then we do inference with the fine-tuned ner model:
-```
-python3 inference/run_ner_infer.py --load_model_path models/ner_model.bin --vocab_path models/google_zh_vocab.txt \
-                                   --test_path datasets/msra_ner/test_nolabel.tsv \
-                                   --prediction_path datasets/msra_ner/prediction.tsv \
-                                   --label2id_path datasets/msra_ner/label2id.json \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-<br>
-
-We could use *run_cmrc.py* for machine reading comprehension:
-```
-python3 finetune/run_cmrc.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
-                             --train_path datasets/cmrc2018/train.json --dev_path datasets/cmrc2018/dev.json \
-                             --output_model_path models/cmrc_model.bin \
-                             --epochs_num 2 --batch_size 8 --seq_length 512 \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible
-```
-We don't specify the *--test_path* because CMRC2018 dataset doesn't provide labels for testset. 
-Then we do inference with the fine-tuned cmrc model:
-```
-python3 inference/run_cmrc_infer.py --load_model_path models/cmrc_model.bin --vocab_path models/google_zh_vocab.txt \
-                                    --test_path datasets/cmrc2018/test.json  \
-                                    --prediction_path datasets/cmrc2018/prediction.json --seq_length 512 \
-                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
 ```
 
 <br>
