@@ -1,13 +1,15 @@
 ```
-usage: preprocess.py [-h] --corpus_path CORPUS_PATH [--vocab_path VOCAB_PATH]
-                     [--spm_model_path SPM_MODEL_PATH]
-                     [--tgt_vocab_path TGT_VOCAB_PATH]
-                     [--tgt_spm_model_path TGT_SPM_MODEL_PATH]
+usage: preprocess.py [-h] --corpus_path CORPUS_PATH
                      [--dataset_path DATASET_PATH]
-                     [--tokenizer {bert,char,space}]
-                     [--tgt_tokenizer {bert,char,space}]
+                     [--tokenizer {bert,bpe,char,space,xlmroberta}]
+                     [--vocab_path VOCAB_PATH] [--merges_path MERGES_PATH]
+                     [--spm_model_path SPM_MODEL_PATH]
+                     [--tgt_tokenizer {bert,bpe,char,space,xlmroberta}]
+                     [--tgt_vocab_path TGT_VOCAB_PATH]
+                     [--tgt_merges_path TGT_MERGES_PATH]
+                     [--tgt_spm_model_path TGT_SPM_MODEL_PATH]
                      [--processes_num PROCESSES_NUM]
-                     [--target {bert,lm,mlm,bilm,albert,seq2seq,t5,cls,prefixlm}]
+                     [--data_processor {bert,lm,mlm,bilm,albert,mt,t5,cls,prefixlm,gsg,bart}]
                      [--docs_buffer_size DOCS_BUFFER_SIZE]
                      [--seq_length SEQ_LENGTH]
                      [--tgt_seq_length TGT_SEQ_LENGTH]
@@ -16,18 +18,19 @@ usage: preprocess.py [-h] --corpus_path CORPUS_PATH [--vocab_path VOCAB_PATH]
                      [--seed SEED] [--dynamic_masking] [--whole_word_masking]
                      [--span_masking] [--span_geo_prob SPAN_GEO_PROB]
                      [--span_max_length SPAN_MAX_LENGTH]
+                     [--sentence_selection_strategy {lead,random}]
 ```
-Users have to preprocess the corpus before pre-training. <br> 
+Users have to preprocess the corpus before pre-training.
 The example of pre-processing on a single machine：
 ```
 python3 preprocess.py --corpus_path corpora/book_review_bert.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --target bert
+                      --dataset_path dataset.pt --processes_num 8 --dynamic_masking --data_processor bert
 ```
-If multiple machines are available, users can run *preprocess.py* on one machine and copy the *dataset.pt* to other machines. <br>
 The output of pre-processing stage is *dataset.pt* (*--dataset_path*), which is the input of *pretrain.py* .
+If multiple machines are available, users can run *preprocess.py* on one machine and copy the *dataset.pt* to other machines.
 
 
-We need to specify model's target (*--target*) in pre-processing stage since different targets require different data formats in pre-training stage. Currently, UER-py consists of the following target modules:
+We need to specify the format of the output in pre-processing stage (*--data_processor*) since different pre-training models require different data formats in pre-training stage. Currently, UER-py supports formats for abundant pre-training models, for example:
 - lm: language model
 - mlm: masked language model (in cloze test style)
 - cls: classification
@@ -36,7 +39,6 @@ We need to specify model's target (*--target*) in pre-processing stage since dif
 - albert: masked language model + sentence order prediction
 - t5：masked language model (in sequence to sequence style)
 - prefixlm：prefix language model
-- seq2seq：sequence to sequence
 
 Notice that we should use the corpus (*--corpus_path*) whose format is in accordance with the target. More use cases are found in [Pretraining model examples](https://github.com/dbiir/UER-py/wiki/Pretraining-model-examples).
 
