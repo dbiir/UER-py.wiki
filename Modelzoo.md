@@ -1,5 +1,4 @@
-
-With the help of UER, we pre-trained models with different corpora, encoders, and targets. All pre-trained weights introduced in this section are in UER format and can be loaded by UER directly. More pre-trained weights will be released in the near future. Unless otherwise noted, Chinese pre-trained models use BERT tokenizer and *models/google_zh_vocab.txt* as vocabulary (which is used in original BERT project). *models/bert/base_config.json* is used as configuration file in default. Commonly-used vocabulary and configuration files are included in *models/* folder and users do not need to download them. In addition, We use *scripts/convert_xxx_from_uer_to_huggingface.py* to convert pre-trained weights into format that Huggingface Transformers supports, and upload them to [Huggingface model hub (uer)](https://huggingface.co/uer). In the rest of the section, we provide download links of pre-trained weights and the right ways of using them. Notice that, for space constraint, more details of a pre-trained weight are discussed in corresponding Huggingface model hub. We will provide the link of Huggingface model hub when we introduce the pre-trained weight. 
+With the help of UER, we pre-trained models of different properties (for example, models based on different corpora, encoders, and targets). All pre-trained weights introduced in this section are in UER format and can be loaded by UER directly. More pre-trained weights will be released in the near future. Unless otherwise noted, Chinese pre-trained models use BERT tokenizer and *models/google_zh_vocab.txt* as vocabulary (which is used in original BERT project). *models/bert/base_config.json* is used as configuration file in default. Commonly-used vocabulary and configuration files are included in *models/* folder and users do not need to download them. In addition, We use *scripts/convert_xxx_from_uer_to_huggingface.py* to convert pre-trained weights into format that Huggingface Transformers supports, and upload them to [Huggingface model hub (uer)](https://huggingface.co/uer). In the rest of the section, we provide download links of pre-trained weights and the right ways of using them. Notice that, for space constraint, more details of a pre-trained weight are discussed in corresponding Huggingface model hub. We will provide the link of Huggingface model hub when we introduce the pre-trained weight. 
 
 ## Chinese RoBERTa Pre-trained Weights
 This is the set of 24 Chinese RoBERTa weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. We only provide configuration files for Tiny，Mini，Small，Medium，Base，and Large models. To load other models, we need to modify *emb_size*，*feedforward_size*，*hidden_size*，*heads_num*，*layers_num* in the configuration file. Notice that *emb_size* = *emb_size*, *feedforward_size* = 4 * *hidden_size*, *heads_num* = *hidden_size* / 64 . More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128).
@@ -18,13 +17,14 @@ The pre-trained Chinese weight links of different layers (L) and hidden sizes (H
 Take the Tiny weight as an example, we download the Tiny weight through the above link and put it in *models/* folder. We can either conduct further pre-training upon it:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --target mlm
+                      --dataset_path dataset.pt --processes_num 8 --data_processor mlm
 
 python3 pretrain.py --dataset_path dataset.pt --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                     --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json \
-                    --output_model_path models/output_model.bin --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --output_model_path models/output_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --batch_size 64 \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --data_processor mlm --target mlm
 ```
 
 or use it on downstream classification dataset：
@@ -34,17 +34,17 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --learning_rate 3e-4 --batch_size 64 --epochs_num 8 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --learning_rate 3e-4 --epochs_num 8 --batch_size 64
 ```
 
 In fine-tuning stage, pre-trained models of different sizes usually require different hyper-parameters. The example of using grid search to find best hyper-parameters:
 ```
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
-                                        --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json \
-                                        --train_path datasets/douban_book_review/train.tsv --dev_path datasets/douban_book_review/dev.tsv \
-                                        --learning_rate_list 3e-5 1e-4 3e-4 --batch_size_list 32 64 --epochs_num_list 3 5 8 \
-                                        --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                        --vocab_path models/google_zh_vocab.txt \
+                                        --config_path models/bert/tiny_config.json \
+                                        --train_path datasets/douban_book_review/train.tsv \
+                                        --dev_path datasets/douban_book_review/dev.tsv \
+                                        --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128) through above grid search script.
 
@@ -64,13 +64,14 @@ The pre-trained Chinese weight links of different sizes:
 Take the word-based Tiny weight as an example, we download the word-based Tiny weight through the above link and put it in *models/* folder. We can either conduct further pre-training upon it:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt --spm_model_path models/cluecorpussmall_spm.model \
-                      --dataset_path dataset.pt --processes_num 8 --target mlm
+                      --dataset_path dataset.pt --processes_num 8 --data_processor mlm
 
 python3 pretrain.py --dataset_path dataset.pt --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                     --spm_model_path models/cluecorpussmall_spm.model --config_path models/bert/tiny_config.json \
-                    --output_model_path models/output_model.bin --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --output_model_path models/output_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7
                     --total_steps 5000 --save_checkpoint_steps 2500 --batch_size 64 \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --data_processor mlm --target mlm
 ```
 
 or use it on downstream classification dataset：
@@ -81,17 +82,17 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --learning_rate 3e-4 --batch_size 64 --epochs_num 8 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --learning_rate 3e-4 --epochs_num 8 --batch_size 64
 ```
 
 The example of using grid search to find best hyper-parameters for word-based model:
 ```
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
-                                        --spm_model_path models/cluecorpussmall_spm.model --config_path models/bert/tiny_config.json \
-                                        --train_path datasets/douban_book_review/train.tsv --dev_path datasets/douban_book_review/dev.tsv \
-                                        --learning_rate_list 3e-5 1e-4 3e-4 --batch_size_list 32 64 --epochs_num_list 3 5 8 \
-                                        --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                        --spm_model_path models/cluecorpussmall_spm.model \
+                                        --config_path models/bert/tiny_config.json \
+                                        --train_path datasets/douban_book_review/train.tsv \
+                                        --dev_path datasets/douban_book_review/dev.tsv
+                                        --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/roberta-tiny-word-chinese-cluecorpussmall) through above grid search script.
 
@@ -116,7 +117,7 @@ Take the CLUECorpusSmall GPT-2-distil weight as an example, we download the CLUE
 python3 preprocess.py --corpus_path corpora/book_review.txt \
                       --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 \
-                      --seq_length 128 --target lm 
+                      --seq_length 128 --data_processor lm 
 
 python3 pretrain.py --dataset_path dataset.pt \
                     --pretrained_model_path models/cluecorpussmall_gpt2_distil_seq1024_model.bin \
@@ -125,10 +126,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --output_model_path models/book_review_gpt2_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 10000 --save_checkpoint_steps 5000 --report_steps 1000 \
-                    --learning_rate 5e-5 --batch_size 64 \
-                    --embedding word_pos --remove_embedding_layernorm \
-                    --encoder transformer --mask causal --layernorm_positioning pre \
-                    --target lm --tie_weights
+                    --learning_rate 5e-5 --batch_size 64
 ```
 or use it on downstream classification dataset：
 ```
@@ -138,20 +136,16 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --learning_rate 3e-5 --batch_size 64 --epochs_num 8 \
-                                   --embedding word_pos_seg --remove_embedding_layernorm \
-                                   --encoder transformer --mask causal --layernorm_positioning pre
+                                   --learning_rate 3e-5 --epochs_num 8 --batch_size 64
 ```
 
 GPT-2 model can be used for text generation. First of all, we create *story_beginning.txt* and enter the beginning of the text. Then we use *scripts/generate_lm.py* to do text generation:
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gpt2_distil_seq1024_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
-                               --config_path models/gpt2/distil_config.json --seq_length 128 \
+                               --config_path models/gpt2/distil_config.json \
                                --test_path story_beginning.txt --prediction_path story_full.txt \
-                               --embedding word_pos --remove_embedding_layernorm \
-                               --encoder transformer --mask causal --layernorm_positioning pre \
-                               --target lm --tie_weights
+                               --seq_length 128
 ```
 
 ## Chinese T5 Pre-trained Weights
@@ -169,7 +163,7 @@ python3 preprocess.py --corpus_path corpora/book_review.txt \
                       --vocab_path models/google_zh_with_sentinel_vocab.txt \
                       --dataset_path dataset.pt \
                       --processes_num 8 --seq_length 128 \
-                      --dynamic_masking --target t5
+                      --dynamic_masking --data_processor t5
 
 python3 pretrain.py --dataset_path dataset.pt \
                     --pretrained_model_path models/cluecorpussmall_t5_small_seq512_model.bin \
@@ -179,10 +173,7 @@ python3 pretrain.py --dataset_path dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 10000 --save_checkpoint_steps 5000 --report_steps 1000 \
                     --learning_rate 5e-4 --batch_size 64 \
-                    --span_masking --span_geo_prob 0.3 --span_max_length 5 \
-                    --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word \
-                    --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer \
-                    --target t5 --tie_weights
+                    --span_masking --span_geo_prob 0.3 --span_max_length 5
 ```
 or use it on downstream dataset：
 ```
@@ -191,18 +182,14 @@ python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall
                                   --config_path models/t5/small_config.json \
                                   --train_path datasets/tnews_text2text/train.tsv \
                                   --dev_path datasets/tnews_text2text/dev.tsv \
-                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --batch_size 32 --epochs 3 \
-                                  --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word  \
-                                  --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --epochs 3 --batch_size 32
 
 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                          --vocab_path models/google_zh_with_sentinel_vocab.txt \
                                          --config_path models/t5/small_config.json \
                                          --test_path datasets/tnews_text2text/test_nolabel.tsv \
                                          --prediction_path datasets/tnews_text2text/prediction.tsv \
-                                         --seq_length 128 --tgt_seq_length 8 --batch_size 32 \
-                                         --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word \
-                                         --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+                                         --seq_length 128 --tgt_seq_length 8 --batch_size 32
 ```
 Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/sSMLD4Mf).
 
