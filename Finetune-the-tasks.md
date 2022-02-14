@@ -385,10 +385,12 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_ner_infer.py --load_model_path mode
 run_cmrc.py adds one feedforward layer upon encoder layer.
 The example of using *run_cmrc.py* for Chinese Machine Reading Comprehension (CMRC):
 ```
-python3 finetune/run_cmrc.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
-                             --train_path datasets/cmrc2018/train.json --dev_path datasets/cmrc2018/dev.json \
-                             --epochs_num 2 --batch_size 8 --seq_length 512 \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible
+python3 finetune/run_cmrc.py --pretrained_model_path models/google_zh_model.bin \
+                             --vocab_path models/google_zh_vocab.txt \
+                             --config_path models/bert/base_config.json \
+                             --train_path datasets/cmrc2018/train.json \
+                             --dev_path datasets/cmrc2018/dev.json \
+                             --epochs_num 2 --batch_size 8 --seq_length 512
 ```
 The *train.json* and *dev.json* are of squad-style. Train set and development set are available [here](https://github.com/ymcui/cmrc2018). *--test_path* option is not specified since test set is not publicly available.
 
@@ -396,39 +398,40 @@ The example of doing inference:
 ```
 python3  inference/run_cmrc_infer.py --load_model_path models/finetuned_model.bin \
                                      --vocab_path models/google_zh_vocab.txt \
+                                     --config_path models/bert/base_config.json \
                                      --test_path datasets/cmrc2018/test.json \
-                                     --prediction_path datasets/cmrc2018/prediction.json --seq_length 512 \
-                                     --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                     --prediction_path datasets/cmrc2018/prediction.json \
+                                     --seq_length 512
 ```
 The example of using ALBERT-xxlarge for CMRC:
 ```
 python3 finetune/run_cmrc.py --pretrained_model_path models/google_zh_albert_xxlarge_model.bin \
                              --vocab_path models/google_zh_vocab.txt \
                              --config_path models/albert/xxlarge_config.json \
-                             --train_path datasets/cmrc2018/train.json --dev_path datasets/cmrc2018/dev.json \
-                             --epochs_num 2 --batch_size 8 --seq_length 512 --learning_rate 1e-5 \
-                             --factorized_embedding_parameterization --parameter_sharing \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible
+                             --train_path datasets/cmrc2018/train.json \
+                             --dev_path datasets/cmrc2018/dev.json \
+                             --learning_rate 1e-5 --epochs_num 2 --batch_size 8 --seq_length 512
 ```
 The example of doing inference for ALBERT:
 ```
 python3 inference/run_cmrc_infer.py --load_model_path models/finetuned_model.bin \
-                                     --vocab_path models/google_zh_vocab.txt \
-                                     --config_path models/albert/xxlarge_config.json \
-                                     --test_path datasets/cmrc2018/test.json \
-                                     --prediction_path datasets/cmrc2018/prediction.json --seq_length 512 \
-                                     --factorized_embedding_parameterization --parameter_sharing \
-                                     --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                    --vocab_path models/google_zh_vocab.txt \
+                                    --config_path models/albert/xxlarge_config.json \
+                                    --test_path datasets/cmrc2018/test.json \
+                                    --prediction_path datasets/cmrc2018/prediction.json \
+                                    --seq_length 512
 ```
 
 ## Multiple choice
 C3 is a multiple choice dataset. Given context and question, one need to select one answer from four candidate answers. run_c3.py adds one feedforward layer upon encoder layer.
 The example of using *run_c3.py* for multiple choice task:
 ```
-python3 finetune/run_c3.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
-                           --train_path datasets/c3/train.json --dev_path datasets/c3/dev.json \
-                           --epochs_num 8 --batch_size 8 --seq_length 512 --max_choices_num 4 \
-                           --embedding word_pos_seg --encoder transformer --mask fully_visible
+python3 finetune/run_c3.py --pretrained_model_path models/google_zh_model.bin \
+                           --vocab_path models/google_zh_vocab.txt \
+                           --config_path models/bert/base_config.json \
+                           --train_path datasets/c3/train.json \
+                           --dev_path datasets/c3/dev.json \
+                           --epochs_num 8 --batch_size 8 --seq_length 512 --max_choices_num 4
 ```
 *--test_path* option is not specified since test set of C3 dataset is not publicly available. <br>
 The actual batch size is *--batch_size* times *--max_choices_num* . <br>
@@ -438,20 +441,19 @@ The example of doing inference:
 ```
 python3 inference/run_c3_infer.py --load_model_path models/finetuned_model.bin \
                                   --vocab_path models/google_zh_vocab.txt \
+                                  --config_path models/bert/base_config.json \
                                   --test_path datasets/c3/test.json \
                                   --prediction_path datasets/c3/prediction.json \
-                                  --max_choices_num 4 --seq_length 512 \
-                                  --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                  --max_choices_num 4 --seq_length 512
 ```
 The example of using ALBERT-xlarge for C3:
 ```
 python3 finetune/run_c3.py --pretrained_model_path models/google_zh_albert_xlarge_model.bin \
                            --vocab_path models/google_zh_vocab.txt \
                            --config_path models/albert/xlarge_config.json \
-                           --train_path datasets/c3/train.json --dev_path datasets/c3/dev.json \
-                           --epochs_num 8 --batch_size 8 --seq_length 512 --max_choices_num 4 \
-                           --factorized_embedding_parameterization --parameter_sharing \
-                           --embedding word_pos_seg --encoder transformer --mask fully_visible
+                           --train_path datasets/c3/train.json \
+                           --dev_path datasets/c3/dev.json \
+                           --epochs_num 8 --batch_size 8 --seq_length 512 --max_choices_num 4
 ```
 
 The example of doing inference for ALBERT-large:
@@ -461,31 +463,30 @@ python3  inference/run_c3_infer.py --load_model_path models/finetuned_model.bin 
                                    --config_path models/albert/xlarge_config.json \
                                    --test_path datasets/c3/test.json \
                                    --prediction_path datasets/c3/prediction.json \
-                                   --max_choices_num 4 --seq_length 512 \
-                                   --factorized_embedding_parameterization --parameter_sharing \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --max_choices_num 4 --seq_length 512
 ```
 
 ## IDiom Cloze
 ChID is a Chinese idiom cloze for cloze test. Given the context and alternative idioms, one need to fill in the appropriate idioms in the text.
 The example of using *run_chid.py* for idiom cloze task:
 ```
-python3 run_chid.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+python3 run_chid.py --pretrained_model_path models/google_zh_model.bin \
+                    --vocab_path models/google_zh_vocab.txt \
+                    --config_path models/bert/base_config.json \
                     --train_path datasets/chid/train.json \
                     --train_answer_path datasets/chid/train_answer.json \
                     --dev_path datasets/chid/dev.json \
                     --dev_answer_path datasets/chid/dev_answer.json \
-                    --seq_length 64 --max_choices_num 10 --batch_size 24 \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible
+                    --batch_size 24 --seq_length 64 --max_choices_num 10
 ```
 The example of doing inference:
 ```
 python3 inference/run_chid_infer.py --load_model_path models/finetuned_model.bin \
                                     --vocab_path models/google_zh_vocab.txt \
+                                    --config_path models/bert/base_config.json \
                                     --test_path datasets/chid/test.json \
                                     --prediction_path datasets/chid/prediction.json \
-                                    --seq_length 64 --max_choices_num 10 \
-                                    --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                    --seq_length 64 --max_choices_num 10
 ```
 
 ## Fine-tuning in a text2text manner
@@ -496,9 +497,7 @@ python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall
                                   --config_path models/t5/small_config.json \
                                   --train_path datasets/tnews_text2text/train.tsv \
                                   --dev_path datasets/tnews_text2text/dev.tsv \
-                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --batch_size 32 --epochs_num 3 \
-                                  --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word  \
-                                  --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+                                  --learning_rate 3e-4 --epochs_num 3 --batch_size 32 --seq_length 128 --tgt_seq_length 8
 ```
 We download the pre-trained T5 model and finetune upon it. Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/sSMLD4Mf).
 The example of doing inference:
@@ -508,9 +507,7 @@ python3 inference/run_text2text_infer.py --load_model_path models/finetuned_mode
                                          --config_path models/t5/small_config.json \
                                          --test_path datasets/tnews_text2text/test_nolabel.tsv \
                                          --prediction_path datasets/tnews_text2text/prediction.tsv \
-                                         --seq_length 128 --tgt_seq_length 8 --batch_size 32 \
-                                         --embedding word --relative_position_embedding --remove_embedding_layernorm --tgt_embedding word \
-                                         --encoder transformer --mask fully_visible --layernorm_positioning pre --decoder transformer
+                                         --seq_length 128 --tgt_seq_length 8
 ```
 
 ## SimCSE
@@ -521,8 +518,8 @@ python3 finetune/run_simcse.py --pretrained_model_path models/google_zh_model.bi
                                --config_path models/bert/base_config.json
                                --train_path datasets/Chinese-STS-B/train_unsup.tsv
                                --dev_path datasets/Chinese-STS-B/dev.tsv
-                               --seq_length 64 --learning_rate 1e-5 --batch_size 64 --epochs_num 1
-                               --pooling first --temperature 0.05
+                               --learning_rate 1e-5 --epochs_num 1 --batch_size 64 --seq_length 64 \
+                               --pooling first --temperature 0.05 --eval_steps 200
 ```
 We download the pre-trained BERT model and finetune upon it. Users can download Chinese-STS-B dataset from [here](https://share.weiyun.com/xxMN4oZI). The train set consists of unsupervised sentence (*--train_path datasets/Chinses-STS-B/train_unsup.tsv*). The development set contains sentence pair and similarity score (*--dev_path datasets/Chinses-STS-B/dev.tsv*).
 The example of extracting features with the model finetuned by SimCSE: 
