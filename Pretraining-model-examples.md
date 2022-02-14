@@ -1,6 +1,6 @@
 UER-py allows users to combine different modules (e.g. embedding, encoder, and target module) to construct pre-training models. Here are some examples of trying different combinations to implement frequently-used pre-training models. In most cases, configuration file specifies the pre-training modules. In this section, we explicitly specifies the module in command line. The modules specified in command line can overwrite those specified in configuration file.
 
-### RoBERTa
+## RoBERTa
 The example of pre-processing and pre-training for RoBERTa:
 ```
 python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
@@ -28,7 +28,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 
-### ALBERT
+## ALBERT
 The example of pre-processing and pre-training for ALBERT:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
@@ -83,7 +83,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --target mlm sp
 ```
 
-### SpanBERT
+## SpanBERT
 SpanBERT introduces span masking and span boundary objective. We only consider span masking here. NSP target is removed by SpanBERT.
 The example of pre-processing and pre-training for SpanBERT (static masking):
 ```
@@ -117,7 +117,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 
-### BERT-WWM
+## BERT-WWM
 BERT-WWM introduces whole word masking. MLM target is used here.
 The example of pre-processing and pre-training for BERT-WWM (static masking):
 ```
@@ -157,7 +157,7 @@ wordlist = jieba.cut(sentence)
 ```
 One can change the code in *uer/utils/data.py* to substitute jieba for other word segmentation tools.
 
-### GPT
+## GPT
 The example of pre-processing and pre-training for GPT:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
@@ -173,7 +173,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 The corpus format of GPT is the identical with RoBERTa. We can pre-train GPT through *--embedding word_pos --encoder transformer --mask causal --target lm --tie_weights* .
 In addition, we should modify the *models/gpt2/config.json* , removing *"remove_embedding_layernorm": true* and *"remove_embedding_layernorm": true* options.
 
-### GPT-2
+## GPT-2
 The example of pre-processing and pre-training for GPT-2:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
@@ -190,7 +190,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 ```
 The corpus format of GPT-2 is the identical with GPT and RoBERTa. Notice that the encoder of GPT-2 is different from the encoder of GPT. The layer normalization is moved to the input of each sub-block (*--layernorm_positioning pre*) and an additional layer normalization is added after the final block. The layer normalization after embedding layer should be removed (*--remove_embedding_layernorm*).
 
-### ELMo
+## ELMo
 The example of pre-processing and pre-training for ELMo:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
@@ -206,7 +206,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 The corpus format of ELMo is identical with GPT-2. We can pre-train ELMo through *--embedding word --remove_embedding_layernorm*，*--encoder bilstm* and *--target bilm* .
 *--embedding word* denotes using traditional word embedding. LSTM does not require position embedding. In addition, we specify *--remove_embedding_layernorm* and the layernorm after word embedding is removed.
 
-### T5
+## T5
 T5 proposes to use seq2seq model to unify NLU and NLG tasks. With extensive experiments, T5 recommend to use encoder-decoder architecture and BERT-style objective function (the model predicts the masked words). The example of using T5 for pre-training:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
@@ -227,7 +227,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_with
 ```
 The corpus format of T5 is identical with GPT-2. *--relative_position_embedding* denotes using relative position embedding. *--remove_embedding_layernorm* and *--layernorm_positioning pre* denote that pre-layernorm is used (same with GPT-2). Since T5 uses encoder-decoder architecture, we have to specify *--encoder* and *--decoder*.
 
-### T5-v1_1
+## T5-v1_1
 T5-v1_1 includes several improvements compared to the original T5 model. The example of using T5-v1_1 for pre-training:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
@@ -248,7 +248,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_with
 ```
 The corpus format of T5-v1_1 is identical with T5. *--feed_forward* denotes the type of feed-forward layer. *--tie_weights* is removed and there is no parameter sharing between embedding and classifier layer. T5-v1_1 and T5 have different configuration files.
 
-### PEGASUS
+## PEGASUS
 PEGASUS proposes to use GSG (gap sentence generation) pre-training target. GSG target aims to predict the sentences extracted from the document, which is beneficial to text summarization task. The example of using PEGASUS for pre-training:
 ```
 python3  preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
@@ -267,7 +267,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 ```
 The corpus format of PEGASUS is identical with BERT. In pre-processing stage, *--sentence_selection_strategy* denotes the strategy for sentence selection in PEGASUS. When random sentence selection is used (*--sentence_selection_strategy random*), one can use *--dup_factor* to specify the number of times to duplicate the input data (with different masks on sentence). When *--sentence_selection_strategy lead* is specified, *--dup_factor* should be set to 1.
 
-### BART
+## BART
 BART proposes to use seq2seq model reconstruct the corrupted document. The encoder handles the corrupted document and the decoder reconstruct it. BART explores different corruption strategies and recommends to use the combination of sentence permutation and text infilling (using a single MASK token to mask consecutive tokens). The example of using BART for pre-training:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
@@ -285,7 +285,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --target lm --tie_weights --has_lmtarget_bias
 ```
 
-### XLM-RoBERTa
+## XLM-RoBERTa
 We download multi-lingual pre-trained models [XLM-RoBERTa-base](https://huggingface.co/xlm-roberta-base), [XLM-RoBERTa-large](https://huggingface.co/xlm-roberta-large) and do further pre-training upon them. Take XLM-RoBERTa-base as an example, we firstly convert the pre-trained model into UER format:
 ```
 python3 scripts/convert_xlmroberta_from_huggingface_to_uer.py --input_model_path models/xlmroberta_base_model_huggingface.bin \
@@ -310,7 +310,7 @@ python3 pretrain.py --dataset_path xlmroberta_zh_dataset.pt --spm_model_path mod
 ```
 Compared with commonly used BERT and RoBERTa models, original XLM-RoBERTa uses different tokenization strategy (*--tokenizer xlmroberta --spm_model_path models/xlmroberta_spm.model*) and special tokens mapping file.
 
-### Prefix LM
+## Prefix LM
 The example of using prefix LM for pre-training (which is used in UniLM):
 ```
 python3 preprocess.py --corpus_path corpora/csl_title_abstract.txt --vocab_path models/google_zh_vocab.txt \
@@ -325,7 +325,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 ```
 [*csl_title_abstract.txt*](https://share.weiyun.com/LwuQwWVl) is a Chinese scientific literature corpus. The title and abstract sequences are separated by \t , which is the corpus format of *--data_processor prefixlm* . We can pre-train prefix LM model through *--mask causal_with_prefix* and *--target prefixlm*. Notice that the model use the segment information to determine which part is prefix. Therefore we have to use *--embedding word_pos_seg*.
 
-### RealFormer
+## RealFormer
 RealFormer proposes to use residual attention to achieve better performance with less pre-training budget. The example of using RealFormer for pre-training:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
@@ -341,7 +341,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 ```
 *--has_residual_attention* is used to denote using residual attention in Transformer encoder.
 
-### More combinations
+## More combinations
 The example of using LSTM encoder and LM target for pre-training:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
