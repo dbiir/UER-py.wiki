@@ -67,7 +67,7 @@ Training environment information is usually specified by *--world_size* and *--g
 
 There are two strategies for parameter initialization of pre-training: 1）random initialization; 2）loading a pre-trained model.
 ## Random initialization
-The example of pre-training on CPU：
+The example of pre-training on CPU:
 ```
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/bert/base_config.json \
@@ -76,7 +76,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 The input of pre-training is specified by *--dataset_path* .
-The example of pre-training on single GPU (the ID of GPU is 3)：
+The example of pre-training on single GPU (the ID of GPU is 3):
 ```
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/bert/base_config.json \
@@ -84,7 +84,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --data_processor bert \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
 ```
-The example of pre-training on a single machine with 8 GPUs：
+The example of pre-training on a single machine with 8 GPUs:
 ```
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/bert/base_config.json \
@@ -139,7 +139,6 @@ For random initialization, pre-training usually requires larger learning rate. W
 ## Load the pre-trained model
 We recommend to load a pre-trained model. We can specify the pre-trained model by *--pretrained_model_path* .
 The example of pre-training on CPU and single GPU:
-```
 ```
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --pretrained_model_path models/google_zh_model.bin \
