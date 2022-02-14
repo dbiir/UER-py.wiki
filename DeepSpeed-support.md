@@ -158,7 +158,7 @@ deepspeed --hostfile=hostfile.txt finetune/run_classifier_deepspeed_infer.py --l
                                                                              --mp_size 16
 ```
 ## Text generation
-*generate_lm_deepspeed.py* is used to generate text with gigantic models. The model generates the text according to the beginning. *--mp_size* specifies the the number of used GPUs for model parallel.
+*generate_lm_deepspeed.py* is used to generate text with gigantic language models. The model generates the text according to the beginning. *--mp_size* specifies the the number of used GPUs for model parallel.
 The example of using DeepSpeed for Megatron GPT-2:
 The example of generating text on a single machine with 8 GPUs:
 ```
@@ -177,16 +177,16 @@ deepspeed --hostfile=hostfile.txt scripts/generate_lm_deepspeed.py --load_model_
                                                                    --mp_size 16
 ```
 
-通过 *generate_seq2seq_deepspeed.py* 脚本可以使用DeepSpeed在超大Seq2seq模型上进行文本生成，通过 *--mp_size* 可以指定模型并行的数量，注意到 *--mp_size* 不能超过GPU的数量。
-单机8GPU推理示例：
+*generate_seq2seq_deepspeed.py* is used to generate text with gigantic seq2seq models.
+The example of generating text on a single machine with 8 GPUs:
 ```
 deepspeed scripts/generate_seq2seq_deepspeed.py --load_model_path models/input_model.bin \
                                                 --vocab_path models/google_zh_vocab.txt \
                                                 --config_path models/encoder_decoder_config.json \
-                                                --test_path input.txt  --prediction_path output.txt \
+                                                --test_path input.txt --prediction_path output.txt \
                                                 --mp_size 8
 ```
-The example of doing inference on two machines: each machine has 8 GPUs (16 GPUs in total):
+The example of generating text on two machines: each machine has 8 GPUs (16 GPUs in total):
 ```
 deepspeed --hostfile=hostfile.txt scripts/generate_seq2seq_deepspeed.py --load_model_path models/input_model.bin \
                                                                         --vocab_path models/google_zh_vocab.txt \
