@@ -1,10 +1,11 @@
-Currently, UER-py supports the many downstream tasks, including text classification, pair classification, document-based question answering, sequence labeling, machine reading comprehension, etc. The embedding, encoder, and configuration file used for downstream task should be coincident with the pre-trained model. The pre-trained models used in this section can be found in [Modelzoo](https://github.com/dbiir/UER-py/wiki/Modelzoo).
+Currently, UER-py supports the many downstream tasks, including text classification, pair classification, document-based question answering, sequence labeling, machine reading comprehension, etc. The options used for downstream task (specified by configuration file or command line) should be coincident with the pre-trained model. The pre-trained models used in this section can be found in [Modelzoo](https://github.com/dbiir/UER-py/wiki/Modelzoo).
 
 ## Classification
 run_classifier.py adds two feedforward layers upon encoder layer.
 The example of using *run_classifier.py*：
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
@@ -16,6 +17,7 @@ CLS embedding is used for prediction in default (*--pooling first*).
 The example of using *run_classifier.py* for pair classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
                                    --train_path datasets/lcqmc/train.tsv \
                                    --dev_path datasets/lcqmc/dev.tsv \
                                    --test_path datasets/lcqmc/test.tsv \
@@ -27,9 +29,10 @@ One can download the LCQMC dataset in Datasets section and put it in *datasets* 
 The example of using *inference/run_classifier_infer.py* to do inference:
 ```
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/bert/base_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
-                                          --labels_num 2 --seq_length 128 --output_logits --output_prob \
+                                          --seq_length 128 --labels_num 2 --output_logits --output_prob \
                                           --embedding word_pos_seg --encoder transformer --mask fully_visible
 ```
 For classification, texts in *text_a* column are predicted. For pair classification, texts in *text_a* and *text_b* columns are are predicted. <br>
@@ -39,6 +42,22 @@ For classification, texts in *text_a* column are predicted. For pair classificat
 *--seq_length* specifies the sequence length, which should be the same with setting in training stage.
 
 Notice that BERT and RoBERTa have the same embedding and encoder. There is no difference between loading BERT and RoBERTa.
+Since configuration file specifies which modules are used, we do not have to specify the modules in command line:
+```
+python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
+                                   --train_path datasets/douban_book_review/train.tsv \
+                                   --dev_path datasets/douban_book_review/dev.tsv \
+                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --epochs_num 3 --batch_size 64
+
+python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/bert/base_config.json \
+                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --seq_length 128 --labels_num 2 --output_logits --output_prob
+```
+In the rest of the section, we do not explicitly specify the modules in command line for simplicity.
 
 The example of using ALBERT for classification:
 ```
@@ -48,10 +67,7 @@ python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_albe
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --learning_rate 4e-5 \
-                                   --epochs_num 5 --batch_size 32 \
-                                   --factorized_embedding_parameterization --parameter_sharing \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --learning_rate 4e-5 --epochs_num 5 --batch_size 32
 ```
 The performance of ALBERT is sensitive to hyper-parameter settings. Dropout is turned off in pre-training stage (See *models/albert/base_config.json*). It is recommended to set dropout to 0.1 in configuration file when fine-tuning ALBERT on downstream tasks. <br>
 The example of doing inference for ALBERT:
@@ -60,9 +76,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/albert/base_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv --labels_num 2 \
-                                          --factorized_embedding_parameterization --parameter_sharing \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --labels_num 2
 ```
 
 The example of using GPT-2 for classification:
@@ -74,46 +89,46 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos --remove_embedding_layernorm \
-                                   --encoder transformer --mask causal --layernorm_positioning pre --pooling mean
+                                   --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/gpt2/config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv --labels_num 2 \
-                                          --embedding word_pos --remove_embedding_layernorm \
-                                          --encoder transformer --mask causal --layernorm_positioning pre --pooling mean
+                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --labels_num 2 --pooling mean
 ```
 We use *--pooling mean* to obtain text representation. *--pooling max* and *--pooling last* can also be used in above case. *--pooling first* is not suitable since language model is used (*--mask causal*). 
 
 The example of using LSTM for classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_lstm_lm_model.bin \
-                                   --vocab_path models/google_zh_vocab.txt --config_path models/rnn_config.json \
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/rnn_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --learning_rate 1e-3 --batch_size 64 --epochs_num 5 \
-                                   --embedding word --remove_embedding_layernorm --encoder lstm --pooling mean
+                                   --learning_rate 1e-3 --epochs_num 5 --batch_size 64 \
+                                   --pooling mean
 
-python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
+python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
+                                          --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/rnn_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
-                                          --labels_num 2 \
-                                          --embedding word --remove_embedding_layernorm --encoder lstm --pooling mean
+                                          --labels_num 2 --pooling mean
 ```
 
 The example of using ELMo for classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/chnsenticorp_elmo_model.bin \
-                                   --vocab_path models/google_zh_vocab.txt --config_path models/birnn_config.json \
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/birnn_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --epochs_num 5  --batch_size 64 --seq_length 192 --learning_rate 5e-4 \
-                                   --embedding word --remove_embedding_layernorm --encoder bilstm --pooling max
+                                   --learning_rate 5e-4 --epochs_num 5 --batch_size 64 --seq_length 192 \
+                                   --pooling max
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
@@ -121,7 +136,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
                                           --seq_length 192 --labels_num 2 \
-                                          --embedding word --remove_embedding_layernorm --encoder bilstm --pooling max
+                                          --pooling max
 ```
 
 The example of using GatedCNN for classification:
@@ -132,36 +147,35 @@ python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmal
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --epochs_num 5  --batch_size 64 --learning_rate 5e-5 \
-                                   --embedding word --remove_embedding_layernorm --encoder gatedcnn --pooling mean
+                                   --learning_rate 5e-5 --epochs_num 5  --batch_size 64 \
+                                   --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/gatedcnn_9_config.json \
                                           --test_path datasets/douban_book_review/test_nolabel.tsv \
                                           --prediction_path datasets/douban_book_review/prediction.tsv \
-                                          --labels_num 2 \
-                                          --embedding word --remove_embedding_layernorm --encoder gatedcnn --pooling mean
+                                          --labels_num 2 --pooling mean
 ```
 
-UER-py supports multi-task learning. Embedding and encoder layers are shared by different tasks. <br>
+UER-py supports multi-task learning. Embedding and encoder layers are shared by different tasks.
 The example of training two sentiment analysis datasets:
 ```
 python3 finetune/run_classifier_mt.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                                      --config_path models/bert/base_config.json \
                                       --dataset_path_list datasets/douban_book_review/ datasets/chnsenticorp/ \
-                                      --epochs_num 1 --batch_size 64 \
-                                      --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                      --epochs_num 1 --batch_size 64
 ```
 *--dataset_path_list* specifies folder path list of different tasks. Each folder should contains train set *train.tsv* and development set *dev.tsv* .
 
 UER-py supports grid search for classification task:
 ```
-python3 finetune/run_classifier_grid.py --vocab_path models/google_zh_vocab.txt \
+python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
+                                        --vocab_path models/google_zh_vocab.txt \
                                         --config_path models/bert/tiny_config.json \
                                         --train_path datasets/douban_book_review/train.tsv \
                                         --dev_path datasets/douban_book_review/dev.tsv \
-                                        --embedding word_pos_seg --encoder transformer --mask fully_visible \
-                                        --batch_size_list 32 64 --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8
+                                        --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We use grid search to find optimal batch size, learning rate, and the number of epochs.
 
@@ -170,35 +184,34 @@ First of all, we train a teacher model. We fine-tune upon a Chinese BERT-large m
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/bert_large_config.json \
+                                   --config_path models/bert/large_config.json \
                                    --output_model_path models/teacher_classifier_model.bin \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --epochs_num 3 --batch_size 32 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 32
 ```
 Then we use the teacher model to do inference. The pesudo labels and logits are generated:
 ```
 python3 inference/run_classifier_infer.py --load_model_path models/teacher_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
-                                          --config_path models/bert_large_config.json --test_path text.tsv \
-                                          --prediction_path label_logits.tsv --labels_num 2 --output_logits \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --config_path models/bert/large_config.json \
+                                          --test_path text.tsv \
+                                          --prediction_path label_logits.tsv \
+                                          --labels_num 2 --output_logits
 ```
 The input file *text.tsv* contains text to be predicted (see *datasets/douban_book_review/test_nolabel.tsv*). *text.tsv* could be downstream dataset, e.g. using *datasets/douban_book_review/train.tsv* as input (*--test_path*), or related external data. Larger transfer set often leads to better performance. <br>
 The output file *label_logits.tsv* contains label column and logits column. Then we obtain *text_label_logits.tsv* by combining *text.tsv* and *label_logits.tsv* . *text_label_logits.tsv* contains text_a column (text_a column and text_b column for pair classification), label column (hard label), and logits column (soft label). <br>
-Student model is a 3-layers BERT-tiny model. The pre-trained model is provided in model zoo.
+Student model is BERT-tiny model. The pre-trained model is provided in model zoo.
 Then the student model learns the outputs (hard and soft labels) of the teacher model:
 ```
-python3 finetune/run_classifier.py --pretrained_model_path mixed_corpus_bert_tiny_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
-                                   --config_path models/bert_tiny_config.json \
+                                   --config_path models/bert/tiny_config.json \
                                    --train_path text_label_logits.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
-                                   --epochs_num 3 --batch_size 64 --soft_targets --soft_alpha 0.5 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --epochs_num 3 --batch_size 64 --soft_targets --soft_alpha 0.5
 ```
 *--soft_targets* denotes that the model uses logits (soft label) for training. Mean-squared-error (MSE) is used as loss function. <br>
 *--soft_alpha* specifies the weight of the soft label loss. The loss function is weighted average of cross-entropy loss (for hard label) and mean-squared-error loss (for soft label).
@@ -207,11 +220,11 @@ UER-py supports adversarial training methods:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
                                    --test_path datasets/douban_book_review/test.tsv \
                                    --epochs_num 3 --batch_size 64 \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible \
                                    --use_adv --adv_type fgm
 ```
 
@@ -254,20 +267,20 @@ The example of using *run_dbqa.py*:
 ```
 python3 finetune/run_dbqa.py --pretrained_model_path models/google_zh_model.bin \
                              --vocab_path models/google_zh_vocab.txt \
+                             --config_path models/bert/base_config.json \
                              --train_path datasets/nlpcc-dbqa/train.tsv \
                              --dev_path datasets/nlpcc-dbqa/dev.tsv \
                              --test datasets/nlpcc-dbqa/test.tsv \
-                             --epochs_num 3 --batch_size 64 \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible
+                             --epochs_num 3 --batch_size 64
 ```
 The example of using *inference/run_classifier_infer.py* to do inference for DBQA:
 ```
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/bert/base_config.json \
                                           --test_path datasets/nlpcc-dbqa/test_nolabel.tsv \
-                                          --prediction_path datasets/nlpcc-dbqa/prediction.tsv --labels_num 2 \
-                                          --output_logits --output_prob \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --prediction_path datasets/nlpcc-dbqa/prediction.tsv \
+                                          --labels_num 2 --output_logits --output_prob
 ```
 The example of using ALBERT for DBQA:
 ```
@@ -277,9 +290,7 @@ python3 finetune/run_dbqa.py --pretrained_model_path models/google_zh_albert_bas
                              --train_path datasets/nlpcc-dbqa/train.tsv \
                              --dev_path datasets/nlpcc-dbqa/dev.tsv \
                              --test datasets/nlpcc-dbqa/test.tsv \
-                             --epochs_num 3 --batch_size 64 \
-                             --factorized_embedding_parameterization --parameter_sharing \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible
+                             --epochs_num 3 --batch_size 64
 ```
 The example of doing inference for ALBERT:
 ```
@@ -287,9 +298,8 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/albert/base_config.json \
                                           --test_path datasets/nlpcc-dbqa/test_nolabel.tsv \
-                                          --prediction_path datasets/nlpcc-dbqa/prediction.tsv --labels_num 2 \
-                                          --factorized_embedding_parameterization --parameter_sharing \
-                                          --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                          --prediction_path datasets/nlpcc-dbqa/prediction.tsv \
+                                          --labels_num 2
 ```
 
 ## Sequence labeling
@@ -297,20 +307,20 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
 The example of using *run_ner.py*:
 ```
 python3 finetune/run_ner.py --pretrained_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
+                            --config_path models/bert/base_config.json \
                             --train_path datasets/msra_ner/train.tsv \
                             --dev_path datasets/msra_ner/dev.tsv \
                             --test_path datasets/msra_ner/test.tsv \
                             --label2id_path datasets/msra_ner/label2id.json \
-                            --epochs_num 5 --batch_size 16 \
-                            --embedding word_pos_seg --encoder transformer --mask fully_visible
+                            --epochs_num 5 --batch_size 16
 ```
 The example of doing inference:
 ```
 python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/base_config.json \
                                    --test_path datasets/msra_ner/test_nolabel.tsv \
                                    --prediction_path datasets/msra_ner/prediction.tsv \
-                                   --label2id_path datasets/msra_ner/label2id.json \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --label2id_path datasets/msra_ner/label2id.json
 ```
 The example of using ALBERT for NER:
 ```
@@ -321,18 +331,14 @@ python3 finetune/run_ner.py --pretrained_model_path models/google_zh_albert_base
                             --dev_path datasets/msra_ner/dev.tsv \
                             --test_path datasets/msra_ner/test.tsv \
                             --label2id_path datasets/msra_ner/label2id.json \
-                            --epochs_num 5 --batch_size 16 --learning_rate 1e-4 \
-                            --factorized_embedding_parameterization --parameter_sharing \
-                            --embedding word_pos_seg --encoder transformer --mask fully_visible
+                            --learning_rate 1e-4 --epochs_num 5 --batch_size 16
 
 python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/albert/base_config.json \
                                    --test_path datasets/msra_ner/test_nolabel.tsv \
                                    --prediction_path datasets/msra_ner/prediction.tsv \
-                                   --label2id_path datasets/msra_ner/label2id.json \
-                                   --factorized_embedding_parameterization --parameter_sharing \
-                                   --embedding word_pos_seg --encoder transformer --mask fully_visible
+                                   --label2id_path datasets/msra_ner/label2id.json
 ```
 
 The example of using ELMo for NER:
@@ -344,16 +350,14 @@ python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_elmo_
                             --dev_path datasets/msra_ner/dev.tsv \
                             --test_path datasets/msra_ner/test.tsv \
                             --label2id_path datasets/msra_ner/label2id.json \
-                            --epochs_num 5  --batch_size 16  --learning_rate 5e-4 \
-                            --embedding word --remove_embedding_layernorm --encoder bilstm
+                            --learning_rate 5e-4 --epochs_num 5  --batch_size 16
 
 python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/birnn_config.json \
                                    --test_path datasets/msra_ner/test_nolabel.tsv \
                                    --prediction_path datasets/msra_ner/prediction.tsv \
-                                   --label2id_path datasets/msra_ner/label2id.json \
-                                   --embedding word --remove_embedding_layernorm --encoder bilstm
+                                   --label2id_path datasets/msra_ner/label2id.json
 ```
 
 We can use *--crf_target* to denote to use CRF in sequence labeling downstream task. Notice that *--crf_target* doesn't support multi-GPU mode:
@@ -365,9 +369,8 @@ CUDA_VISIBLE_DEVICES=0 python3 finetune/run_ner.py --pretrained_model_path model
                                                    --dev_path datasets/msra_ner/dev.tsv \
                                                    --test_path datasets/msra_ner/test.tsv \
                                                    --label2id_path datasets/msra_ner/label2id.json \
-                                                   --epochs_num 5  --batch_size 16  --learning_rate 5e-4 \
-                                                   --embedding word --remove_embedding_layernorm \
-                                                   --encoder bilstm --crf_target
+                                                   --learning_rate 5e-4 --epochs_num 5 --batch_size 16 \
+                                                   --crf_target
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_ner_infer.py --load_model_path models/finetuned_model.bin \
                                                           --vocab_path models/google_zh_vocab.txt \
@@ -375,8 +378,7 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_ner_infer.py --load_model_path mode
                                                           --test_path datasets/msra_ner/test_nolabel.tsv \
                                                           --prediction_path datasets/msra_ner/prediction.tsv \
                                                           --label2id_path datasets/msra_ner/label2id.json \
-                                                          --embedding word --remove_embedding_layernorm \
-                                                          --encoder bilstm --crf_target
+                                                          --crf_target
 ```
 
 ## Machine reading comprehension
