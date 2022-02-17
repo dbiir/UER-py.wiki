@@ -260,6 +260,68 @@ python3 inference/run_classifier_siamese_infer.py --load_model_path models/finet
                                                   --labels_num 3
 ```
 
+UER-py supports prompt-based learning.
+
+The example of fine-tuning and doing inference with character-based models:
+```
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
+                                          --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/bert/base_config.json \
+                                          --train_path datasets/douban_book_review/train.tsv \
+                                          --dev_path datasets/douban_book_review/dev.tsv \
+                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --prompt_path models/prompts.json --prompt_id chnsenticorp_char \
+                                          --learning_rate 3e-5 --epochs_num 3 --batch_size 64
+
+python3 inference/run_classifier_prompt_infer.py --load_model_path models/finetuned_model.bin \
+                                                 --vocab_path models/google_zh_vocab.txt \
+                                                 --config_path models/bert/base_config.json \
+                                                 --test_path datasets/chnsenticorp/test_nolabel.tsv \
+                                                 --prediction_path datasets/chnsenticorp/prediction.tsv \
+                                                 --prompt_path models/prompts.json --prompt_id chnsenticorp_char
+```
+
+The example of fine-tuning and doing inference with word-based models:
+```
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
+                                          --spm_model_path models/cluecorpussmall_spm.model \
+                                          --config_path models/bert/base_config.json \
+                                          --train_path datasets/douban_book_review/train.tsv \
+                                          --dev_path datasets/douban_book_review/dev.tsv \
+                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --prompt_path models/prompts.json --prompt_id chnsenticorp_word \
+                                          --learning_rate 3e-5 --epochs_num 3 --batch_size 64
+
+python3 inference/run_classifier_prompt_infer.py --load_model_path models/finetuned_model.bin \
+                                                 --spm_model_path models/cluecorpussmall_spm.model \
+                                                 --config_path models/bert/base_config.json \
+                                                 --test_path datasets/chnsenticorp/test_nolabel.tsv \
+                                                 --prediction_path datasets/chnsenticorp/prediction.tsv \
+                                                 --prompt_path models/prompts.json --prompt_id chnsenticorp_word
+```
+
+The example of zero-shot learning with character-based and word-based models:
+```
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
+                                          --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/bert/base_config.json \
+                                          --train_path datasets/douban_book_review/train.tsv \
+                                          --dev_path datasets/douban_book_review/dev.tsv \
+                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --prompt_path models/prompts.json --prompt_id chnsenticorp_char \
+                                          --epochs_num 0
+
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
+                                          --spm_model_path models/cluecorpussmall_spm.model \
+                                          --config_path models/bert/base_config.json \
+                                          --train_path datasets/douban_book_review/train.tsv \
+                                          --dev_path datasets/douban_book_review/dev.tsv \
+                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --prompt_path models/prompts.json --prompt_id chnsenticorp_word \
+                                          --epochs_num 0
+```
+*--epochs_num 0* denotes that the training samples are not used.
+
 ## Document-based question answering
 *run_dbqa.py* uses the same network architecture with *run_classifier.py* .
 The document-based question answering (DBQA) can be converted to classification task. Column text_a contains question and column text_b contains sentence which may has answer.
