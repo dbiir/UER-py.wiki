@@ -96,7 +96,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
@@ -112,7 +112,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --span_masking --span_geo_prob 0.3 --span_max_length 5 \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
@@ -130,7 +130,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
@@ -146,7 +146,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --whole_word_masking \
-                    --total_steps 10000 --save_checkpoint 5000 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
@@ -232,7 +232,7 @@ T5-v1_1 includes several improvements compared to the original T5 model. The exa
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --seq_length 128 \
-                      --dynamic_masking --target t5
+                      --dynamic_masking --data_processor t5
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_with_sentinel_vocab.txt \
                     --config_path models/t5-v1_1/small_config.json \
@@ -253,7 +253,7 @@ PEGASUS proposes to use GSG (gap sentence generation) pre-training target. GSG t
 ```
 python3  preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt --vocab_path models/google_zh_vocab.txt \
                        --dataset_path dataset.pt --processes_num 8 --seq_length 512 --tgt_seq_length 256 \
-                       --dup_factor 1 --data_processor gsg --sentence_selection_stratege lead
+                       --dup_factor 1 --data_processor gsg --sentence_selection_strategy lead
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/pegasus/base_config.json \
@@ -279,7 +279,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --learning_rate 1e-4 --batch_size 8 \
                     --span_masking --span_geo_prob 0.3 --span_max_length 5 \
-                    --data_processor bart
+                    --data_processor bart \
                     --embedding word_pos --tgt_embedding word_pos --share_embedding \
                     --encoder transformer --mask fully_visible --decoder transformer \
                     --target lm --tie_weights --has_lmtarget_bias
