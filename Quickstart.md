@@ -458,7 +458,6 @@ python3 scripts/build_vocab.py --corpus_path corpora/book_review_seg.txt \
 ```
 python3 preprocess.py --corpus_path corpora/book_review_seg.txt \
                       --vocab_path models/book_review_word_vocab.txt --tokenizer space \
-                      --config_path models/bert/base_config.json \
                       --dataset_path book_review_word_dataset.pt \
                       --processes_num 8 --seq_length 128 --dynamic_masking --data_processor mlm
 
