@@ -161,7 +161,7 @@ One can change the code in *uer/utils/data.py* to substitute jieba for other wor
 The example of pre-processing and pre-training for GPT:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 --target lm
+                      --dataset_path dataset.pt --processes_num 8 --data_processor lm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/gpt2/config.json \
