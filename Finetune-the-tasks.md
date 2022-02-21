@@ -332,7 +332,7 @@ python3 finetune/run_dbqa.py --pretrained_model_path models/google_zh_model.bin 
                              --config_path models/bert/base_config.json \
                              --train_path datasets/nlpcc-dbqa/train.tsv \
                              --dev_path datasets/nlpcc-dbqa/dev.tsv \
-                             --test datasets/nlpcc-dbqa/test.tsv \
+                             --test_path datasets/nlpcc-dbqa/test.tsv \
                              --epochs_num 3 --batch_size 64
 ```
 The example of using *inference/run_classifier_infer.py* to do inference for DBQA:
@@ -532,14 +532,14 @@ python3  inference/run_c3_infer.py --load_model_path models/finetuned_model.bin 
 ChID is a Chinese idiom cloze for cloze test. Given the context and alternative idioms, one need to fill in the appropriate idioms in the text.
 The example of using *run_chid.py* for idiom cloze task:
 ```
-python3 run_chid.py --pretrained_model_path models/google_zh_model.bin \
-                    --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/bert/base_config.json \
-                    --train_path datasets/chid/train.json \
-                    --train_answer_path datasets/chid/train_answer.json \
-                    --dev_path datasets/chid/dev.json \
-                    --dev_answer_path datasets/chid/dev_answer.json \
-                    --batch_size 24 --seq_length 64 --max_choices_num 10
+python3 finetune/run_chid.py --pretrained_model_path models/google_zh_model.bin \
+                             --vocab_path models/google_zh_vocab.txt \
+                             --config_path models/bert/base_config.json \
+                             --train_path datasets/chid/train.json \
+                             --train_answer_path datasets/chid/train_answer.json \
+                             --dev_path datasets/chid/dev.json \
+                             --dev_answer_path datasets/chid/dev_answer.json \
+                             --batch_size 24 --seq_length 64 --max_choices_num 10
 ```
 The example of doing inference:
 ```
@@ -575,21 +575,21 @@ python3 inference/run_text2text_infer.py --load_model_path models/finetuned_mode
 ## SimCSE
 SimCSE proposes to use dropout to construct positive sample for contrastive learning. The example of using *run_simcse.py* for unsupervised representation learning:
 ```
-python3 finetune/run_simcse.py --pretrained_model_path models/google_zh_model.bin
-                               --vocab_path models/google_zh_vocab.txt
-                               --config_path models/bert/base_config.json
-                               --train_path datasets/Chinese-STS-B/train_unsup.tsv
-                               --dev_path datasets/Chinese-STS-B/dev.tsv
+python3 finetune/run_simcse.py --pretrained_model_path models/google_zh_model.bin \
+                               --vocab_path models/google_zh_vocab.txt \
+                               --config_path models/bert/base_config.json \
+                               --train_path datasets/Chinese-STS-B/train_unsup.tsv \
+                               --dev_path datasets/Chinese-STS-B/dev.tsv \
                                --learning_rate 1e-5 --epochs_num 1 --batch_size 64 --seq_length 64 \
                                --pooling first --temperature 0.05 --eval_steps 200
 ```
 We download the pre-trained BERT model and finetune upon it. Users can download Chinese-STS-B dataset from [here](https://share.weiyun.com/xxMN4oZI). The train set consists of unsupervised sentence (*--train_path datasets/Chinses-STS-B/train_unsup.tsv*). The development set contains sentence pair and similarity score (*--dev_path datasets/Chinses-STS-B/dev.tsv*).
 The example of extracting features with the model finetuned by SimCSE: 
 ```
-python3 scripts/extract_features.py --load_model_path models/finetuned_model.bin
-                                    --vocab_path models/google_zh_vocab.txt
-                                    --config_path models/bert/base_config.json
-                                    --test_path datasets/tencent_profile.txt
-                                    --prediction_path features.pt
+python3 scripts/extract_features.py --load_model_path models/finetuned_model.bin \
+                                    --vocab_path models/google_zh_vocab.txt \
+                                    --config_path models/bert/base_config.json \
+                                    --test_path datasets/tencent_profile.txt \
+                                    --prediction_path features.pt \
                                     --pooling first
 ```
