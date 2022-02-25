@@ -445,3 +445,19 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --embedding word --remove_embedding_layernorm --encoder lstm \
                     --pooling max --target cls --labels_num 2
 ```
+
+For the classification corpus, it is beneficial to use the joint of classification and MLM targets. The example of using Transformer encoder and classification (CLS) + MLM targets for pre-training:
+```
+python3 preprocess.py --corpus_path corpora/book_review_cls.txt --vocab_path models/google_zh_vocab.txt \
+                      --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
+                      --data_processor cls_mlm
+
+python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
+                    --config_path models/bert/base_config.json \
+                    --output_model_path models/output_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --total_steps 5000 --save_checkpoint_steps 1000 --learning_rate 2e-5 \
+                    --data_processor cls_mlm \
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible \
+                    --pooling first --target cls mlm --labels_num 2
+```
