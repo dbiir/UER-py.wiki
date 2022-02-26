@@ -97,9 +97,10 @@ As mentioned above, the information related to the model is generally placed in 
   "encoder": "transformer",
   "mask": "fully_visible",
   "target": ["mlm", "sp"],
+  "tie_weights": true
 }
 ```
-The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *"embedding": "word_pos_seg"* is used. BERT uses Transformer encoder (*"encoder": "transformer"*). Since the word token can attend to all tokens, we use *fully_visible* mask type (*"mask": "fully_visible"*). In terms of target, BERT uses Masked LM and Next Sentence Prediction (*"target": \["mlm", "sp"\]*). The format of the *dataset.pt* should be specified in pre-training stage (*"data_processor": "bert"*) and should be coincident with the format in preprocess stage (*--data_processor bert*).
+The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *"embedding": "word_pos_seg"* is used. BERT uses Transformer encoder (*"encoder": "transformer"*). Since the word token can attend to all tokens, we use *fully_visible* mask type (*"mask": "fully_visible"*). In terms of target, BERT uses Masked LM and Next Sentence Prediction (*"target": \["mlm", "sp"\]*). *"tie_weights": true* specifies that parameters are shared between the embedding layer and the layer before the softmax. The format of the *dataset.pt* should be specified in pre-training stage (*"data_processor": "bert"*) and should be coincident with the format in preprocess stage (*--data_processor bert*).
 
 <br>
 
