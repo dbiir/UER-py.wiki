@@ -16,7 +16,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
 ```
 RoBERTa uses dynamic masking, mlm target, and allows a sample to contain contents from multiple documents.
 We don't recommend to use *--full_sentences* when the document is short (e.g. reviews).
-Notice that RoBERTa removes NSP target. The corpus for RoBERTa stores one document per line, which is different from corpus used by BERT. In addition, *-data_processor* specified in pre-training stage should be the same with pre-process stage.
+Notice that RoBERTa removes NSP target. The corpus for RoBERTa stores one document per line, which is different from corpus used by BERT. In addition, *--data_processor* specified in pre-training stage should be the same with pre-process stage.
 RoBERTa can load BERT models for incremental pre-training (and vice versa). The example of doing incremental pre-training upon existing BERT model:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
