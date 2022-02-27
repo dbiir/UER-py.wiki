@@ -3,28 +3,32 @@ UER-py allows users to combine different modules (e.g. embedding, encoder, and t
 ## RoBERTa
 The example of pre-processing and pre-training for RoBERTa:
 ```
-python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 \
-                      --dynamic_masking --target mlm
+python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+                      --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
+                      --data_processor mlm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
+                    --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
+                    --data_processor mlm \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 RoBERTa uses dynamic masking, mlm target, and allows a sample to contain contents from multiple documents.
 We don't recommend to use *--full_sentences* when the document is short (e.g. reviews).
-Notice that RoBERTa removes NSP target. The corpus for RoBERTa stores one document per line, which is different from corpus used by BERT.
+Notice that RoBERTa removes NSP target. The corpus for RoBERTa stores one document per line, which is different from corpus used by BERT. In addition, *-data_processor* specified in pre-training stage should be the same with pre-process stage.
 RoBERTa can load BERT models for incremental pre-training (and vice versa). The example of doing incremental pre-training upon existing BERT model:
 ```
-python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
-                      --dataset_path dataset.pt --processes_num 8 \
-                      --dynamic_masking --target mlm
+python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
+                      --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
+                      --data_processor mlm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --pretrained_model_path models/google_zh_model.bin \
+                    --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 2e-5 \
+                    --data_processor mlm \
                     --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
 ```
 
