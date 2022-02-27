@@ -4,7 +4,7 @@
 
 __Classification__:
 
-| Dataset | Link |
+| Dataset | Link or path in the project |
 | :----: | :----: |
 | TNEWS | https://share.weiyun.com/maExfIeO |
 | CSL | https://share.weiyun.com/LftIGlIT |
@@ -16,15 +16,15 @@ __Classification__:
 
 __Machine reading comprehension__:
 
-| Dataset | Link |
+| Dataset | Link or path in the project |
 | :----: | :----: |
 | CMRC2018 | https://share.weiyun.com/p3Y9INyC |
-| C3 | in the project |
+| C3 | ./datasets/c3 |
 | ChID | https://share.weiyun.com/Mix4q2ns |
 
 __Named entity recognition__:
 
-| Dataset | Link |
+| Dataset | Link or path in the project |
 | :----: | :----: |
 | CLUENER2020 | https://share.weiyun.com/smSMtLkn |
 
@@ -33,19 +33,19 @@ __Named entity recognition__:
 ## Baidu ERNIE
 ERNIE provides 5 Chinese datasets in its first version and use them to test ERNIE's performance.
 
-| Dataset | Link |
+| Dataset | Link or path in the project |
 | :----: | :----: |
-| ChnSentiCorp | in the project |
+| ChnSentiCorp | ./datasets/chnsenticorp |
 | LCQMC | https://share.weiyun.com/5Fmf2SZ |
 | XNLI | https://share.weiyun.com/mcd8EApl |
-| MSRA-NER | in the project |
+| MSRA-NER | ./datasets/msra_ner |
 | NLPCC-DBQA | https://share.weiyun.com/5HJMbih |
 
 <br/>
 
 ## Competition dataset
 
-| Dataset | Link |
+| Dataset | Link or path in the project |
 | :----: | :----: |
-| SMP2020-EWECT | in the project |
+| SMP2020-EWECT | ./datasets/smp2020-ewect |
 | SMP2019-ECISA | https://share.weiyun.com/MgHL8QSI |
