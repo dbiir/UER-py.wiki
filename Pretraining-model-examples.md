@@ -204,7 +204,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --config_path models/birnn_config.json
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 5e-4 \
-                    --data_processor bilm
+                    --data_processor bilm \
                     --embedding word --remove_embedding_layernorm --encoder bilstm --target bilm
 ```
 The corpus format of ELMo is identical with GPT-2. We can pre-train ELMo through *--embedding word --remove_embedding_layernorm*，*--encoder bilstm* and *--target bilm* .
