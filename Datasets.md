@@ -18,7 +18,7 @@ __Machine reading comprehension__:
 
 | Dataset | Link or path in the project |
 | :----: | :----: |
-| CMRC2018 | https://share.weiyun.com/p3Y9INyC |
+| CMRC2018 | ./datasets/cmrc2018 |
 | C3 | ./datasets/c3 |
 | ChID | https://share.weiyun.com/Mix4q2ns |
 
