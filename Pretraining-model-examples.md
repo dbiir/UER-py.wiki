@@ -48,12 +48,6 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --encoder transformer --mask fully_visible --parameter_sharing \
                     --target mlm sp
 ```
-ALBERT使用的语料的格式和BERT一样。
-*--target albert* 表示使用ALBERT的目标任务，包含了遮罩语言模型和句子顺序预测任务。
-*--factorized_embedding_parameterization* 表示词向量层分解。
-*--parameter_sharing* 表示编码层参数共享。
-我们提供了4种ALBERT模型的配置文件，并放在 *models/albert/* 文件夹下，分别是 base_config.json , large_config.json , xlarge_config.json , xxlarge_config.json 。
-加载Google中文ALBERT预训练模型进行增量预训练示例（从[预训练模型仓库](https://github.com/dbiir/UER-py/wiki/预训练模型仓库)章节可以下载转换好的权重）：
 The corpus format of ALBERT is the identical with BERT. <br>
 *--data_processor albert* denotes that using ALBERT dataset format. <br>
 *--target mlm sp* denotes that using ALBERT target, which consists of mlm and sp (sentence order prediction) targets. <br>
