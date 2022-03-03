@@ -340,7 +340,7 @@ The example of using *inference/run_classifier_infer.py* to do inference for DBQ
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/nlpcc-dbqa/test_nolabel.tsv \
+                                          --test_path datasets/nlpcc-dbqa/test.tsv \
                                           --prediction_path datasets/nlpcc-dbqa/prediction.tsv \
                                           --labels_num 2 --output_logits --output_prob
 ```
@@ -359,7 +359,7 @@ The example of doing inference for ALBERT:
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/albert/base_config.json \
-                                          --test_path datasets/nlpcc-dbqa/test_nolabel.tsv \
+                                          --test_path datasets/nlpcc-dbqa/test.tsv \
                                           --prediction_path datasets/nlpcc-dbqa/prediction.tsv \
                                           --labels_num 2
 ```
