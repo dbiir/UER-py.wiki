@@ -351,7 +351,7 @@ python3 finetune/run_dbqa.py --pretrained_model_path models/google_zh_albert_bas
                              --config_path models/albert/base_config.json \
                              --train_path datasets/nlpcc-dbqa/train.tsv \
                              --dev_path datasets/nlpcc-dbqa/dev.tsv \
-                             --test datasets/nlpcc-dbqa/test.tsv \
+                             --test_path datasets/nlpcc-dbqa/test.tsv \
                              --epochs_num 3 --batch_size 64
 ```
 The example of doing inference for ALBERT:
