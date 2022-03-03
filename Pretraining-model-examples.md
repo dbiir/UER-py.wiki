@@ -195,7 +195,7 @@ python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --voc
                       --dataset_path dataset.pt --processes_num 8 --data_processor bilm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt  \
-                    --config_path models/birnn_config.json
+                    --config_path models/birnn_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 5e-4 \
                     --data_processor bilm \
