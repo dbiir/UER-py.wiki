@@ -12,7 +12,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 RoBERTa uses dynamic masking, mlm target, and allows a sample to contain contents from multiple documents.
 We don't recommend to use *--full_sentences* when the document is short (e.g. reviews).
@@ -29,7 +29,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 2e-5 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 
 ## ALBERT
@@ -42,7 +42,7 @@ python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/albert/base_config.json \
                     --output_model_path models/output_model.bin \
-                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 5e-5 \
                     --data_processor albert \
                     --embedding word_pos_seg --factorized_embedding_parameterization \
                     --encoder transformer --mask fully_visible --parameter_sharing \
@@ -96,7 +96,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 *--dup_factor* specifies the number of times to duplicate the input data (with different masks). The default value is 5 .
 The example of pre-processing and pre-training for SpanBERT (dynamic masking):
@@ -112,7 +112,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --span_masking --span_geo_prob 0.3 --span_max_length 5 \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 
 ## BERT-WWM
@@ -130,7 +130,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7  --learning_rate 1e-4 \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 *--whole_word_masking* denotes that whole word masking is used. <br>
 The example of pre-processing and pre-training for BERT-WMM (dynamic masking):
@@ -146,7 +146,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --whole_word_masking \
                     --total_steps 10000 --save_checkpoint_steps 5000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm --tie_weights
 ```
 BERT-WMM implemented in UER is only applicable to Chinese. [jieba](https://github.com/fxsjy/jieba) is used as word segmentation tool (see *uer/utils/data.py*):
 ```
@@ -273,7 +273,7 @@ python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines_bert.txt 
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                     --config_path models/bart/base_config.json \
-                    --output_model_path models/bart_model.bin \
+                    --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --learning_rate 1e-4 --batch_size 8 \
                     --span_masking --span_geo_prob 0.3 --span_max_length 5 \
@@ -319,7 +319,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --total_steps 5000 --save_checkpoint_steps 100 \
                     --data_processor prefixlm \
-                    --embedding word_pos_seg --encoder transformer --mask causal_with_prefix --target lm
+                    --embedding word_pos_seg --encoder transformer --mask causal_with_prefix --target lm --tie_weights
 ```
 [*csl_title_abstract.txt*](https://share.weiyun.com/LwuQwWVl) is a Chinese scientific literature corpus. The title and abstract sequences are separated by \t , which is the corpus format of *--data_processor prefixlm* . We can pre-train prefix LM model through *--mask causal_with_prefix* and *--target prefixlm*. Notice that the model use the segment information to determine which part is prefix. Therefore we have to use *--embedding word_pos_seg*.
 
@@ -331,11 +331,11 @@ python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --voc
                       --data_processor mlm
 
 python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
-                    --config_path models/xlm-roberta/base_config.json \
+                    --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --has_residual_attention --target mlm
+                    --embedding word_pos_seg --encoder transformer --mask fully_visible --has_residual_attention --target mlm --tie_weights
 ```
 *--has_residual_attention* is used to denote using residual attention in Transformer encoder.
 
