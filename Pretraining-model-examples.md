@@ -350,7 +350,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 20000 --save_checkpoint_steps 5000 --learning_rate 1e-3 \
-                    --data_processor lm
+                    --data_processor lm \
                     --embedding word --remove_embedding_layernorm --encoder lstm --target lm
 ```
 We use the *models/rnn_config.json* as configuration file.
