@@ -66,10 +66,10 @@ Take the word-based Tiny weight as an example, we download the word-based Tiny w
 python3 preprocess.py --corpus_path corpora/book_review.txt --spm_model_path models/cluecorpussmall_spm.model \
                       --dataset_path dataset.pt --processes_num 8 --data_processor mlm
 
-python3 pretrain.py --dataset_path dataset.pt --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
+python3 pretrain.py --dataset_path dataset.pt --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
                     --spm_model_path models/cluecorpussmall_spm.model --config_path models/bert/tiny_config.json \
                     --output_model_path models/output_model.bin \
-                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --batch_size 64 \
                     --data_processor mlm --target mlm
 ```
@@ -182,7 +182,7 @@ python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall
                                   --config_path models/t5/small_config.json \
                                   --train_path datasets/tnews_text2text/train.tsv \
                                   --dev_path datasets/tnews_text2text/dev.tsv \
-                                  --seq_length 128 --tgt_seq_length 8  --learning_rate 3e-4 --epochs 3 --batch_size 32
+                                  --seq_length 128 --tgt_seq_length 8 --learning_rate 3e-4 --epochs_num 3 --batch_size 32
 
 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                          --vocab_path models/google_zh_with_sentinel_vocab.txt \
