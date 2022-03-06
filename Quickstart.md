@@ -423,7 +423,7 @@ python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gpt2_seq
                                --test_path beginning.txt --prediction_path generated_text.txt \
                                --seq_length 128
 ```
-Users can download *cluecorpussmall_gpt2_seq1024_model.bin* from [here](https://share.weiyun.com/0eAlQWRB).
+Users can download *cluecorpussmall_gpt2_seq1024_model.bin* from [here](https://share.weiyun.com/0eAlQWRB). *beginning.txt* contains the beginning of a document.
 
 The example of using [LSTM language model](https://share.weiyun.com/XFc4hcn6) to generate text:
 ```
