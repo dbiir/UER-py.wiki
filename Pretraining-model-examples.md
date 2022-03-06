@@ -392,15 +392,15 @@ python3 preprocess.py --corpus_path corpora/iwslt_15_zh_en.tsv \
 
 python3 pretrain.py --dataset_path dataset.pt \
                     --vocab_path models/google_zh_vocab.txt --tgt_vocab_path models/google_uncased_en_vocab.txt \
-                    --config_path models/encoder_decoder_config.json --output_model_path output_model.bin \
+                    --config_path models/encoder_decoder_config.json --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 --learning_rate 1e-4 \
-                    --report_steps 1000 --total_steps 50000 --save_checkpoint_steps 10000 \
+                    --total_steps 50000 --save_checkpoint_steps 10000 --report_steps 1000 \
                     --data_processor mt \
                     --embedding word_sinusoidalpos --tgt_embedding word_sinusoidalpos \
                     --encoder transformer --mask fully_visible --decoder transformer \
                     --target lm
 ```
-[*iwslt_15_zh_en.tsv*](https://share.weiyun.com/hIKCDpf6) is a Chinese-English parallel corpus. The source and target sequences are separated by \t , which is the corpus format of *--data_processor mt* . The pre-trained encoder can be used for downstream tasks.
+[*iwslt_15_zh_en.tsv*](https://share.weiyun.com/Jv8Hd5dM) is a Chinese-English parallel corpus. The source and target sequences are separated by \t , which is the corpus format of *--data_processor mt* . The pre-trained encoder can be used for downstream tasks.
 
 The example of using Transformer encoder and classification (CLS) target for pre-training:
 ```
