@@ -45,21 +45,21 @@ CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_
 ```
 *--output_model_path* specifies the path of fine-tuned classifier models. K classifier models are obtained in K-fold cross validation. These classifier models are then used for inference on development set to obtain features (*--test_features_path*) :
 ```
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_0.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ewect_usual_classifier_model_0.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/large_config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
                                                                     --test_features_path datasets/smp2020-ewect/usual/test_features_0.npy \
                                                                     --folds_num 5 --labels_num 6
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_1.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ewect_usual_classifier_model_1.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/large_config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
                                                                     --test_features_path datasets/smp2020-ewect/usual/test_features_1.npy \
                                                                     --folds_num 5 --labels_num 6 --seq_length 160
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_2.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ewect_usual_classifier_model_2.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/gpt2/config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
@@ -67,7 +67,7 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model
                                                                     --folds_num 5 --labels_num 6 --seq_length 100 \
                                                                     --pooling mean
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_3.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ewect_usual_classifier_model_3.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/birnn_config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
@@ -75,7 +75,7 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model
                                                                     --folds_num 5 --labels_num 6 \
                                                                     --pooling max
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ewect_usual_classifier_model_4.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ewect_usual_classifier_model_4.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/gatedcnn_9_config.json \
                                                                     --test_path datasets/smp2020-ewect/usual/dev.tsv \
