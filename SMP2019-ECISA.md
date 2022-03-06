@@ -52,28 +52,28 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_mode
 
 The example of doing inference (K-fold cross validation) to obtain features on development set:
 ```
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ecisa_classifier_model_0.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ecisa_classifier_model_0.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/base_config.json \
                                                                     --test_path datasets/smp2019-ecisa/dev.tsv \
                                                                     --test_features_path datasets/smp2019-ecisa/test_features_0.npy \
                                                                     --folds_num 5 --labels_num 3
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ecisa_classifier_model_1.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ecisa_classifier_model_1.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/large_config.json \
                                                                     --test_path datasets/smp2019-ecisa/dev.tsv \
                                                                     --test_features_path datasets/smp2019-ecisa/test_features_1.npy \
                                                                     --folds_num 5 --labels_num 3
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ecisa_classifier_model_2.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ecisa_classifier_model_2.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/base_config.json \
                                                                     --test_path datasets/smp2019-ecisa/dev.tsv \
                                                                     --test_features_path datasets/smp2019-ecisa/test_features_2.npy \
                                                                     --seq_length 160 --folds_num 5 --labels_num 3
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ecisa_classifier_model_3.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ecisa_classifier_model_3.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/gpt2/config.json \
                                                                     --test_path datasets/smp2019-ecisa/dev.tsv \
@@ -81,14 +81,14 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model
                                                                     --seq_length 100 --folds_num 5 --labels_num 3 \
                                                                     --pooling mean
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ecisa_classifier_model_4.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ecisa_classifier_model_4.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/large_config.json \
                                                                     --test_path datasets/smp2019-ecisa/dev.tsv \
                                                                     --test_features_path datasets/smp2019-ecisa/test_features_4.npy \
                                                                     --folds_num 5 --labels_num 3
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_infer_cv.py --load_model_path models/ecisa_classifier_model_5.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_classifier_cv_infer.py --load_model_path models/ecisa_classifier_model_5.bin \
                                                                     --vocab_path models/google_zh_vocab.txt \
                                                                     --config_path models/bert/large_config.json \
                                                                     --test_path datasets/smp2019-ecisa/dev.tsv \
