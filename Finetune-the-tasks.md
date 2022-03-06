@@ -267,9 +267,9 @@ The example of fine-tuning and doing inference with character-based models:
 python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --train_path datasets/douban_book_review/train.tsv \
-                                          --dev_path datasets/douban_book_review/dev.tsv \
-                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --train_path datasets/chnsenticorp/train.tsv \
+                                          --dev_path datasets/chnsenticorp/dev.tsv \
+                                          --test_path datasets/chnsenticorp/test.tsv \
                                           --prompt_path models/prompts.json --prompt_id chnsenticorp_char \
                                           --learning_rate 3e-5 --epochs_num 3 --batch_size 64
 
@@ -283,12 +283,12 @@ python3 inference/run_classifier_prompt_infer.py --load_model_path models/finetu
 
 The example of fine-tuning and doing inference with word-based models:
 ```
-python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
                                           --spm_model_path models/cluecorpussmall_spm.model \
                                           --config_path models/bert/base_config.json \
-                                          --train_path datasets/douban_book_review/train.tsv \
-                                          --dev_path datasets/douban_book_review/dev.tsv \
-                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --train_path datasets/chnsenticorp/train.tsv \
+                                          --dev_path datasets/chnsenticorp/dev.tsv \
+                                          --test_path datasets/chnsenticorp/test.tsv \
                                           --prompt_path models/prompts.json --prompt_id chnsenticorp_word \
                                           --learning_rate 3e-5 --epochs_num 3 --batch_size 64
 
@@ -305,18 +305,18 @@ The example of zero-shot learning with character-based and word-based models:
 python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/bert/base_config.json \
-                                          --train_path datasets/douban_book_review/train.tsv \
-                                          --dev_path datasets/douban_book_review/dev.tsv \
-                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --train_path datasets/chnsenticorp/train.tsv \
+                                          --dev_path datasets/chnsenticorp/dev.tsv \
+                                          --test_path datasets/chnsenticorp/test.tsv \
                                           --prompt_path models/prompts.json --prompt_id chnsenticorp_char \
                                           --epochs_num 0
 
-python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_zh_model.bin \
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
                                           --spm_model_path models/cluecorpussmall_spm.model \
                                           --config_path models/bert/base_config.json \
-                                          --train_path datasets/douban_book_review/train.tsv \
-                                          --dev_path datasets/douban_book_review/dev.tsv \
-                                          --test_path datasets/douban_book_review/test.tsv \
+                                          --train_path datasets/chnsenticorp/train.tsv \
+                                          --dev_path datasets/chnsenticorp/dev.tsv \
+                                          --test_path datasets/chnsenticorp/test.tsv \
                                           --prompt_path models/prompts.json --prompt_id chnsenticorp_word \
                                           --epochs_num 0
 ```
