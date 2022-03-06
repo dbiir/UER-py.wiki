@@ -283,7 +283,7 @@ python3 inference/run_classifier_prompt_infer.py --load_model_path models/finetu
 
 The example of fine-tuning and doing inference with word-based models:
 ```
-python3 finetune/run_classifier_prompt.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/cluecorpussmall_word_roberta_base_seq512_model.bin \
                                           --spm_model_path models/cluecorpussmall_spm.model \
                                           --config_path models/bert/base_config.json \
                                           --train_path datasets/chnsenticorp/train.tsv \
@@ -311,7 +311,7 @@ python3 finetune/run_classifier_prompt.py --pretrained_model_path models/google_
                                           --prompt_path models/prompts.json --prompt_id chnsenticorp_char \
                                           --epochs_num 0
 
-python3 finetune/run_classifier_prompt.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
+python3 finetune/run_classifier_prompt.py --pretrained_model_path models/cluecorpussmall_word_roberta_base_seq512_model.bin \
                                           --spm_model_path models/cluecorpussmall_spm.model \
                                           --config_path models/bert/base_config.json \
                                           --train_path datasets/chnsenticorp/train.tsv \
