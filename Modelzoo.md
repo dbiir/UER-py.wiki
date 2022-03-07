@@ -196,7 +196,7 @@ Users can download tnews dataset of text2text format from [here](https://share.w
 ## Chinese T5-v1_1 Pre-trained Weights
 This is the set of Chinese T5-v1_1 pre-trained weights. Configuration files are in *models/t5-v1_1/* folder.
 
-The link and detailed description (Huggingface model hub) of different pre-trained T5 weights:
+The link and detailed description (Huggingface model hub) of different pre-trained T5-v1_1 weights:
 |           Model link           |           Description link          |
 | :-----------------------:| :-----------------------:|
 | [**CLUECorpusSmall T5-v1_1-small**][t5-v1_1_small] | https://huggingface.co/uer/t5-v1_1-small-chinese-cluecorpussmall |
