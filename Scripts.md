@@ -137,7 +137,7 @@ python3 scripts/generate_seq2seq.py --load_model_path models/iwslt_zh_en_model.b
                                     --test_path input.txt --prediction_path output.txt \
                                     --config_path models/encoder_decoder_config.json --seq_length 64 --tgt_seq_length 64 \
                                     --embedding word_sinusoidalpos --tgt_embedding word_sinusoidalpos \
-                                    --encoder transformer --mask fully_visible --decoder transformer --target seq2seq
+                                    --encoder transformer --mask fully_visible --decoder transformer --tgt_tokenizer bert
 ```
 where *--test_path* specifies the path of text to be translated and *--prediction_path* specifies the path of translated text.
 
@@ -163,7 +163,7 @@ Roberta: Taking the [chinese_roberta_L-2_H-128](https://huggingface.co/uer/chine
 ```
 python3 scripts/convert_bert_from_huggingface_to_uer.py --input_model_path pytorch_model.bin \
                                                         --output_model_path uer_pytorch_model.bin \
-                                                        --layers_num 2 --target mlm
+                                                        --layers_num 2 --type mlm
 ```
 GPT-2: Taking the [gpt2-chinese-cluecorpussmall](https://huggingface.co/uer/gpt2-chinese-cluecorpussmall) model in Huggingface as an example：
 ```
