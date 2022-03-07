@@ -11,6 +11,7 @@
     + [Finetune the tasks](https://github.com/dbiir/UER-py/wiki/Finetune-the-tasks)
     + [Tokenization and vocabulary](https://github.com/dbiir/UER-py/wiki/Tokenization-and-vocabulary)
     + [Scripts](https://github.com/dbiir/UER-py/wiki/Scripts)
+    + [DeepSpeed support](https://github.com/dbiir/UER-py/wiki/DeepSpeed-support)
   - [Competition solutions](https://github.com/dbiir/UER-py/wiki/Competition-solutions)
     + CLUE
       - [Classification](https://github.com/dbiir/UER-py/wiki/CLUE-Classification)
