@@ -133,11 +133,11 @@ where *beginning.txt* contains the beginning of a text and *generated_text.txt* 
 We could use *generate_seq2seq.py* to generate text through seq2seq model. The example of using *generate_seq2seq.py* to load [Transformer translation model (zh_en)](https://share.weiyun.com/yY1F1xEh) and translate from Chinese to English:
 ```
 python3 scripts/generate_seq2seq.py --load_model_path models/iwslt_zh_en_model.bin-50000 \
-                                    --vocab_path models/google_zh_vocab.txt --tgt_vocab_path models/google_uncased_en_vocab.txt \
+                                    --vocab_path models/google_zh_vocab.txt --tgt_vocab_path models/google_uncased_en_vocab.txt --tgt_tokenizer bert \
                                     --test_path input.txt --prediction_path output.txt \
                                     --config_path models/encoder_decoder_config.json --seq_length 64 --tgt_seq_length 64 \
                                     --embedding word_sinusoidalpos --tgt_embedding word_sinusoidalpos \
-                                    --encoder transformer --mask fully_visible --decoder transformer --tgt_tokenizer bert
+                                    --encoder transformer --mask fully_visible --decoder transformer
 ```
 where *--test_path* specifies the path of text to be translated and *--prediction_path* specifies the path of translated text.
 
