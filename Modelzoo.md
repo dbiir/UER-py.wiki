@@ -193,6 +193,50 @@ python3 inference/run_text2text_infer.py --load_model_path models/finetuned_mode
 ```
 Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/sSMLD4Mf).
 
+## Chinese T5-v1_1 Pre-trained Weights
+This is the set of Chinese T5-v1_1 pre-trained weights. Configuration files are in *models/t5-v1_1/* folder.
+
+The link and detailed description (Huggingface model hub) of different pre-trained T5 weights:
+|           Model link           |           Description link          |
+| :-----------------------:| :-----------------------:|
+| [**CLUECorpusSmall T5-v1_1-small**][t5-v1_1_small] | https://huggingface.co/uer/t5-v1_1-small-chinese-cluecorpussmall |
+| [**CLUECorpusSmall T5-v1_1-base**][t5-v1_1_base] | https://huggingface.co/uer/t5-v1_1-base-chinese-cluecorpussmall |
+
+Take the CLUECorpusSmall T5-v1_1-small weight as an example, we download the CLUECorpusSmall T5-v1_1-small weight through the above link and put it in *models/* folder. We can conduct further pre-training upon it:
+```
+python3 preprocess.py --corpus_path corpora/book_review.txt \
+                      --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                      --dataset_path dataset.pt \
+                      --processes_num 8 --seq_length 128 \
+                      --dynamic_masking --data_processor t5
+
+python3 pretrain.py --dataset_path dataset.pt \
+                    --pretrained_model_path models/cluecorpussmall_t5-v1_1_small_seq512_model.bin \
+                    --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                    --config_path models/t5-v1_1/small_config.json \
+                    --output_model_path models/book_review_t5-v1_1_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --total_steps 10000 --save_checkpoint_steps 5000 --report_steps 1000 \
+                    --learning_rate 5e-4 --batch_size 64 \
+                    --span_masking --span_geo_prob 0.3 --span_max_length 5
+```
+or use it on downstream dataset：
+```
+python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_t5-v1_1_small_seq512_model.bin \
+                                  --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                                  --config_path models/t5-v1_1/small_config.json \
+                                  --train_path datasets/tnews_text2text/train.tsv \
+                                  --dev_path datasets/tnews_text2text/dev.tsv \
+                                  --seq_length 128 --tgt_seq_length 8 --learning_rate 3e-4 --epochs_num 3 --batch_size 32
+
+python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
+                                         --vocab_path models/google_zh_with_sentinel_vocab.txt \
+                                         --config_path models/t5-v1_1/small_config.json \
+                                         --test_path datasets/tnews_text2text/test_nolabel.tsv \
+                                         --prediction_path datasets/tnews_text2text/prediction.tsv \
+                                         --seq_length 128 --tgt_seq_length 8 --batch_size 32
+```
+
 ## Fine-tuned Chinese RoBERTa Weights
 This is the set of fine-tuned Chinese RoBERTa weights. All of them use *models/bert/base_config.json* configuration file.
 
@@ -306,6 +350,9 @@ MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and rev
 
 [t5_small]:https://share.weiyun.com/uRNl4CXz
 [t5_base]:https://share.weiyun.com/QvVu3w5a
+
+[t5-v1_1_small]:https://share.weiyun.com/JOkbloQy
+[t5-v1_1_base]:https://share.weiyun.com/ceKvcfPM
 
 [roberta_jd_full_classification]:https://share.weiyun.com/paIBCwA3
 [roberta_jd_binary_classification]:https://share.weiyun.com/f9a3HUES
