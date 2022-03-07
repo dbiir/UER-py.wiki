@@ -237,6 +237,22 @@ python3 inference/run_text2text_infer.py --load_model_path models/finetuned_mode
                                          --seq_length 128 --tgt_seq_length 8 --batch_size 32
 ```
 
+## PEGASUS Pre-trained Weights
+This is PEGASUS pre-trained weights. Configuration files are in *models/pegasus/* folder.
+
+The link and detailed description (Huggingface model hub) of PEGASUS weights:
+|           Model link           |           Description link          |
+| :-----------------------:| :-----------------------:|
+| [**CLUECorpusSmall PEGASUS-base**][pegasus_base] | https://huggingface.co/uer/pegasus-base-chinese-cluecorpussmall |
+
+## BART Pre-trained Weights
+This is BART pre-trained weights. Configuration files are in *models/bart/* folder.
+
+The link and detailed description (Huggingface model hub) of BART weights:
+|           Model link           |           Description link          |
+| :-----------------------:| :-----------------------:|
+| [**CLUECorpusSmall BART-base**][bart_base] | https://huggingface.co/uer/bart-base-chinese-cluecorpussmall |
+
 ## Fine-tuned Chinese RoBERTa Weights
 This is the set of fine-tuned Chinese RoBERTa weights. All of them use *models/bert/base_config.json* configuration file.
 
@@ -353,6 +369,10 @@ MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and rev
 
 [t5-v1_1_small]:https://share.weiyun.com/JOkbloQy
 [t5-v1_1_base]:https://share.weiyun.com/ceKvcfPM
+
+[pegasus_base]:https://share.weiyun.com/EZNO74eQ
+
+[bart_base]:https://share.weiyun.com/gO8MMGnO
 
 [roberta_jd_full_classification]:https://share.weiyun.com/paIBCwA3
 [roberta_jd_binary_classification]:https://share.weiyun.com/f9a3HUES
