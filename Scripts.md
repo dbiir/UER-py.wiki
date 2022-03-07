@@ -139,7 +139,26 @@ python3 scripts/generate_seq2seq.py --load_model_path models/iwslt_zh_en_model.b
                                     --embedding word_sinusoidalpos --tgt_embedding word_sinusoidalpos \
                                     --encoder transformer --mask fully_visible --decoder transformer
 ```
-where *--test_path* specifies the path of text to be translated and *--prediction_path* specifies the path of translated text.
+where *--test_path* specifies the path of text to be translated and *--prediction_path* specifies the path of the translated text.
+
+### Compare vocabularies
+
+We provide *diff_vocab.py* to compare two vocabularies.
+There is an example to compare a poem vocabulary and an ancient Chinese vocabulary by using *diff_vocab.py* :
+```
+python scripts/diff_vocab.py --vocab_1 models/google_zh_poem_vocab.txt --vocab_2 models/google_zh_ancient_vocab.txt
+```
+*--vocab_1* and *--vocab_2* specify the path of the compared vocabularies.
+
+You may get the following output:
+```
+vocab_1: models/google_zh_poem_vocab.txt, size: 22556
+vocab_2: models/google_zh_ancient_vocab.txt, size: 25369
+vocab_1 - vocab_2 = 114
+vocab_2 - vocab_1 = 2927
+vocab_1 & vocab_2 = 22442
+```
+which shows the sizes of the complements and the intersection.
 
 ### Model conversion
 Converting model from UER format to Huggingface format (PyTorch):
