@@ -142,9 +142,8 @@ python3 scripts/generate_seq2seq.py --load_model_path models/iwslt_zh_en_model.b
 where *--test_path* specifies the path of text to be translated and *--prediction_path* specifies the path of the translated text.
 
 ### Compare vocabularies
-
 We provide *diff_vocab.py* to compare two vocabularies.
-There is an example to compare a poem vocabulary and an ancient Chinese vocabulary by using *diff_vocab.py* :
+Here is an example to compare a poem vocabulary and an ancient Chinese vocabulary by using *diff_vocab.py* :
 ```
 python scripts/diff_vocab.py --vocab_1 models/google_zh_poem_vocab.txt --vocab_2 models/google_zh_ancient_vocab.txt
 ```
@@ -161,7 +160,6 @@ vocab_1 & vocab_2 = 22442
 which shows the sizes of the complements and the intersection.
 
 ### Adapt old model to new vocabulary
-
 We can use *dynamic_vocab_adapter.py* to produce a new model according to a new vocabulary by adapting the embedding layer and the softmax layer from the old model.
 If the token from the new vocabulary exists in the old model, we will directly copy the parameters; otherwise, such parameters will be randomly initialized.
 Specifically, we will use *dynamic_vocab_adapter.py* to adapt the old model *models/google_zh_model.bin* with the old vocabulary *models/google_zh_vocab.txt* according to the new vocabulary *models/google_zh_poem_vocab.txt*, producing a new model *models/google_zh_poem_model.bin* .
@@ -171,8 +169,8 @@ python scripts/dynamic_vocab_adapter.py --old_model_path models/google_zh_model.
                                         --new_vocab_path models/google_zh_poem_vocab.txt \
                                         --new_model_path models/google_zh_poem_model.bin
 ```
-*old_model_path* and *old_vocab_path* represent the paths of the old model and vocabulary, respectively.
-And *new_model_path* and *new_vocab_path* specify the paths of the new model and vocabulary, respectively.
+*--old_model_path* and *--old_vocab_path* represent the paths of the old model and vocabulary, respectively.
+And *--new_model_path* and *--new_vocab_path* specify the paths of the new model and vocabulary, respectively.
 
 ### Model conversion
 Converting model from UER format to Huggingface format (PyTorch):
