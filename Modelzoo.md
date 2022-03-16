@@ -159,7 +159,7 @@ The link and detailed description (Huggingface model hub) of different pre-train
 
 Take the CLUECorpusSmall ALBERT-base weight as an example, we download the CLUECorpusSmall ALBERT-base weight through the above link and put it in *models/* folder. The example of using ALBERT-base on downstream dataset:
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_albert_base_seq512_model.bin-250000 \
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_albert_base_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt --config_path models/albert/base_config.json \
                                    --train_path datasets/douban_book_review/train.tsv \
                                    --dev_path datasets/douban_book_review/dev.tsv \
