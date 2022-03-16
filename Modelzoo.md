@@ -373,8 +373,8 @@ MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and rev
 [gpt2_lyric]:https://share.weiyun.com/jBv5weES
 [gpt2_ancient]:https://share.weiyun.com/d3FHbVMx
 
-[albert_base]:https://share.weiyun.com/vylr82ac
-[albert_large]:https://share.weiyun.com/oYcs3vxu
+[albert_base]:https://share.weiyun.com/WY8Qg50t
+[albert_large]:https://share.weiyun.com/3aeuSuCS
 
 [t5_small]:https://share.weiyun.com/uRNl4CXz
 [t5_base]:https://share.weiyun.com/QvVu3w5a
