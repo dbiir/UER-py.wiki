@@ -148,6 +148,15 @@ python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gpt2_dis
                                --seq_length 128
 ```
 
+## Chinese ALBERT Pre-trained Weights
+This is the set of Chinese ALBERT pre-trained weights. Configuration files are in *models/albert/* folder.
+
+The link and detailed description (Huggingface model hub) of different pre-trained ALBERT weights:
+|           Model link           |           Description link          |
+| :-----------------------:| :-----------------------:|
+| [**CLUECorpusSmall ALBERT-base**][albert_base] | https://huggingface.co/uer/albert-base-chinese-cluecorpussmall |
+| [**CLUECorpusSmall ALBERT-large**][albert_large] | https://huggingface.co/uer/albert-large-chinese-cluecorpussmall |
+
 ## Chinese T5 Pre-trained Weights
 This is the set of Chinese T5 pre-trained weights. Configuration files are in *models/t5/* folder.
 
@@ -363,6 +372,9 @@ MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and rev
 [gpt2_couplet]:https://share.weiyun.com/LbMecOGj
 [gpt2_lyric]:https://share.weiyun.com/jBv5weES
 [gpt2_ancient]:https://share.weiyun.com/d3FHbVMx
+
+[albert_base]:https://share.weiyun.com/vylr82ac
+[albert_large]:https://share.weiyun.com/oYcs3vxu
 
 [t5_small]:https://share.weiyun.com/uRNl4CXz
 [t5_base]:https://share.weiyun.com/QvVu3w5a
