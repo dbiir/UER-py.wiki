@@ -157,6 +157,23 @@ The link and detailed description (Huggingface model hub) of different pre-train
 | [**CLUECorpusSmall ALBERT-base**][albert_base] | https://huggingface.co/uer/albert-base-chinese-cluecorpussmall |
 | [**CLUECorpusSmall ALBERT-large**][albert_large] | https://huggingface.co/uer/albert-large-chinese-cluecorpussmall |
 
+Take the CLUECorpusSmall ALBERT-base weight as an example, we download the CLUECorpusSmall ALBERT-base weight through the above link and put it in *models/* folder. The example of using ALBERT-base on downstream dataset:
+```
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_albert_base_seq512_model.bin-250000 \
+                                   --vocab_path models/google_zh_vocab.txt --config_path models/albert/base_config.json \
+                                   --train_path datasets/douban_book_review/train.tsv \
+                                   --dev_path datasets/douban_book_review/dev.tsv \
+                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --learning_rate 2e-5 --epochs_num 3 --batch_size 64
+
+python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
+                                          --vocab_path models/google_zh_vocab.txt \
+                                          --config_path models/albert/base_config.json \
+                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --labels_num 2
+```
+
 ## Chinese T5 Pre-trained Weights
 This is the set of Chinese T5 pre-trained weights. Configuration files are in *models/t5/* folder.
 
