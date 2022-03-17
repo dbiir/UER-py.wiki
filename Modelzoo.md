@@ -280,7 +280,7 @@ The link and detailed description (Huggingface model hub) of BART weights:
 | [**CLUECorpusSmall BART-base**][bart_base] | https://huggingface.co/uer/bart-base-chinese-cluecorpussmall |
 
 ## Fine-tuned Chinese RoBERTa Weights
-This is the set of fine-tuned Chinese RoBERTa weights. All of them use *models/bert/base_config.json* configuration file.
+This is the set of fine-tuned Chinese RoBERTa weights. SBERT ChineseTextualInference NLI uses the *models/sbert/base_config.json* configuration file. The rest use the *models/bert/base_config.json* configuration file.
 
 The link and detailed description (Huggingface model hub) of different fine-tuned RoBERTa weights:
 |           Model link           |           Description link          |
@@ -292,6 +292,9 @@ The link and detailed description (Huggingface model hub) of different fine-tune
 | [**Chinanews news topic classification**][roberta_chinanews_classification] | https://huggingface.co/uer/roberta-base-finetuned-chinanews-chinese |
 | [**CLUENER2020 NER**][roberta_cluener2020_token_classification] | https://huggingface.co/uer/roberta-base-finetuned-cluener2020-chinese |
 | [**Extractive QA**][roberta_extractive_qa] | https://huggingface.co/uer/roberta-base-chinese-extractive-qa |
+| [**SBERT ChineseTextualInference NLI**][sbert_chinesetextualinference_nli] | https://huggingface.co/uer/sbert-base-chinese-nli |
+
+https://share.weiyun.com/Y2IJDy3A
 
 One can load these pre-trained models for pre-training, fine-tuning, and inference.
 
@@ -411,6 +414,8 @@ MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and rev
 
 [roberta_cluener2020_token_classification]:https://share.weiyun.com/FYyEsX8B
 [roberta_extractive_qa]:https://share.weiyun.com/vNsCcyuo
+
+[sbert_chinesetextualinference_nli]:https://share.weiyun.com/Y2IJDy3A
 
 [google_zh_bert_base]:https://share.weiyun.com/A1C49VPb
 [google_zh_albert_base]:https://share.weiyun.com/UnKHNKRG
