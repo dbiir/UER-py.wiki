@@ -292,7 +292,7 @@ The link and detailed description (Huggingface model hub) of different fine-tune
 | [**Chinanews news topic classification**][roberta_chinanews_classification] | https://huggingface.co/uer/roberta-base-finetuned-chinanews-chinese |
 | [**CLUENER2020 NER**][roberta_cluener2020_token_classification] | https://huggingface.co/uer/roberta-base-finetuned-cluener2020-chinese |
 | [**Extractive QA**][roberta_extractive_qa] | https://huggingface.co/uer/roberta-base-chinese-extractive-qa |
-| [**SBERT ChineseTextualInference NLI**][sbert_chinesetextualinference_nli] | https://huggingface.co/uer/sbert-base-chinese-nli |
+| [**ChineseTextualInference SBERT NLI**][sbert_chinesetextualinference_nli] | https://huggingface.co/uer/sbert-base-chinese-nli |
 
 One can load these pre-trained models for pre-training, fine-tuning, and inference.
 
