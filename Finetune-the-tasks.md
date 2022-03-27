@@ -561,7 +561,7 @@ python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall
                                   --dev_path datasets/tnews_text2text/dev.tsv \
                                   --learning_rate 3e-4 --epochs_num 3 --batch_size 32 --seq_length 128 --tgt_seq_length 8
 ```
-We download the pre-trained T5 model and finetune upon it. Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/sSMLD4Mf).
+We download the pre-trained T5 model and finetune upon it. Users can download tnews dataset of text2text format from [here](https://share.weiyun.com/SOaMDCil).
 The example of doing inference:
 ```
 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
