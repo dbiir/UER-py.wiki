@@ -264,12 +264,13 @@ python3 inference/run_text2text_infer.py --load_model_path models/finetuned_mode
 ```
 
 ## PEGASUS Pre-trained Weights
-This is PEGASUS pre-trained weights. Configuration files are in *models/pegasus/* folder.
+This is the set of PEGASUS pre-trained weights. Configuration files are in *models/pegasus/* folder.
 
 The link and detailed description (Huggingface model hub) of PEGASUS weights:
 |           Model link           |           Description link          |
 | :-----------------------:| :-----------------------:|
 | [**CLUECorpusSmall PEGASUS-base**][pegasus_base] | https://huggingface.co/uer/pegasus-base-chinese-cluecorpussmall |
+| [**CLUECorpusSmall PEGASUS-large**][pegasus_large] | https://huggingface.co/uer/pegasus-large-chinese-cluecorpussmall |
 
 ## BART Pre-trained Weights
 This is the set of BART pre-trained weights. Configuration files are in *models/bart/* folder.
@@ -402,6 +403,7 @@ MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and rev
 [t5-v1_1_base]:https://share.weiyun.com/GxexjrxD
 
 [pegasus_base]:https://share.weiyun.com/XwwlZFZ5
+[pegasus_large]:https://share.weiyun.com/XwwlZFZ5
 
 [bart_base]:https://share.weiyun.com/PIlmx3DZ
 [bart_large]:https://share.weiyun.com/RLg7twVN
