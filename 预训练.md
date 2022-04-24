@@ -126,6 +126,7 @@ Node-1 : python3 pretrain.py --dataset_path dataset.pt --vocab_path models/googl
                              --output_model_path models/output_model.bin \
                              --world_size 16 --gpu_ranks 8 9 10 11 12 13 14 15 \
                              --total_steps 100000 \
+                             --master_ip tcp://9.73.138.133:12345 \
                              --data_processor bert \
                              --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
 ```
