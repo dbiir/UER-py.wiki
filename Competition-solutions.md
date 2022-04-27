@@ -9,4 +9,6 @@ UER-py has been used in winning solutions of many NLP competitions. In this sect
 
 - The Evaluation of Chinese Implicit Sentiment Analysis, [__SMP2019-ECISA__](http://github.com/dbiir/UER-py/wiki/SMP2019-ECISA)
 
+- The Evaluation of Malicious SMS Variation Restoration, [__CCF-BDCI2021__](https://github.com/dbiir/UER-py/wiki/CCF-BDCI-Malicious-SMS-Variation-Restoration)
+
 
