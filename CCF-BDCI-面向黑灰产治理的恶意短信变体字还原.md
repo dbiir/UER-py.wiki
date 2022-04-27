@@ -18,7 +18,7 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_pat
                                                                 --seq_length 168 --tgt_seq_length 168 --batch_size 384
 ```
 
-### 使用BART-large
+### 使用BART-large模型
 利用[cluecorpussmall_bart_large_seq512_model.bin-1000000](https://share.weiyun.com/RLg7twVN)在恶意短信变体字还原数据集上做微调和预测示例：
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_bart_large_seq512_model.bin-1000000 \
@@ -54,7 +54,7 @@ CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_pat
                                                                 --seq_length 168 --tgt_seq_length 168 --batch_size 384
 ```
 
-### 使用PEGASUS-large
+### 使用PEGASUS-large模型
 利用[cluecorpussmall_pegasus_large_seq512_model.bin-1000000](https://share.weiyun.com/3OlsabsQ)在恶意短信变体字还原数据集上做微调和预测示例：
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_pegasus_large_seq512_model.bin-1000000 \
