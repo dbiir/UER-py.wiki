@@ -49,4 +49,4 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 | :----: | :----: |
 | SMP2020-EWECT | ./datasets/smp2020-ewect |
 | SMP2019-ECISA | https://share.weiyun.com/MgHL8QSI |
-| CCF BDCI Corrupted Short Message Reconstruction | https://share.weiyun.com/xHr6OkQw |
+| CCF-BDCI-Corrupted_Short_Message_Reconstruction | https://share.weiyun.com/xHr6OkQw |
