@@ -8,6 +8,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_pa
                                                            --config_path models/bart/base_config.json \
                                                            --output_model_path models/duanxin_bart_base.bin \
                                                            --train_path datasets/duanxinfuyuan/train.tsv \
+                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
                                                            --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_bart_base.bin \
@@ -26,6 +27,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_pa
                                                            --config_path models/bart/large_config.json \
                                                            --output_model_path models/duanxin_bart_large.bin \
                                                            --train_path datasets/duanxinfuyuan/train.tsv \
+                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
                                                            --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_bart_large.bin \
@@ -44,6 +46,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_pa
                                                            --config_path models/pegasus/base_config.json \
                                                            --output_model_path models/duanxin_pegasus_base.bin \
                                                            --train_path datasets/duanxinfuyuan/train.tsv \
+                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
                                                            --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_pegasus_base.bin \
@@ -62,6 +65,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_pa
                                                            --config_path models/pegasus/large_config.json \
                                                            --output_model_path models/duanxin_pegasus_large.bin \
                                                            --train_path datasets/duanxinfuyuan/train.tsv \
+                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
                                                            --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
 
 CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_pegasus_large.bin \
