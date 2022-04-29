@@ -1,77 +1,73 @@
-Here is a short summary of our solution on [CCF-BDCI-Malicious SMS Variation Restoration](https://www.datafountain.cn/competitions/508).
+Here is a short summary of our solution on [CCF-BDCI2021-Corrupted_Short_Message_Reconstruction](https://www.datafountain.cn/competitions/508). Seq2seq model is used to generate clean text from corrupted text. One can obtain the pre-trained models used below from [Modelzoo](https://github.com/dbiir/UER-py/wiki/Modelzoo) section:
 
 ### BART-base
-Fine-tune and do inference on [cluecorpussmall_bart_base_seq512_model.bin-1000000](https://share.weiyun.com/PIlmx3DZ):
+The example of fine-tuning and doing inference with [Chinese BART-base](https://share.weiyun.com/PIlmx3DZ):
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_bart_base_seq512_model.bin-1000000 \
                                                            --vocab_path models/google_zh_vocab.txt \
                                                            --config_path models/bart/base_config.json \
-                                                           --output_model_path models/duanxin_bart_base.bin \
-                                                           --train_path datasets/duanxinfuyuan/train.tsv \
-                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
-                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
+                                                           --train_path datasets/corrupted_short_message_reconstruction/train.tsv \
+                                                           --dev_path datasets/corrupted_short_message_reconstruction/dev.tsv \
+                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --epochs_num 3 --batch_size 16
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_bart_base.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                                                 --vocab_path models/google_zh_vocab.txt \
                                                                 --config_path models/bart/base_config.json \
-                                                                --test_path datasets/duanxinfuyuan/test.tsv \
-                                                                --prediction_path datasets/duanxinfuyuan/prediction.tsv \
-                                                                --seq_length 168 --tgt_seq_length 168 --batch_size 384
+                                                                --test_path datasets/corrupted_short_message_reconstruction/test.tsv \
+                                                                --prediction_path datasets/corrupted_short_message_reconstruction/prediction.tsv \
+                                                                --seq_length 192 --tgt_seq_length 192 --batch_size 128
 ```
 
 ### BART-large
-Fine-tune and do inference on [cluecorpussmall_bart_large_seq512_model.bin-1000000](https://share.weiyun.com/RLg7twVN):
+The example of fine-tuning and doing inference with [Chinese BART-large](https://share.weiyun.com/RLg7twVN):
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_bart_large_seq512_model.bin-1000000 \
                                                            --vocab_path models/google_zh_vocab.txt \
                                                            --config_path models/bart/large_config.json \
-                                                           --output_model_path models/duanxin_bart_large.bin \
-                                                           --train_path datasets/duanxinfuyuan/train.tsv \
-                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
-                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
+                                                           --train_path datasets/corrupted_short_message_reconstruction/train.tsv \
+                                                           --dev_path datasets/corrupted_short_message_reconstruction/dev.tsv \
+                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --epochs_num 3 --batch_size 16
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_bart_large.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                                                 --vocab_path models/google_zh_vocab.txt \
                                                                 --config_path models/bart/large_config.json \
-                                                                --test_path datasets/duanxinfuyuan/test.tsv \
-                                                                --prediction_path datasets/duanxinfuyuan/prediction.tsv \
-                                                                --seq_length 168 --tgt_seq_length 168 --batch_size 384
+                                                                --test_path datasets/corrupted_short_message_reconstruction/test.tsv \
+                                                                --prediction_path datasets/corrupted_short_message_reconstruction/prediction.tsv \
+                                                                --seq_length 192 --tgt_seq_length 192 --batch_size 128
 ```
 
 ### PEGASUS-base
-Fine-tune and do inference on [cluecorpussmall_pegasus_base_seq512_model_old.bin-1000000](https://share.weiyun.com/XwwlZFZ5):
+The example of fine-tuning and doing inference with [Chinese PEGASUS-base](https://share.weiyun.com/XwwlZFZ5):
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_pegasus_base_seq512_model_old.bin-1000000 \
                                                            --vocab_path models/google_zh_vocab.txt \
                                                            --config_path models/pegasus/base_config.json \
-                                                           --output_model_path models/duanxin_pegasus_base.bin \
-                                                           --train_path datasets/duanxinfuyuan/train.tsv \
-                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
-                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
+                                                           --train_path datasets/corrupted_short_message_reconstruction/train.tsv \
+                                                           --dev_path datasets/corrupted_short_message_reconstruction/dev.tsv \
+                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --epochs_num 3 --batch_size 16
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_pegasus_base.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                                                 --vocab_path models/google_zh_vocab.txt \
                                                                 --config_path models/pegasus/base_config.json \
-                                                                --test_path datasets/duanxinfuyuan/test.tsv \
-                                                                --prediction_path datasets/duanxinfuyuan/prediction.tsv \
-                                                                --seq_length 168 --tgt_seq_length 168 --batch_size 384
+                                                                --test_path datasets/corrupted_short_message_reconstruction/test.tsv \
+                                                                --prediction_path datasets/corrupted_short_message_reconstruction/prediction.tsv \
+                                                                --seq_length 192 --tgt_seq_length 192 --batch_size 128
 ```
 
 ### PEGASUS-large
-Fine-tune and do inference on [cluecorpussmall_pegasus_large_seq512_model.bin-1000000](https://share.weiyun.com/3OlsabsQ):
+The example of fine-tuning and doing inference with [Chinese PEGASUS-large](https://share.weiyun.com/3OlsabsQ):
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_text2text.py --pretrained_model_path models/cluecorpussmall_pegasus_large_seq512_model.bin-1000000 \
                                                            --vocab_path models/google_zh_vocab.txt \
                                                            --config_path models/pegasus/large_config.json \
-                                                           --output_model_path models/duanxin_pegasus_large.bin \
-                                                           --train_path datasets/duanxinfuyuan/train.tsv \
-                                                           --dev_path datasets/duanxinfuyuan/dev.tsv \
-                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --batch_size 16 --epochs_num 3
+                                                           --train_path datasets/corrupted_short_message_reconstruction/train.tsv \
+                                                           --dev_path datasets/corrupted_short_message_reconstruction/dev.tsv \
+                                                           --seq_length 192 --tgt_seq_length 192 --learning_rate 5e-5 --epochs_num 3 --batch_size 16
 
-CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/duanxin_pegasus_large.bin \
+CUDA_VISIBLE_DEVICES=0 python3 inference/run_text2text_infer.py --load_model_path models/finetuned_model.bin \
                                                                 --vocab_path models/google_zh_vocab.txt \
                                                                 --config_path models/pegasus/large_config.json \
-                                                                --test_path datasets/duanxinfuyuan/test.tsv \
-                                                                --prediction_path datasets/duanxinfuyuan/prediction.tsv \
-                                                                --seq_length 168 --tgt_seq_length 168 --batch_size 384
+                                                                --test_path datasets/corrupted_short_message_reconstruction/test.tsv \
+                                                                --prediction_path datasets/corrupted_short_message_reconstruction/prediction.tsv \
+                                                                --seq_length 192 --tgt_seq_length 192 --batch_size 128
 ```
