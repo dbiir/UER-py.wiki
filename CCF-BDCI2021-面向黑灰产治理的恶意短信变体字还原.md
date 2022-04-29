@@ -1,4 +1,4 @@
-以下是[CCF-BDCI-面向黑灰产治理的恶意短信变体字还原](https://www.datafountain.cn/competitions/508)解决方案的简要介绍。通过Seq2seq模型对变异文本进行复原，生成正常文本。可以在[预训练模型仓库](https://github.com/dbiir/UER-py/wiki/预训练模型仓库)章节中找到下面使用的预训练模型。
+以下是[CCF-BDCI2021-面向黑灰产治理的恶意短信变体字还原](https://www.datafountain.cn/competitions/508)解决方案的简要介绍。通过Seq2seq模型对变异文本进行复原，生成正常文本。可以在[预训练模型仓库](https://github.com/dbiir/UER-py/wiki/预训练模型仓库)章节中找到下面使用的预训练模型。
 
 ### BART-base模型
 使用[中文预训练模型BART-base](https://share.weiyun.com/PIlmx3DZ)在面向黑灰产治理的恶意短信变体字还原数据集上做微调和预测示例：
