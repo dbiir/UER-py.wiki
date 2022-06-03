@@ -322,6 +322,24 @@ python3 finetune/run_classifier_prompt.py --pretrained_model_path models/cluecor
 ```
 *--epochs_num 0* denotes that the training samples are not used.
 
+UER-py supports multi-label classification where multiple labels may be assigned to each instance. We use [Toxic Comment Classification Challenge](https://www.kaggle.com/competitions/jigsaw-toxic-comment-classification-challenge) as an example. The example of fine-tuning and doing inference with BERT on [Toxic Comment Classification Challenge](https://share.weiyun.com/wdnVVqH2)（in UER format):
+```
+python3 finetune/run_classifier_multi_label.py --pretrained_model_path models/bert_base_en_uncased_model.bin \
+                                               --vocab_path models/google_uncased_en_vocab.txt \
+                                               --config_path models/bert/base_config.json \
+                                               --train_path datasets/toxic_comment/train.tsv \
+                                               --dev_path datasets/toxic_comment/dev.tsv \
+                                               --epochs_num 3 --batch_size 64 --seq_length 128
+
+python3 inference/run_classifier_multi_label_infer.py --load_model_path models/finetuned_model.bin \
+                                                      --vocab_path models/google_uncased_en_vocab.txt \
+                                                      --config_path models/bert/base_config.json \
+                                                      --test_path datasets/toxic_comment/dev.tsv \
+                                                      --prediction_path datasets/toxic_comment/prediction.tsv \
+                                                      --seq_length 128 --labels_num 7
+```
+
+
 ## Document-based question answering
 *run_dbqa.py* uses the same network architecture with *run_classifier.py* .
 The document-based question answering (DBQA) can be converted to classification task. Column text_a contains question and column text_b contains sentence which may has answer.
