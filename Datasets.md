@@ -53,7 +53,7 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 
 <br/>
 
-## GLUE 数据集
+## GLUE benchmark
 [GLUE](https://gluebenchmark.com/) is an English Language Understanding Evaluation benchmark which contains classification and regression tasks. We convert the datasets in GLUE to TSV format so that UER can load them directly.
 
 | Dataset | Link or path in the project |
