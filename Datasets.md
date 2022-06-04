@@ -50,3 +50,20 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 | SMP2020-EWECT | ./datasets/smp2020-ewect |
 | SMP2019-ECISA | https://share.weiyun.com/MgHL8QSI |
 | CCF-BDCI2021-Corrupted_Short_Message_Reconstruction | https://share.weiyun.com/xHr6OkQw |
+
+<br/>
+
+## GLUE 数据集
+[GLUE](https://gluebenchmark.com/) is an English Language Understanding Evaluation benchmark which contains classification and regression tasks. We convert the datasets in GLUE to TSV format so that UER can load them directly.
+
+| Dataset | Link or path in the project |
+| :----: | :----: |
+| CoLA | https://share.weiyun.com/n5kPUmsr |
+| SST-2 | https://share.weiyun.com/48noHt6Y |
+| MRPC | https://share.weiyun.com/7nXAjpYo |
+| STS-B | https://share.weiyun.com/hMuQmwMx |
+| QQP | https://share.weiyun.com/1k6IGbfj |
+| MNLI | https://share.weiyun.com/9QbFtF02 |
+| QNLI | https://share.weiyun.com/J7LQKCYY |
+| RTE | https://share.weiyun.com/EnGVoElX |
+| WNLI | https://share.weiyun.com/752vzwjP |
