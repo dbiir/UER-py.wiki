@@ -45,7 +45,7 @@ python3 scripts/cloze_test.py --load_model_path models/google_zh_model.bin --voc
                               --config_path models/bert/base_config.json \
                               --test_path datasets/tencent_profile.txt --prediction_path output.txt
 ```
-Notice that *cloze_test.py* only supports pre-trained models with mlm target.
+Notice that *cloze_test.py* only supports pre-trained models with MLM target.
 
 ### Feature extractor
 The text is encoded into a fixed-length embedding by *extract_features.py* (through embedding, encoder, and pooling layers). The example of using *extract_features.py*:
