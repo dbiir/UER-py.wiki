@@ -43,7 +43,7 @@ UER-py provides abundant tool scripts for pre-training models. This section firs
 ```
 python3 scripts/cloze_test.py --load_model_path models/google_zh_model.bin --vocab_path models/google_zh_vocab.txt \
                               --config_path models/bert/base_config.json \
-                              --test_path datasets/tencent_profile.txt --prediction_path output.txt \
+                              --test_path datasets/tencent_profile.txt --prediction_path output.txt
 ```
 Notice that *cloze_test.py* only supports pre-trained models with mlm target.
 
