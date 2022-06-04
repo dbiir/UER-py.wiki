@@ -200,7 +200,7 @@ Node-2: python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google
 ```
 
 ## Pretraining model size
-In general, large model can achieve better results but lead to more resource consumption. We can specify the pre-trained model size by *--config_path* . Commonly-used configuration files are included in *models* folder. For example, we provide 6 configuration files for BERT (and RoBERTa) in *models/bert/*. They are *large_config.json*, *base_config.json*, *medium_config.json*, *small_config.json*,  *mini_config.json*, *tiny_config.json* . We provide pre-trained models of different sizes. See model zoo for more details.
+In general, large model can achieve better results but lead to more resource consumption. We can specify the pre-trained model size by *--config_path* . Commonly-used configuration files are included in *models* folder. For example, we provide 7 configuration files for BERT (and RoBERTa) in *models/bert/*. They are *xlarge_config.json*, *large_config.json*, *base_config.json*, *medium_config.json*, *small_config.json*,  *mini_config.json*, *tiny_config.json* . We provide pre-trained models of different sizes. See model zoo for more details.
 *models/bert/base_config.json* is used as configuration file in default.
 We also provide the configuration files for other pre-trained models, e.g. *models/albert/*, *models/gpt2/*, *models/t5/* .
 
