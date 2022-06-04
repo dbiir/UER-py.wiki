@@ -324,6 +324,19 @@ The link and detailed description of different pre-trained weights:
 | [**HFL Chinese RoBERTa-wwm-ext**][hfl_zh_roberta_wwm_ext] | Configuration file: *models/bert/base_config.json* <br> Vocabulary: *models/google_zh_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/ymcui/Chinese-BERT-wwm |
 | [**HFL Chinese RoBERTa-wwm-large-ext**][hfl_zh_roberta_wwm_large_ext] | Configuration file: *models/bert/large_config.json* <br> Vocabulary: *models/google_zh_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/ymcui/Chinese-BERT-wwm |
 
+## English Pre-trained Weights from Other Organizations
+
+|           Model link           |       Description        |           Description link          |
+| :-----------------------:| :-----------------------:| :-----------------------:|
+| [**English BERT-Base-uncased**][bert_base_en_uncased] | Configuration file: *models/bert/base_config.json* <br> Vocabulary: *models/google_uncased_en_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/google-research/bert |
+| [**English BERT-Base-cased**][bert_base_en_cased] | Configuration file: *models/bert/base_config.json* <br> Vocabulary: *models/google_cased_en_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/google-research/bert |
+| [**English BERT-Large-uncased**][bert_large_en_uncased] | Configuration file: *models/bert/large_config.json* <br> Vocabulary: *models/google_uncased_en_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/google-research/bert |
+| [**English BERT-Large-cased**][bert_large_en_cased] | Configuration file: *models/bert/large_config.json* <br> Vocabulary: *models/google_cased_en_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/google-research/bert |
+| [**English BERT-Large-WWM-uncased**][bert_large_wwm_en_uncased] | Configuration file: *models/bert/large_config.json* <br> Vocabulary: *models/google_uncased_en_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/google-research/bert |
+| [**English BERT-Large-WWM-cased**][bert_large_wwm_en_cased] | Configuration file: *models/bert/large_config.json* <br> Vocabulary: *models/google_cased_en_vocab.txt* <br> Tokenizer: BertTokenizer | https://github.com/google-research/bert |
+| [**English RoBERTa-Base**][roberta_base_en] | Configuration file: *models/xlm-roberta/base_config.json* <br> Vocabulary: *models/huggingface_gpt2_vocab.txt models/huggingface_gpt2_merges.txt* <br> Tokenizer: BPETokenizer | https://huggingface.co/roberta-base |
+| [**English RoBERTa-Large**][roberta_large_en] | Configuration file: *models/xlm-roberta/large_config.json* <br> Vocabulary: *models/huggingface_gpt2_vocab.txt models/huggingface_gpt2_merges.txt* <br> Tokenizer: BPETokenizer | https://huggingface.co/roberta-large |
+
 ## More pre-trained Weights
 
 Models pre-trained by UER:
@@ -434,3 +447,12 @@ MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and rev
 [gru_lm]:https://share.weiyun.com/2m6WRATo
 [gatedcnn_lm]:https://share.weiyun.com/VLe8O6kM
 [elmo]:https://share.weiyun.com/xezGTd86
+
+[bert_base_en_uncased]:https://share.weiyun.com/vsul7HBQ
+[bert_base_en_cased]:https://share.weiyun.com/aNHXBK7O
+[bert_large_en_uncased]:https://share.weiyun.com/a1GYV5uB
+[bert_large_en_cased]:https://share.weiyun.com/i4U9Ci4G
+[bert_large_wwm_en_uncased]:https://share.weiyun.com/DsVMDffa
+[bert_large_wwm_en_cased]:https://share.weiyun.com/MgrpSjIR
+[roberta_base_en]:https://share.weiyun.com/3318LGJ4
+[roberta_large_en]:https://share.weiyun.com/YRu1VBzP
