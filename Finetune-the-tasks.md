@@ -382,6 +382,25 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
                                           --labels_num 2
 ```
 
+## Regression
+The example of using *run_regression.py* on English regression task STS-B (GLUE benchmart):
+```
+python3 finetune/run_regression.py --pretrained_model_path models/bert_base_en_uncased_model.bin \
+                                   --vocab_path models/google_uncased_en_vocab.txt \
+                                   --config_path models/bert/base_config.json \
+                                   --train_path datasets/STS-B/train.tsv \
+                                   --dev_path datasets/STS-B/dev.tsv \
+                                   --epochs_num 3 --batch_size 64
+```
+The example of using *inference/run_regression_infer.py*:
+```
+python3 inference/run_regression_infer.py --load_model_path models/finetuned_model.bin \
+                                          --vocab_path models/google_uncased_en_vocab.txt \
+                                          --config_path models/bert/base_config.json \
+                                          --test_path datasets/STS-B/test_nolabel.tsv \
+                                          --prediction_path datasets/STS-B/prediction.tsv
+```
+
 ## Sequence labeling
 *run_ner.py* adds one feedforward layer upon encoder layer.
 The example of using *run_ner.py*:
