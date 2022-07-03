@@ -13,7 +13,7 @@ The example of pre-training on a single machine with 8 GPUs:
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
                       --data_processor mlm
-					  
+
 deepspeed pretrain.py --deepspeed --deepspeed_config models/deepspeed_config.json \
                       --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                       --config_path models/megatron/bert_3.9B_config.json \
@@ -59,7 +59,7 @@ The example of pre-training on a single machine with 8 GPUs:
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
-					  
+
 deepspeed pretrain.py --deepspeed --deepspeed_config models/deepspeed_config.json \
                       --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                       --config_path models/megatron/gpt2_8.3B_config.json \
