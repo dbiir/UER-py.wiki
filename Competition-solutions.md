@@ -1,4 +1,3 @@
-
 UER-py has been used in winning solutions of many NLP competitions. In this section, we provide some examples of using UER-py to achieve SOTA results on NLP competitions. One can obtain the NLP competition datasets from [Datasets](https://github.com/dbiir/UER-py/wiki/Datasets) section:
 
 - Chinese Language Understanding Evaluation benchmark, CLUE
@@ -10,5 +9,3 @@ UER-py has been used in winning solutions of many NLP competitions. In this sect
 - The Evaluation of Chinese Implicit Sentiment Analysis, [__SMP2019-ECISA__](http://github.com/dbiir/UER-py/wiki/SMP2019-ECISA)
 
 - Corrupted Short Message Reconstruction, [__CCF-BDCI2021-Corrupted_Short_Message_Reconstruction__](https://github.com/dbiir/UER-py/wiki/CCF-BDCI2021-Corrupted_Short_Message_Reconstruction)
-
-
