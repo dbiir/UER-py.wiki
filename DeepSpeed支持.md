@@ -11,7 +11,7 @@ UER-py支持使用DeepSpeed进行超大模型预训练、微调和推理。
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --dynamic_masking \
                       --data_processor mlm
-					  
+
 deepspeed pretrain.py --deepspeed --deepspeed_config models/deepspeed_config.json \
                       --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                       --config_path models/megatron/bert_3.9B_config.json \
@@ -56,7 +56,7 @@ deepspeed --hostfile=hostfile.txt pretrain.py --deepspeed --deepspeed_config mod
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
-					  
+
 deepspeed pretrain.py --deepspeed --deepspeed_config models/deepspeed_config.json \
                       --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                       --config_path models/megatron/gpt2_8.3B_config.json \
@@ -68,7 +68,7 @@ deepspeed pretrain.py --deepspeed --deepspeed_config models/deepspeed_config.jso
 ```
 python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_5000_lines.txt --vocab_path models/google_zh_vocab.txt \
                       --dataset_path dataset.pt --processes_num 8 --data_processor lm
-					  
+
 deepspeed --hostfile=hostfile.txt pretrain.py --deepspeed --deepspeed_config models/deepspeed_config.json \
                                               --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                                               --config_path models/megatron/gpt2_8.3B_config.json \
