@@ -43,4 +43,5 @@
     + [SMP2020-EWECT](https://github.com/dbiir/UER-py/wiki/SMP2020微博情绪分类技术评测)
     + [SMP2019-ECISA](https://github.com/dbiir/UER-py/wiki/SMP2019中文隐式情感分析评测)
     + [CCF-BDCI2021-面向黑灰产治理的恶意短信变体字还原](https://github.com/dbiir/UER-py/wiki/CCF-BDCI2021-面向黑灰产治理的恶意短信变体字还原)
+    + [英文任务测评基准GLUE](https://github.com/dbiir/UER-py/wiki/英文任务测评基准GLUE)
   - [引用](https://github.com/dbiir/UER-py/wiki/引用)
