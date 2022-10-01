@@ -17,8 +17,8 @@ __Machine reading comprehension__:
 
 | Dataset | Link or path in the project |
 | :----: | :----: |
-| CMRC2018 | ./datasets/cmrc2018 |
-| C3 | ./datasets/c3 |
+| CMRC2018 | https://share.weiyun.com/KwAbnX60 |
+| C3 | https://share.weiyun.com/JDpgczdp |
 | ChID | https://share.weiyun.com/Mix4q2ns |
 
 __Named entity recognition__:
@@ -34,10 +34,10 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 
 | Dataset | Link or path in the project |
 | :----: | :----: |
-| ChnSentiCorp | ./datasets/chnsenticorp |
+| ChnSentiCorp | https://share.weiyun.com/BRujeOQT |
 | LCQMC | https://share.weiyun.com/5Fmf2SZ |
 | XNLI | https://share.weiyun.com/mcd8EApl |
-| MSRA-NER | ./datasets/msra_ner |
+| MSRA-NER | https://share.weiyun.com/ua1Z5w2r |
 | NLPCC-DBQA | https://share.weiyun.com/5HJMbih |
 
 <br/>
@@ -46,7 +46,7 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 
 | Dataset | Link or path in the project |
 | :----: | :----: |
-| SMP2020-EWECT | ./datasets/smp2020-ewect |
+| SMP2020-EWECT | https://share.weiyun.com/uFGEhrWp |
 | SMP2019-ECISA | https://share.weiyun.com/MgHL8QSI |
 | CCF-BDCI2021-Corrupted_Short_Message_Reconstruction | https://share.weiyun.com/xHr6OkQw |
 
