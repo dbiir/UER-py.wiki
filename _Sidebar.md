@@ -2,7 +2,7 @@
   - [Features](https://github.com/dbiir/UER-py/wiki/Features)
   - [Requirements](https://github.com/dbiir/UER-py/wiki/Requirements)
   - [Quickstart](https://github.com/dbiir/UER-py/wiki/Quickstart)
-  - [Datasets](https://github.com/dbiir/UER-py/wiki/Datasets)
+  - [Downstream datasets](https://github.com/dbiir/UER-py/wiki/Downstream-datasets)
   - [Modelzoo](https://github.com/dbiir/UER-py/wiki/Modelzoo)
   - [Instructions](https://github.com/dbiir/UER-py/wiki/Instructions)
     + [Preprocess the data](https://github.com/dbiir/UER-py/wiki/Preprocess-the-data)
