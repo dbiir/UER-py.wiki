@@ -5,3 +5,11 @@ CLUECorpusSmall consists of news, web, wiki, and comments corpus. The original d
 | :----: | :----: |
 | CLUECorpusSmall | https://share.weiyun.com/sC6PMhxx |
 | CLUECorpusSmall (BERT format) | https://share.weiyun.com/9SPPGUOK |
+
+## News Commentary v13 (ZH-EN)
+News Commentary v13 consists of parallel data and can be downloaded [here](https://statmt.org/wmt18/translation-task.html#download).
+
+| Corpus | Link |
+| :----: | :----: |
+| news-Commentary-v13-en-zh | https://share.weiyun.com/PLMxw6ae |
+| news-Commentary-v13-zh-en | https://share.weiyun.com/5rMwRhDi |
