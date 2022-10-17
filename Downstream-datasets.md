@@ -19,7 +19,7 @@ __Machine reading comprehension__:
 | :----: | :----: |
 | CMRC2018 | https://share.weiyun.com/KwAbnX60 |
 | C3 | https://share.weiyun.com/JDpgczdp |
-| ChID | https://share.weiyun.com/Mix4q2ns |
+| ChID | https://share.weiyun.com/8KJE3NOz |
 
 __Named entity recognition__:
 
