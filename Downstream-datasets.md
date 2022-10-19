@@ -60,7 +60,7 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 | CoLA | https://share.weiyun.com/n5kPUmsr |
 | SST-2 | https://share.weiyun.com/48noHt6Y |
 | MRPC | https://share.weiyun.com/7nXAjpYo |
-| STS-B | https://share.weiyun.com/hMuQmwMx |
+| STS-B | https://share.weiyun.com/8DJUM18K |
 | QQP | https://share.weiyun.com/1k6IGbfj |
 | MNLI | https://share.weiyun.com/9QbFtF02 |
 | QNLI | https://share.weiyun.com/J7LQKCYY |
