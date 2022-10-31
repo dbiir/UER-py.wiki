@@ -13,3 +13,4 @@ News Commentary v13 consists of parallel data and can be downloaded [here](https
 | :----: | :----: |
 | news-Commentary-v13-en-zh | https://share.weiyun.com/PLMxw6ae |
 | news-Commentary-v13-zh-en | https://share.weiyun.com/5rMwRhDi |
+| news-Commentary-v13-en-zh_sampled | https://share.weiyun.com/1KTxq3Dc |
