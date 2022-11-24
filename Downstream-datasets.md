@@ -62,7 +62,7 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 | MRPC | https://share.weiyun.com/7nXAjpYo |
 | STS-B | https://share.weiyun.com/8DJUM18K |
 | QQP | https://share.weiyun.com/1k6IGbfj |
-| MNLI | https://share.weiyun.com/9QbFtF02 |
+| MNLI | https://share.weiyun.com/tzMoGpIe |
 | QNLI | https://share.weiyun.com/J7LQKCYY |
 | RTE | https://share.weiyun.com/EnGVoElX |
 | WNLI | https://share.weiyun.com/752vzwjP |
