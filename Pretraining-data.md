@@ -7,7 +7,7 @@ CLUECorpusSmall consists of news, web, wiki, and comments corpus. The original d
 | CLUECorpusSmall (BERT format) | https://share.weiyun.com/9SPPGUOK |
 
 ## News Commentary v13 (ZH-EN)
-News Commentary v13 consists of parallel data and can be downloaded [here](https://statmt.org/wmt18/translation-task.html#download).
+News Commentary v13 consists of parallel data and can be downloaded from [here](https://statmt.org/wmt18/translation-task.html#download).
 
 | Corpus | Link |
 | :----: | :----: |
@@ -16,7 +16,7 @@ News Commentary v13 consists of parallel data and can be downloaded [here](https
 | news-Commentary-v13-en-zh_sampled | https://share.weiyun.com/1KTxq3Dc |
 
 ## CIFAR100_nolabel
-CIFAR100_nolabel consists of 50 thousand images which can be used by unsupervised pre-training.
+CIFAR100_nolabel consists of 50 thousand images which can be used by unsupervised pre-training. CIFAR_100 can be downloaded from [here](https://www.cs.toronto.edu/~kriz/cifar.html)
 
 | Corpus | Link |
 | :----: | :----: |
