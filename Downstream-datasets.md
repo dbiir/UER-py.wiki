@@ -3,7 +3,7 @@
 
 __Classification__:
 
-| Dataset | Link or path in the project |
+| Dataset | Link |
 | :----: | :----: |
 | TNEWS | https://share.weiyun.com/maExfIeO |
 | CSL | https://share.weiyun.com/LftIGlIT |
@@ -15,7 +15,7 @@ __Classification__:
 
 __Machine reading comprehension__:
 
-| Dataset | Link or path in the project |
+| Dataset | Link |
 | :----: | :----: |
 | CMRC2018 | https://share.weiyun.com/KwAbnX60 |
 | C3 | https://share.weiyun.com/JDpgczdp |
@@ -23,7 +23,7 @@ __Machine reading comprehension__:
 
 __Named entity recognition__:
 
-| Dataset | Link or path in the project |
+| Dataset | Link |
 | :----: | :----: |
 | CLUENER2020 | https://share.weiyun.com/smSMtLkn |
 
@@ -32,7 +32,7 @@ __Named entity recognition__:
 ## Baidu ERNIE
 ERNIE provides 5 Chinese datasets in its first version and use them to test ERNIE's performance.
 
-| Dataset | Link or path in the project |
+| Dataset | Link |
 | :----: | :----: |
 | ChnSentiCorp | https://share.weiyun.com/BRujeOQT |
 | LCQMC | https://share.weiyun.com/5Fmf2SZ |
@@ -44,7 +44,7 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 
 ## Competition dataset
 
-| Dataset | Link or path in the project |
+| Dataset | Link |
 | :----: | :----: |
 | SMP2020-EWECT | https://share.weiyun.com/uFGEhrWp |
 | SMP2019-ECISA | https://share.weiyun.com/MgHL8QSI |
@@ -55,7 +55,7 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 ## GLUE benchmark
 [GLUE](https://gluebenchmark.com/) is an English Language Understanding Evaluation benchmark which contains classification and regression tasks. We convert the datasets in GLUE to TSV format so that UER can load them directly.
 
-| Dataset | Link or path in the project |
+| Dataset | Link |
 | :----: | :----: |
 | CoLA | https://share.weiyun.com/n5kPUmsr |
 | SST-2 | https://share.weiyun.com/48noHt6Y |
@@ -66,3 +66,12 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 | QNLI | https://share.weiyun.com/J7LQKCYY |
 | RTE | https://share.weiyun.com/EnGVoElX |
 | WNLI | https://share.weiyun.com/752vzwjP |
+
+<br/>
+
+## Vision dataset
+
+| Dataset | Link |
+| :----: | :----: |
+| CIFAR10 | https://share.weiyun.com/s4oS4HWN |
+| CIFAR100 | https://share.weiyun.com/7UJfHbib |
