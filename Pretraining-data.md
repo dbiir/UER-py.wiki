@@ -16,7 +16,7 @@ News Commentary v13 consists of parallel data and can be downloaded from [here](
 | news-Commentary-v13-en-zh_sampled | https://share.weiyun.com/1KTxq3Dc |
 
 ## CIFAR100_nolabel
-CIFAR100_nolabel consists of 50 thousand images which can be used by unsupervised pre-training. CIFAR_100 can be downloaded from [here](https://www.cs.toronto.edu/~kriz/cifar.html)
+CIFAR100_nolabel consists of 50 thousand images which can be used by unsupervised pre-training. CIFAR100_nolabel can be downloaded from [here](https://www.cs.toronto.edu/~kriz/cifar.html)
 
 | Corpus | Link |
 | :----: | :----: |
