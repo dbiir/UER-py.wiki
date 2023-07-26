@@ -247,7 +247,7 @@ python3 inference/run_cmrc_infer.py --load_model_path models/cmrc_model.bin \
 <br>
 
 ## Cross validation for classification
-UER-py supports cross validation for classification. The example of using cross validation on [SMP2020-EWECT](http://39.97.118.137/), a competition dataset:
+UER-py supports cross validation for classification. The example of using cross validation on [SMP2020-EWECT](https://smp2020ewect.github.io/), a competition dataset:
 ```
 CUDA_VISIBLE_DEVICES=0 python3 finetune/run_classifier_cv.py --pretrained_model_path models/google_zh_model.bin \
                                                              --vocab_path models/google_zh_vocab.txt \
@@ -262,11 +262,11 @@ The results of *google_zh_model.bin* are 79.1/63.8 (Accuracy/Marco F1).
 *--output_path* specifies the path of the fine-tuned model. *--folds_num* models are saved and the *fold ID* suffix is added to the model's name.
 *--train_features_path* specifies the path of out-of-fold (OOF) predictions. *run_classifier_cv.py* generates probabilities over classes on each fold by training a model on the other folds in the dataset. *train_features.npy* can be used as features for stacking. More details are introduced in [*Competition solutions*](https://github.com/dbiir/UER-py/wiki/Competition-solutions) section.
 
-We can further try different pre-trained models. For example, we download [*RoBERTa-wwm-ext-large from HIT*](https://github.com/ymcui/Chinese-BERT-wwm) and convert it into UER's format:
+We can further try different pre-trained models. For example, we download [*RoBERTa-wwm-ext-large from HIT*](https://github.com/ymcui/Chinese-BERT-wwm) and convert it into UER format:
 ```
 python3 scripts/convert_bert_from_huggingface_to_uer.py --input_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_model.bin \
-                                                                    --output_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_uer_model.bin \
-                                                                    --layers_num 24
+                                                        --output_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_uer_model.bin \
+                                                        --layers_num 24
 
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/chinese_roberta_wwm_large_ext_pytorch/pytorch_uer_model.bin \
                                                                --vocab_path models/google_zh_vocab.txt \
@@ -276,9 +276,9 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_mode
                                                                --output_model_path models/classifier_model.bin \
                                                                --folds_num 5 --epochs_num 3 --batch_size 32
 ```
-The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). Notice that *models/bert/large_config.json* configuration file is used.
+The results of *RoBERTa-wwm-ext-large* are 80.3/66.8 (Accuracy/Marco F1). Notice that *models/bert/large_config.json* configuration file is used. For ease of use, we have converted many pre-trained weights from other organizations into UER format. One can see [Modelzoo](https://github.com/dbiir/UER-py/wiki/Modelzoo) for more information.
 
-The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/hn7kp9bs) pre-trained model:
+The example of using our [review-corpus RoBERTa-large](https://share.weiyun.com/xKSIKum5) pre-trained model:
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/review_roberta_large_model.bin \
                                                                --vocab_path models/google_zh_vocab.txt \
@@ -289,7 +289,7 @@ CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_mode
                                                                --folds_num 5 --learning_rate 1e-5 --epochs_num 3 --batch_size 32 --seed 11
 ```
 The results are 81.3/68.4 (Accuracy/Marco F1), which are very competitive compared with other open-source pre-trained models. The corpus used by the above pre-trained model is highly similar with SMP2020-EWECT, a Weibo review dataset. <br>
-Sometimes large model does not converge. We need to try different random seeds by specifying *--seed*. 
+Sometimes large model does not converge. We need to try different random seeds by specifying *--seed*.
 
 <br>
 
@@ -425,22 +425,22 @@ python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gpt2_seq
                                --test_path beginning.txt --prediction_path generated_text.txt \
                                --seq_length 128
 ```
-Users can download *cluecorpussmall_gpt2_seq1024_model.bin* from [here](https://share.weiyun.com/0eAlQWRB). *beginning.txt* contains the beginning of a document.
+Users can download *cluecorpussmall_gpt2_seq1024_model.bin* from [here](https://share.weiyun.com/e2HnQEvn). *beginning.txt* contains the beginning of a document.
 
-The example of using [LSTM language model](https://share.weiyun.com/XFc4hcn6) to generate text:
+The example of using [LSTM language model](https://share.weiyun.com/poDHsFRu) to generate text:
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
-                               --config_path models/rnn_config.json \
+                               --config_path models/rnn/lstm_config.json \
                                --test_path beginning.txt --prediction_path generated_text.txt \
                                --seq_length 128
 ```
 
-The example of using [GatedCNN language model](https://share.weiyun.com/VLe8O6kM) to generate text:
+The example of using [GatedCNN language model](https://share.weiyun.com/82xnmi9l) to generate text:
 ```
 python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gatedcnn_lm_model.bin \
                                --vocab_path models/google_zh_vocab.txt \
-                               --config_path models/gatedcnn_9_config.json \
+                               --config_path models/cnn/gatedcnn_9_config.json \
                                --test_path beginning.txt --prediction_path generated_text.txt \
                                --seq_length 128
 ```
