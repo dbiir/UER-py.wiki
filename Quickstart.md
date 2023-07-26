@@ -176,7 +176,9 @@ Notice that *corpora/book_review.txt* (instead of *corpora/book_review_bert.txt*
 <br>
 
 ## Downstream task fine-tuning with BERT
-Besides classification, UER-py also supports other downstream tasks. For example, *run_classifier.py* can be also used for text pair classification. We can download the text pair classification dataset LCQMC in [Datasets](https://github.com/dbiir/UER-py/wiki/Datasets) section and fine-tune the pre-trained model on it: 
+Besides classification, UER-py also supports other downstream tasks. Various datasets can be downloaded in [Downstream datasets](https://github.com/dbiir/UER-py/wiki/Downstream-datasets) section. We respectively download LCQMC, MSRA-NER, CMRC2018 datasets and put them in *datasets* folder.
+
+We could use *run_classifier.py* for text pair classification:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/google_zh_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
@@ -212,7 +214,7 @@ python3 finetune/run_ner.py --pretrained_model_path models/google_zh_model.bin \
                             --epochs_num 5 --batch_size 16
 ```
 *--label2id_path* specifies the path of label2id file for named entity recognition.
-Then we do inference with the fine-tuned ner model:
+Then we do inference with the fine-tuned NER model:
 ```
 python3 inference/run_ner_infer.py --load_model_path models/ner_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
@@ -232,7 +234,7 @@ python3 finetune/run_cmrc.py --pretrained_model_path models/google_zh_model.bin 
                              --epochs_num 2 --batch_size 8 --seq_length 512
 ```
 We don't specify the *--test_path* because CMRC2018 dataset doesn't provide labels for testset. 
-Then we do inference with the fine-tuned cmrc model:
+Then we do inference with the fine-tuned MRC model:
 ```
 python3 inference/run_cmrc_infer.py --load_model_path models/cmrc_model.bin \
                                     --vocab_path models/google_zh_vocab.txt \
