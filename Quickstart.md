@@ -1,5 +1,5 @@
 ## Pre-training and text classification with BERT
-This section uses several commonly-used examples to demonstrate how to use UER-py. More details are discussed in Instructions section. We firstly use BERT model on Douban book review classification dataset. We pre-train model on book review corpus and then fine-tune it on book review classification dataset. There are three input files: book review corpus, book review classification dataset, and vocabulary. All files are encoded in UTF-8 and included in this project.
+This section uses several commonly-used examples to demonstrate how to use UER-py. More details are discussed in Instructions section. We firstly use BERT (a text pre-training model) on book review sentiment classification dataset. We pre-train model on book review corpus and then fine-tune it on book review sentiment classification dataset. There are three input files: book review corpus, book review sentiment classification dataset, and vocabulary. All files are encoded in UTF-8 and included in this project.
 
 The format of the corpus for BERT is as follows (one sentence per line and documents are delimited by empty lines)：
 ```
@@ -68,7 +68,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/finetuned_mod
 ```
 *--test_path* specifies the path of the file to be predicted. The file should contain text_a column.
 *--prediction_path* specifies the path of the file with prediction results.
-We need to explicitly specify the number of labels by *--labels_num*. Douban book review is a two-way classification dataset.
+We need to explicitly specify the number of labels by *--labels_num*. The above dataset is a two-way classification dataset.
 
 We can also use *google_zh_model.bin* and fine-tune it on downstream classification dataset:
 ```
@@ -93,14 +93,14 @@ As mentioned above, the information related to the model is generally placed in 
   "max_seq_length": 512,
   "dropout": 0.1,
   "data_processor": "bert"
-  "embedding": "word_pos_seg",
+  "embedding": ["word", "pos", "seg"],
   "encoder": "transformer",
   "mask": "fully_visible",
   "target": ["mlm", "sp"],
   "tie_weights": true
 }
 ```
-The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *"embedding": "word_pos_seg"* is used. BERT uses Transformer encoder (*"encoder": "transformer"*). Since the word token can attend to all tokens, we use *fully_visible* mask type (*"mask": "fully_visible"*). In terms of target, BERT uses Masked LM and Next Sentence Prediction (*"target": \["mlm", "sp"\]*). *"tie_weights": true* specifies that parameters are shared between the embedding layer and the layer before the softmax. The format of the *dataset.pt* should be specified in pre-training stage (*"data_processor": "bert"*) and should be coincident with the format in preprocess stage (*--data_processor bert*).
+The embedding layer of BERT is the sum of word (token), position, and segment embeddings and therefore *"embedding": \["word", "pos", "seg"\]* is used. BERT uses Transformer encoder (*"encoder": "transformer"*). Since the word token can attend to all tokens, we use *fully_visible* mask type (*"mask": "fully_visible"*). In terms of target, BERT uses Masked LM and Next Sentence Prediction (*"target": \["mlm", "sp"\]*). *"tie_weights": true* specifies that parameters are shared between the embedding layer and the layer before the softmax. The format of the *dataset.pt* should be specified in pre-training stage (*"data_processor": "bert"*) and should be coincident with the format in preprocess stage (*--data_processor bert*).
 
 <br>
 
@@ -309,20 +309,20 @@ Then we remove the training step suffix of pre-trained model and fine-tune it on
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_lstm_lm_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/rnn_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 1e-3 --epochs_num 5 --batch_size 64 \
                                    --pooling mean
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/rnn_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                            --pooling mean --labels_num 2
 ```
-We can achieve over 84.6 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training can only achieve around 81 accuracy.
+We can achieve around 85 accuracy on testset, which is a competitive result. Using the same LSTM encoder without pre-training only achieves around 81 accuracy.
 <br>
 
 UER-py also includes many other pre-training models. We download [*cluecorpussmall_elmo_model.bin*](https://share.weiyun.com/xezGTd86) for pre-trained ELMo model. The model is pre-trained on CLUECorpusSmall corpus for 500,000 steps:
@@ -409,9 +409,9 @@ The example of fine-tuning GPT-2 on classification dataset:
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gpt2_seq1024_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gpt2/config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32 \
                                    --pooling mean
 ```
@@ -470,23 +470,23 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --learning_rate 1e-4 --batch_size 64 \
                     --data_processor mlm --target mlm --tie_weights
 ```
-In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/text datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/douban_book_review/* folder and put them in *datasets/douban_book_review_seg/* folder:
+In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/test datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/book_review/* folder and put them in *datasets/book_review_seg/* folder:
 ```
 mv models/book_review_word_model.bin-5000 models/book_review_word_model.bin
 
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_word_model.bin \
                                    --vocab_path models/book_review_word_vocab.txt --tokenizer space \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review_seg/train.tsv \
-                                   --dev_path datasets/douban_book_review_seg/dev.tsv \
-                                   --test_path datasets/douban_book_review_seg/test.tsv \
+                                   --train_path datasets/book_review_seg/train.tsv \
+                                   --dev_path datasets/book_review_seg/dev.tsv \
+                                   --test_path datasets/book_review_seg/test.tsv \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/book_review_word_vocab.txt --tokenizer space \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/douban_book_review_seg/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review_seg/prediction.tsv \
+                                          --test_path datasets/book_review_seg/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review_seg/prediction.tsv \
                                           --labels_num 2
 ```
 
@@ -511,16 +511,16 @@ mv models/book_review_word_sentencepiece_model.bin-5000 models/book_review_word_
 python3 finetune/run_classifier.py --pretrained_model_path models/book_review_word_sentencepiece_model.bin \
                                    --spm_model_path models/cluecorpussmall_spm.model \
                                    --config_path models/bert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --spm_model_path models/cluecorpussmall_spm.model \
                                           --config_path models/bert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2
 ```
 The text is tokenized by the SentencePiece model trained on the CLUECorpusSmall corpus (*--spm_model_path models/cluecorpussmall_spm.model*).
