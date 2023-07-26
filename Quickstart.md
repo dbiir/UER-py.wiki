@@ -450,7 +450,7 @@ python3 scripts/generate_lm.py --load_model_path models/cluecorpussmall_gatedcnn
 ## Using different tokenizers and vocabularies
 In most cases, we use *--vocab_path models/google_zh_vocab.txt* and *--tokenizer bert* to tokenize the text. Since most scripts in this project use *--tokenizer bert* in default, *--tokenizer* is not usually explicitly specified. Next we show more use cases of tokenizers and vocabularies.
 
-*--tokenizer bert* is based on character when processing Chinese. To pre-train word-based model and fine-tine it, we firstly do word segmentation on corpus and words are separated by spaces. Then we build vocabulary based on the corpus:
+*--tokenizer bert* is based on character when processing Chinese. To pre-train word-based model and fine-tine it, we firstly do word segmentation on *corpora/book_review.txt* corpus and words are separated by spaces. Then we build vocabulary based on the corpus:
 ```
 python3 scripts/build_vocab.py --corpus_path corpora/book_review_seg.txt \
                                --output_path models/book_review_word_vocab.txt \
@@ -470,7 +470,7 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --report_steps 500 \
                     --learning_rate 1e-4 --batch_size 64 \
-                    --data_processor mlm --target mlm --tie_weights
+                    --data_processor mlm --target mlm
 ```
 In fine-tuning and inference stages, we also need to explicitly specify *--vocab_path models/book_review_word_vocab.txt* and *--tokenizer space*. The text in train/dev/test datasets (text_a and text_b columns) should be processed by the same word segmentation tool. We do word segmentation on files in *datasets/book_review/* folder and put them in *datasets/book_review_seg/* folder:
 ```
@@ -506,7 +506,7 @@ python3 pretrain.py --dataset_path book_review_word_sentencepiece_dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 5000 --save_checkpoint_steps 2500 --report_steps 500 \
                     --learning_rate 1e-4 --batch_size 64 \
-                    --data_processor mlm --target mlm --tie_weights
+                    --data_processor mlm --target mlm
 
 mv models/book_review_word_sentencepiece_model.bin-5000 models/book_review_word_sentencepiece_model.bin
 
@@ -530,4 +530,4 @@ The text is tokenized by the SentencePiece model trained on the CLUECorpusSmall 
 To use character-based tokenizer, one can use *--vocab_path models/google_zh_vocab.txt* and *--tokenizer char* to substitute *--spm_model_path models/cluecorpussmall_spm.model* and other options are the same as above.
 *models/google_zh_vocab.txt* can be used since it is based on character for Chinese.
 
-More details can be found in [Tokenization and vocabulary](https://github.com/dbiir/UER-py/wiki/https://github.com/dbiir/UER-py/wiki/Tokenization-and-vocabulary).
+More details can be found in [Tokenization and vocabulary](https://github.com/dbiir/UER-py/wiki/Tokenization-and-vocabulary).
