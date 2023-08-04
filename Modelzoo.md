@@ -1,7 +1,7 @@
-With the help of UER, we pre-trained models of different properties (for example, models based on different corpora, encoders, and targets). All pre-trained weights introduced in this section are in UER format and can be loaded by UER directly. More pre-trained weights will be released in the near future. Unless otherwise noted, Chinese pre-trained models use BERT tokenizer and *models/google_zh_vocab.txt* as vocabulary (which is used in original BERT project). *models/bert/base_config.json* is used as configuration file in default. Commonly-used vocabulary and configuration files are included in *models/* folder and users do not need to download them. In addition, We use *scripts/convert_xxx_from_uer_to_huggingface.py* to convert pre-trained weights into format that Huggingface Transformers supports, and upload them to [Huggingface model hub (uer)](https://huggingface.co/uer). In the rest of the section, we provide download links of pre-trained weights and the right ways of using them. Notice that, for space constraint, more details of a pre-trained weight are discussed in corresponding Huggingface model hub. We will provide the link of Huggingface model hub when we introduce the pre-trained weight. 
+With the help of UER, we pre-trained models of different properties (e.g. models based on different corpora, encoders, and targets). All pre-trained weights introduced in this section are in UER format and can be loaded by UER directly. More pre-trained weights will be released in the near future. Unless otherwise noted, Chinese pre-trained models use BERT tokenizer and *models/google_zh_vocab.txt* as vocabulary (which is used in original BERT project). *models/bert/base_config.json* is used as configuration file in default. Commonly-used vocabulary and configuration files are included in *models/* folder and users do not need to download them. In addition, We use *scripts/convert_xxx_from_uer_to_huggingface.py* to convert pre-trained weights into format that Huggingface Transformers supports, and upload them to [Huggingface model hub (uer)](https://huggingface.co/uer). In the rest of the section, we provide download links of pre-trained weights and the right ways of using them. Notice that, for space constraint, more details of a pre-trained weight are discussed in corresponding Huggingface model hub. We will provide the link of Huggingface model hub when we introduce the pre-trained weight. 
 
 ## Chinese RoBERTa Pre-trained Weights
-This is the set of 24 Chinese RoBERTa weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. We only provide configuration files for Tiny，Mini，Small，Medium，Base，and Large models. To load other models, we need to modify *emb_size*，*feedforward_size*，*hidden_size*，*heads_num*，*layers_num* in the configuration file. Notice that *emb_size* = *emb_size*, *feedforward_size* = 4 * *hidden_size*, *heads_num* = *hidden_size* / 64 . More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128).
+This is the set of 24 Chinese RoBERTa weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. We only provide configuration files for Tiny，Mini，Small，Medium，Base，and Large models. To load other models, we need to modify *emb_size*，*feedforward_size*，*hidden_size*，*heads_num*，*layers_num* in the configuration file. Notice that *emb_size* = *hidden_size*, *feedforward_size* = 4 * *hidden_size*, *heads_num* = *hidden_size* / 64 . More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128).
 
 The pre-trained Chinese weight links of different layers (L) and hidden sizes (H):
 
@@ -31,9 +31,9 @@ or use it on downstream classification dataset：
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 3e-4 --epochs_num 8 --batch_size 64
 ```
 
@@ -42,11 +42,59 @@ In fine-tuning stage, pre-trained models of different sizes usually require diff
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_tiny_seq512_model.bin \
                                         --vocab_path models/google_zh_vocab.txt \
                                         --config_path models/bert/tiny_config.json \
-                                        --train_path datasets/douban_book_review/train.tsv \
-                                        --dev_path datasets/douban_book_review/dev.tsv \
+                                        --train_path datasets/book_review/train.tsv \
+                                        --dev_path datasets/book_review/dev.tsv \
                                         --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128) through above grid search script.
+
+## Chinese RoBERTa-WWM Pre-trained Weights
+This is the set of 6 Chinese RoBERTa-WWM weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. Whole word masking (WWM) have better performance according to our experimental results. More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/roberta-tiny-wwm-chinese-cluecorpussmall)
+
+The pre-trained Chinese weight links of different sizes:
+
+|           Link           |
+| :-----------------------:|
+| [**L=2/H=128 (Tiny)**][roberta_wwm_tiny] |
+| [**L=4/H=256 (Mini)**][roberta_wwm_mini] |
+| [**L=4/H=512 (Small)**][roberta_wwm_small] |
+| [**L=8/H=512 (Medium)**][roberta_wwm_medium] |
+| [**L=12/H=768 (Base)**][roberta_wwm_base] |
+| [**L=24/H=1024 (Large)**][roberta_wwm_large] |
+
+Take the RoBERTa-WWM Tiny weight as an example, we download the RoBERTa-WWM Tiny weight through the above link and put it in *models/* folder. We can either conduct further pre-training upon it:
+```
+python3 preprocess.py --corpus_path corpora/book_review.txt --vocab_path models/google_zh_vocab.txt \
+                      --dataset_path dataset.pt --processes_num 8 --data_processor mlm
+
+python3 pretrain.py --dataset_path dataset.pt --pretrained_model_path models/cluecorpussmall_roberta_wwm_tiny_seq512_model.bin \
+                    --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json \
+                    --output_model_path models/output_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --total_steps 5000 --save_checkpoint_steps 2500 --batch_size 64 \
+                    --data_processor mlm --target mlm
+```
+
+or use it on downstream classification dataset：
+```
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_tiny_seq512_model.bin \
+                                   --vocab_path models/google_zh_vocab.txt --config_path models/bert/tiny_config.json
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
+                                   --learning_rate 3e-4 --epochs_num 8 --batch_size 64
+```
+
+The example of using grid search to find best hyper-parameters for RoBERTa-WWM model:
+```
+python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_tiny_seq512_model.bin \
+                                        --vocab_path models/google_zh_vocab.txt \
+                                        --config_path models/bert/tiny_config.json \
+                                        --train_path datasets/book_review/train.tsv \
+                                        --dev_path datasets/book_review/dev.tsv
+                                        --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
+```
+We can reproduce the experimental results reported [here](https://huggingface.co/uer/roberta-tiny-wwm-chinese-cluecorpussmall) through above grid search script.
 
 ## Chinese word-based RoBERTa Pre-trained Weights
 This is the set of 5 Chinese word-based RoBERTa weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. Google sentencepiece is used as tokenizer tool and *models/cluecorpussmall_spm.model* is used as sentencepiece model. Most Chinese pre-trained weights are based on Chinese character. Compared with character-based models, word-based models are faster (because of shorter sequence length) and have better performance according to our experimental results. More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/roberta-tiny-word-chinese-cluecorpussmall)
@@ -79,9 +127,9 @@ or use it on downstream classification dataset：
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
                                    --spm_model_path models/cluecorpussmall_spm.model \
                                    --config_path models/bert/tiny_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 3e-4 --epochs_num 8 --batch_size 64
 ```
 
@@ -90,8 +138,8 @@ The example of using grid search to find best hyper-parameters for word-based mo
 python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpussmall_word_roberta_tiny_seq512_model.bin \
                                         --spm_model_path models/cluecorpussmall_spm.model \
                                         --config_path models/bert/tiny_config.json \
-                                        --train_path datasets/douban_book_review/train.tsv \
-                                        --dev_path datasets/douban_book_review/dev.tsv
+                                        --train_path datasets/book_review/train.tsv \
+                                        --dev_path datasets/book_review/dev.tsv
                                         --learning_rate_list 3e-5 1e-4 3e-4 --epochs_num_list 3 5 8 --batch_size_list 32 64
 ```
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/roberta-tiny-word-chinese-cluecorpussmall) through above grid search script.
@@ -133,9 +181,9 @@ or use it on downstream classification dataset：
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_gpt2_distil_seq1024_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/gpt2/distil_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 3e-5 --epochs_num 8 --batch_size 64
 ```
 
@@ -161,16 +209,16 @@ Take the CLUECorpusSmall ALBERT-base weight as an example, we download the CLUEC
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_albert_base_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt --config_path models/albert/base_config.json \
-                                   --train_path datasets/douban_book_review/train.tsv \
-                                   --dev_path datasets/douban_book_review/dev.tsv \
-                                   --test_path datasets/douban_book_review/test.tsv \
+                                   --train_path datasets/book_review/train.tsv \
+                                   --dev_path datasets/book_review/dev.tsv \
+                                   --test_path datasets/book_review/test.tsv \
                                    --learning_rate 2e-5 --epochs_num 3 --batch_size 64
 
 python3 inference/run_classifier_infer.py --load_model_path models/finetuned_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
                                           --config_path models/albert/base_config.json \
-                                          --test_path datasets/douban_book_review/test_nolabel.tsv \
-                                          --prediction_path datasets/douban_book_review/prediction.tsv \
+                                          --test_path datasets/book_review/test_nolabel.tsv \
+                                          --prediction_path datasets/book_review/prediction.tsv \
                                           --labels_num 2
 ```
 
@@ -337,122 +385,99 @@ The link and detailed description of different pre-trained weights:
 | [**English RoBERTa-Base**][roberta_base_en] | Configuration file: *models/xlm-roberta/base_config.json* <br> Vocabulary: *models/huggingface_gpt2_vocab.txt models/huggingface_gpt2_merges.txt* <br> Tokenizer: BPETokenizer | https://huggingface.co/roberta-base |
 | [**English RoBERTa-Large**][roberta_large_en] | Configuration file: *models/xlm-roberta/large_config.json* <br> Vocabulary: *models/huggingface_gpt2_vocab.txt models/huggingface_gpt2_merges.txt* <br> Tokenizer: BPETokenizer | https://huggingface.co/roberta-large |
 
-## More pre-trained Weights
 
-Models pre-trained by UER:
-<table>
-<tr align="center"><th> Pre-trained model <th> Link <th> Description 
-<tr align="center"><td> Wikizh(word-based)+BertEncoder+BertTarget <td> Model: https://share.weiyun.com/5s4HVMi Vocab: https://share.weiyun.com/5NWYbYn <td> Word-based BERT model pre-trained on Wikizh. Training steps: 500,000
-<tr align="center"><td> RenMinRiBao+BertEncoder+BertTarget <td> https://share.weiyun.com/5JWVjSE <td> The training corpus is news data from People's Daily (1946-2017).
-<tr align="center"><td> Webqa2019+BertEncoder+BertTarget <td> https://share.weiyun.com/5HYbmBh <td> The training corpus is WebQA, which is suitable for datasets related with social media, e.g. LCQMC and XNLI. Training steps: 500,000
-<tr align="center"><td> Weibo+BertEncoder+BertTarget <td> https://share.weiyun.com/5ZDZi4A <td> The training corpus is Weibo.
-<tr align="center"><td> Weibo+BertEncoder(large)+MlmTarget <td> https://share.weiyun.com/CFKyMkp3 <td> The training corpus is Weibo. The configuration file is bert_large_config.json
-<tr align="center"><td> Reviews+BertEncoder+MlmTarget <td> https://share.weiyun.com/tBgaSx77 <td> The training corpus is reviews.
-<tr align="center"><td> Reviews+BertEncoder(large)+MlmTarget <td> https://share.weiyun.com/hn7kp9bs <td> The training corpus is reviews. The configuration file is bert_large_config.json
-<tr align="center"><td> MixedCorpus+BertEncoder(xlarge)+MlmTarget <td> https://share.weiyun.com/J9rj9WRB <td> Pre-trained on mixed large Chinese corpus. The configuration file is bert_xlarge_config.json
-<tr align="center"><td> MixedCorpus+BertEncoder(xlarge)+BertTarget(WWM) <td> https://share.weiyun.com/UsI0OSeR <td> Pre-trained on mixed large Chinese corpus. The configuration file is bert_xlarge_config.json
-<tr align="center"><td> MixedCorpus+BertEncoder(large)+MlmTarget <td> https://share.weiyun.com/5G90sMJ <td> Pre-trained on mixed large Chinese corpus. The configuration file is bert_large_config.json
-<tr align="center"><td> MixedCorpus+BertEncoder(base)+BertTarget <td> https://share.weiyun.com/5QOzPqq <td> Pre-trained on mixed large Chinese corpus. The configuration file is bert_base_config.json
-<tr align="center"><td> MixedCorpus+BertEncoder(small)+BertTarget <td> https://share.weiyun.com/fhcUanfy <td> Pre-trained on mixed large Chinese corpus. The configuration file is bert_small_config.json
-<tr align="center"><td> MixedCorpus+BertEncoder(tiny)+BertTarget <td> https://share.weiyun.com/yXx0lfUg <td> Pre-trained on mixed large Chinese corpus. The configuration file is bert_tiny_config.json
-<tr align="center"><td> MixedCorpus+GptEncoder+LmTarget <td> https://share.weiyun.com/51nTP8V <td> Pre-trained on mixed large Chinese corpus. Training steps: 500,000 (with sequence lenght of 128) + 100,000 (with sequence length of 512)
-<tr align="center"><td> Reviews+LstmEncoder+LmTarget <td> https://share.weiyun.com/57dZhqo  <td> The training corpus is amazon reviews + JDbinary reviews + dainping reviews (11.4M reviews in total). Language model target is used. It is suitable for datasets related with reviews. It achieves over 5 percent improvements on some review datasets compared with random initialization. Set hidden_size in models/rnn_config.json to 512 before using it. Training steps: 200,000; Sequence length: 128;
-<tr align="center"><td> (MixedCorpus & Amazon reviews)+LstmEncoder+(LmTarget & ClsTarget) <td> https://share.weiyun.com/5B671Ik  <td> Firstly pre-trained on mixed large Chinese corpus with LM target. And then is pre-trained on Amazon reviews with lm target and cls target. It is suitable for datasets related with reviews. It can achieve comparable results with BERT on some review datasets. Training steps: 500,000 + 100,000; Sequence length: 128
-<tr align="center"><td> IfengNews+BertEncoder+BertTarget <td> https://share.weiyun.com/5HVcUWO <td> The training corpus is news data from Ifeng website. We use news title to predict news abstract. Training steps: 100,000; Sequence length: 128
-<tr align="center"><td> jdbinary+BertEncoder+ClsTarget <td> https://share.weiyun.com/596k2bu <td> The training corpus is review data from JD (jingdong). CLS target is used for pre-training. It is suitable for datasets related with shopping reviews. Training steps: 50,000; Sequence length: 128
-<tr align="center"><td> jdfull+BertEncoder+MlmTarget <td> https://share.weiyun.com/5L6EkUF <td> The training corpus is review data from JD (jingdong). MLM target is used for pre-training. Training steps: 50,000; Sequence length: 128
-<tr align="center"><td> Amazonreview+BertEncoder+ClsTarget <td> https://share.weiyun.com/5XuxtFA <td> The training corpus is review data from Amazon (including book reviews, movie reviews, and etc.). Classification target is used for pre-training. It is suitable for datasets related with reviews, e.g. accuracy is improved on Douban book review datasets from 87.6 to 88.5 (compared with Google BERT). Training steps: 20,000; Sequence length: 128
-<tr align="center"><td> XNLI+BertEncoder+ClsTarget <td> https://share.weiyun.com/5oXPugA <td> Infersent with BertEncoder
-</table>
-MixedCorpus contains baidubaike, Wikizh, WebQA, RenMinRiBao, literature, and reviews.
+[2_128]:https://share.weiyun.com/xi3wuxKF
+[2_256]:https://share.weiyun.com/Rj9TQJc9
+[2_512]:https://share.weiyun.com/KpISmBlT
+[2_768]:https://share.weiyun.com/nnnB4hyf
+[4_128]:https://share.weiyun.com/SjnGtJVj
+[4_256]:https://share.weiyun.com/luB65HjL
+[4_512]:https://share.weiyun.com/EWebFRsQ
+[4_768]:https://share.weiyun.com/KlJkBMgR
+[6_128]:https://share.weiyun.com/OqnfCRM0
+[6_256]:https://share.weiyun.com/hRKVslPN
+[6_512]:https://share.weiyun.com/X854FHh6
+[6_768]:https://share.weiyun.com/jgAu53w9
+[8_128]:https://share.weiyun.com/NEySi3h3
+[8_256]:https://share.weiyun.com/rvOQ8qNd
+[8_512]:https://share.weiyun.com/dMmmwPdF
+[8_768]:https://share.weiyun.com/BetxgEMy
+[10_128]:https://share.weiyun.com/yhfbt6lu
+[10_256]:https://share.weiyun.com/co72TUXI
+[10_512]:https://share.weiyun.com/VkvdJGXE
+[10_768]:https://share.weiyun.com/r2o62TTL
+[12_128]:https://share.weiyun.com/8IHv45kk
+[12_256]:https://share.weiyun.com/ST68rj0p
+[12_512]:https://share.weiyun.com/8rJaIsPd
+[12_768]:https://share.weiyun.com/RcXmUGXa
 
-<br/>
+[roberta_wwm_tiny]:https://share.weiyun.com/wRc4jbur
+[roberta_wwm_mini]:https://share.weiyun.com/Klq9jKU9
+[roberta_wwm_small]:https://share.weiyun.com/IXb3OY05
+[roberta_wwm_medium]:https://share.weiyun.com/6XyMKJTW
+[roberta_wwm_base]:https://share.weiyun.com/nz3OtO3X
+[roberta_wwm_large]:https://share.weiyun.com/RYIQacMJ
 
-[2_128]:https://share.weiyun.com/5mXkEvxN
-[2_256]:https://share.weiyun.com/TLn5VpSW
-[2_512]:https://share.weiyun.com/nYtFjDBL
-[2_768]:https://share.weiyun.com/sHMGMv4c
-[4_128]:https://share.weiyun.com/0SlDbnSM
-[4_256]:https://share.weiyun.com/0eNSFKw9
-[4_512]:https://share.weiyun.com/SEJ0MStj
-[4_768]:https://share.weiyun.com/jk42uruV
-[6_128]:https://share.weiyun.com/tWeXueMJ
-[6_256]:https://share.weiyun.com/1Ku03xFM
-[6_512]:https://share.weiyun.com/WEvmJUOD
-[6_768]:https://share.weiyun.com/m5AMthBU
-[8_128]:https://share.weiyun.com/r0M1pJsV
-[8_256]:https://share.weiyun.com/xk1SN8V9
-[8_512]:https://share.weiyun.com/vpnaZ5jp
-[8_768]:https://share.weiyun.com/NT67VIap
-[10_128]:https://share.weiyun.com/dPKrelIL
-[10_256]:https://share.weiyun.com/dbn2bG0t
-[10_512]:https://share.weiyun.com/q8yIZWje
-[10_768]:https://share.weiyun.com/dz4sgiCx
-[12_128]:https://share.weiyun.com/93UYnnSC
-[12_256]:https://share.weiyun.com/czAR5KNu
-[12_512]:https://share.weiyun.com/gv4zARxk
-[12_768]:https://share.weiyun.com/2rEWrSQz
+[word_tiny]:https://share.weiyun.com/nxl2b09i
+[word_mini]:https://share.weiyun.com/djmNJStO
+[word_small]:https://share.weiyun.com/Kan7Dwod
+[word_medium]:https://share.weiyun.com/1k5zebnh
+[word_base]:https://share.weiyun.com/7HwK9DH2
 
-[word_tiny]:https://share.weiyun.com/6mUaN18A
-[word_mini]:https://share.weiyun.com/og1Km7qM
-[word_small]:https://share.weiyun.com/SqbCfIgp
-[word_medium]:https://share.weiyun.com/yDz44dlS
-[word_base]:https://share.weiyun.com/5OXC8Rzt
+[gpt2_cluecorpussmall]:https://share.weiyun.com/e2HnQEvn
+[gpt2_distil_cluecorpussmall]:https://share.weiyun.com/RUrZtSrV
+[gpt2_poem]:https://share.weiyun.com/ighFGoTB
+[gpt2_couplet]:https://share.weiyun.com/SA86cG9P
+[gpt2_lyric]:https://share.weiyun.com/2cfxh2WD
+[gpt2_ancient]:https://share.weiyun.com/xdoqWA1S
 
-[gpt2_cluecorpussmall]:https://share.weiyun.com/0eAlQWRB
-[gpt2_distil_cluecorpussmall]:https://share.weiyun.com/IAvDbjKR
-[gpt2_poem]:https://share.weiyun.com/DKAmuOLU
-[gpt2_couplet]:https://share.weiyun.com/LbMecOGj
-[gpt2_lyric]:https://share.weiyun.com/jBv5weES
-[gpt2_ancient]:https://share.weiyun.com/d3FHbVMx
+[albert_base]:https://share.weiyun.com/xkxbffsV
+[albert_large]:https://share.weiyun.com/WyRuMh1C
 
-[albert_base]:https://share.weiyun.com/WY8Qg50t
-[albert_large]:https://share.weiyun.com/3aeuSuCS
+[t5_small]:https://share.weiyun.com/zoO8o7JB
+[t5_base]:https://share.weiyun.com/YIVogIk3
 
-[t5_small]:https://share.weiyun.com/uRNl4CXz
-[t5_base]:https://share.weiyun.com/QvVu3w5a
+[t5-v1_1_small]:https://share.weiyun.com/647o1Mnk
+[t5-v1_1_base]:https://share.weiyun.com/naTFuL9L
 
-[t5-v1_1_small]:https://share.weiyun.com/bgGh8IdJ
-[t5-v1_1_base]:https://share.weiyun.com/GxexjrxD
+[pegasus_base]:https://share.weiyun.com/F1Zgk3Jb
+[pegasus_large]:https://share.weiyun.com/Pp4tEGYd
 
-[pegasus_base]:https://share.weiyun.com/XwwlZFZ5
-[pegasus_large]:https://share.weiyun.com/3OlsabsQ
+[bart_base]:https://share.weiyun.com/RmksZCxQ
+[bart_large]:https://share.weiyun.com/59QMxio1
 
-[bart_base]:https://share.weiyun.com/PIlmx3DZ
-[bart_large]:https://share.weiyun.com/RLg7twVN
-
-[roberta_jd_full_classification]:https://share.weiyun.com/paIBCwA3
-[roberta_jd_binary_classification]:https://share.weiyun.com/f9a3HUES
-[roberta_dianping_classification]:https://share.weiyun.com/B9ceqrhh
+[roberta_jd_full_classification]:https://share.weiyun.com/YcGcMyze
+[roberta_jd_binary_classification]:https://share.weiyun.com/YtDp50BM
+[roberta_dianping_classification]:https://share.weiyun.com/PSLwepSJ
 [roberta_ifeng_classification]:https://share.weiyun.com/awR9YP7S
-[roberta_chinanews_classification]:https://share.weiyun.com/imuT6FuN
+[roberta_chinanews_classification]:https://share.weiyun.com/bUEl9Jdj
 
-[roberta_cluener2020_token_classification]:https://share.weiyun.com/FYyEsX8B
-[roberta_extractive_qa]:https://share.weiyun.com/vNsCcyuo
+[roberta_cluener2020_token_classification]:https://share.weiyun.com/4hUwjKtp
+[roberta_extractive_qa]:https://share.weiyun.com/4Xjt92Nr
 
 [sbert_chinesetextualinference_nli]:https://share.weiyun.com/Y2IJDy3A
 
-[google_zh_bert_base]:https://share.weiyun.com/A1C49VPb
-[google_zh_albert_base]:https://share.weiyun.com/UnKHNKRG
-[google_zh_albert_large]:https://share.weiyun.com/9tTUwALd
-[google_zh_albert_xlarge]:https://share.weiyun.com/mUamRQFR
-[google_zh_albert_xxlarge]:https://share.weiyun.com/0i2lX62b
+[google_zh_bert_base]:https://share.weiyun.com/FR4rPxc4
+[google_zh_albert_base]:https://share.weiyun.com/DgRASb0k
+[google_zh_albert_large]:https://share.weiyun.com/VxRYaz3c
+[google_zh_albert_xlarge]:https://share.weiyun.com/BMEl87eC
+[google_zh_albert_xxlarge]:https://share.weiyun.com/arOooqme
 
-[hfl_zh_bert_wwm]:https://share.weiyun.com/rgOiCvGj
-[hfl_zh_bert_wwm_ext]:https://share.weiyun.com/IxirLuvk
-[hfl_zh_roberta_wwm_ext]:https://share.weiyun.com/b2Pp9jdR
-[hfl_zh_roberta_wwm_large_ext]:https://share.weiyun.com/bE8SUvoM
+[hfl_zh_bert_wwm]:https://share.weiyun.com/pW4icOSH
+[hfl_zh_bert_wwm_ext]:https://share.weiyun.com/PqUhntJh
+[hfl_zh_roberta_wwm_ext]:https://share.weiyun.com/VI21g8pO
+[hfl_zh_roberta_wwm_large_ext]:https://share.weiyun.com/avTkNDHI
 
-[lstm_lm]:https://share.weiyun.com/XFc4hcn6
-[gru_lm]:https://share.weiyun.com/2m6WRATo
-[gatedcnn_lm]:https://share.weiyun.com/VLe8O6kM
-[elmo]:https://share.weiyun.com/xezGTd86
+[lstm_lm]:https://share.weiyun.com/poDHsFRu
+[gru_lm]:https://share.weiyun.com/Fc4O7ZW0
+[gatedcnn_lm]:https://share.weiyun.com/82xnmi9l
+[elmo]:https://share.weiyun.com/rVfy4n3w
 
-[bert_base_en_uncased]:https://share.weiyun.com/vsul7HBQ
-[bert_base_en_cased]:https://share.weiyun.com/aNHXBK7O
-[bert_large_en_uncased]:https://share.weiyun.com/a1GYV5uB
-[bert_large_en_cased]:https://share.weiyun.com/i4U9Ci4G
-[bert_large_wwm_en_uncased]:https://share.weiyun.com/DsVMDffa
-[bert_large_wwm_en_cased]:https://share.weiyun.com/MgrpSjIR
-[roberta_base_en]:https://share.weiyun.com/3318LGJ4
-[roberta_large_en]:https://share.weiyun.com/YRu1VBzP
+[bert_base_en_uncased]:https://share.weiyun.com/zeLtDPuL
+[bert_base_en_cased]:https://share.weiyun.com/7k99Ww6O
+[bert_large_en_uncased]:https://share.weiyun.com/MCi8mZWy
+[bert_large_en_cased]:https://share.weiyun.com/YA165UFY
+[bert_large_wwm_en_uncased]:https://share.weiyun.com/E9PRRTKw
+[bert_large_wwm_en_cased]:https://share.weiyun.com/GCQDbY9a
+[roberta_base_en]:https://share.weiyun.com/M8d6Nd2q
+[roberta_large_en]:https://share.weiyun.com/BJYDRi7J
