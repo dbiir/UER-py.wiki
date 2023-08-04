@@ -12,7 +12,6 @@
     + [Finetune the tasks](https://github.com/dbiir/UER-py/wiki/Finetune-the-tasks)
     + [Tokenization and vocabulary](https://github.com/dbiir/UER-py/wiki/Tokenization-and-vocabulary)
     + [Scripts](https://github.com/dbiir/UER-py/wiki/Scripts)
-    + [DeepSpeed support](https://github.com/dbiir/UER-py/wiki/DeepSpeed-support)
   - [Competition solutions](https://github.com/dbiir/UER-py/wiki/Competition-solutions)
     + CLUE
       - [Classification](https://github.com/dbiir/UER-py/wiki/CLUE-Classification)
@@ -36,7 +35,6 @@
     + [下游任务微调](https://github.com/dbiir/UER-py/wiki/下游任务微调)
     + [分词和词典](https://github.com/dbiir/UER-py/wiki/分词和词典)
     + [功能脚本](https://github.com/dbiir/UER-py/wiki/功能脚本)
-    + [DeepSpeed支持](https://github.com/dbiir/UER-py/wiki/DeepSpeed支持)
   - [竞赛解决方案](https://github.com/dbiir/UER-py/wiki/竞赛解决方案)
     + 中文任务测评基准CLUE
       - [分类](https://github.com/dbiir/UER-py/wiki/CLUE分类)
