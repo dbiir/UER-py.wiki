@@ -49,18 +49,18 @@ usage: pretrain.py [-h] [--dataset_path DATASET_PATH]
                    [--log_level {ERROR,INFO,DEBUG,NOSET}]
                    [--log_file_level {ERROR,INFO,DEBUG,NOSET}]
 ```
-Most pre-training models can be divided into 5 components: embedding, encoder, target embedding (optional), decoder (optional), and target. UER-py consists of these components (*--embedding --encoder --tgt_embedding --decoder --target*) , and each component includes abundant modules. Users can construct a pre-training model efficiently by combining these modules. More use cases are found in [Pretraining model examples](https://github.com/dbiir/UER-py/wiki/Pretraining-model-examples).
-Take encoder as an example, UER-py consists of the abundant encoder modules, for example:
+Most pre-training models can be divided into 5 parts: embedding, encoder, target embedding (optional), decoder (optional), and target. UER-py consists of these parts (*--embedding --encoder --tgt_embedding --decoder --target*) , and each part includes abundant modules. Users can construct a pre-training model efficiently by combining these modules. More use cases are found in [Pretraining model examples](https://github.com/dbiir/UER-py/wiki/Pretraining-model-examples).
+Take encoder as an example, UER-py consists of abundant encoder modules, for example:
 - lstm: LSTM
 - gru: GRU
 - bilstm: bi-LSTM (different from *--encoder lstm* with *--bidirectional* , see [the issue](https://github.com/pytorch/pytorch/issues/4930) for more details)
 - gatedcnn: GatedCNN
-- transformer: BERT (*--encoder transformer --mask fully_visible*); GPT-2 (*--encoder transformer --mask causal --layernorm_positioning pre*)
+- transformer: Support BERT (*--encoder transformer --mask fully_visible*), GPT-2 (*--encoder transformer --mask causal --layernorm_positioning pre*), etc.
 
 The dataset format specified in pre-training stage (*--data_processor*) should be coincident with the dataset format specified in pre-processing stage.
 
-In pre-training stage, we should provide the path, model, training environment and other information.
-In terms of path information, it is usually necessary to provide the dataset path (*--dataset_path*), configuration path (*--config_path*), pre-trained model path (*--output_model_path*).
+In pre-training stage, we should provide information about path, model, training environment, etc.
+In terms of path information, it is usually necessary to provide the dataset path (*--dataset_path*), configuration path (*--config_path*), output model path (*--output_model_path*).
 Model information is usually placed in the configuration file (*--config_path*). The information explicitly specified in command line can overwrite the information in configuration file.
 Training environment information is usually specified by *--world_size* and *--gpu_ranks* , which are discussed in the rest of the section.
 
@@ -73,7 +73,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 The input of pre-training is specified by *--dataset_path* .
 The example of pre-training on single GPU (the ID of GPU is 3):
@@ -82,7 +82,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --config_path models/bert/base_config.json \
                     --output_model_path models/output_model.bin --gpu_ranks 3 \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 The example of pre-training on a single machine with 8 GPUs:
 ```
@@ -91,7 +91,7 @@ python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_voca
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 *--world_size* specifies the number of processes (and GPUs) used for pre-training. <br>
 *--gpu_ranks* specifies the ID for each process and GPU. The IDs are from *0* to *n-1*, where *n* is the number of processes used for pre-training.
@@ -103,7 +103,7 @@ CUDA_VISIBLE_DEVICES=1,2,3,5 python3 pretrain.py --dataset_path dataset.pt \
                                                  --output_model_path models/output_model.bin \
                                                  --world_size 4 --gpu_ranks 0 1 2 3 \
                                                  --data_processor bert \
-                                                 --embedding word_pos_seg \
+                                                 --embedding word pos seg \
                                                  --encoder transformer --mask fully_visible \
                                                  --target mlm sp
 ```
@@ -119,7 +119,7 @@ Node-0 : python3 pretrain.py --dataset_path dataset.pt --vocab_path models/googl
                              --total_steps 100000 --save_checkpoint_steps 10000 --report_steps 100 \
                              --master_ip tcp://9.73.138.133:12345 \
                              --data_processor bert \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                             --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 
 Node-1 : python3 pretrain.py --dataset_path dataset.pt --vocab_path models/google_zh_vocab.txt \
                              --config_path models/bert/base_config.json \
@@ -128,7 +128,7 @@ Node-1 : python3 pretrain.py --dataset_path dataset.pt --vocab_path models/googl
                              --total_steps 100000 \
                              --master_ip tcp://9.73.138.133:12345 \
                              --data_processor bert \
-                             --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                             --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 The IP of Node-0 is 9.73.138.133 . <br>
 *--total_steps* specifies the training steps.
@@ -204,21 +204,21 @@ In general, large model can achieve better results but lead to more resource con
 *models/bert/base_config.json* is used as configuration file in default.
 We also provide the configuration files for other pre-trained models, e.g. *models/albert/*, *models/gpt2/*, *models/t5/* .
 
-The example of doing incremental pre-training upon [BERT-large model](https://share.weiyun.com/5G90sMJ):
+The example of doing incremental pre-training upon [medium model](https://share.weiyun.com/dMmmwPdF):
 ```
 python3 pretrain.py --dataset_path dataset.pt \
                     --vocab_path models/google_zh_vocab.txt \
-                    --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
-                    --config_path models/bert/large_config.json \
+                    --pretrained_model_path models/cluecorpussmall_roberta_medium_seq512_model.bin \
+                    --config_path models/bert/medium_config.json \
                     --output_model_path models/output_model.bin \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --data_processor bert \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm sp
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm sp
 ```
 
 
 ## Word-based pre-training model
-UER-py provides word-based pre-training models. We can download [*wiki_bert_word_model.bin*](https://share.weiyun.com/5s4HVMi) and its vocabulary [*wiki_word_vocab.txt*](https://share.weiyun.com/5NWYbYn) from model zoo. <br>
+UER-py supports word-based pre-training models. We download [*wiki_bert_word_model.bin*](https://share.weiyun.com/5s4HVMi) and its vocabulary [*wiki_word_vocab.txt*](https://share.weiyun.com/5NWYbYn). <br>
 The following steps show an example of doing incremental pre-training upon *wiki_bert_word_model.bin* : <br>
 Suppose that the training corpus is *corpora/book_review.txt* . First we do segmentation and obtain *book_review_seg.txt* . *book_review_seg.txt* is of MLM target format and words are separated by space. Then we build vocabulary upon the corpus:
 ```
@@ -249,7 +249,7 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
                     --total_steps 20000 --save_checkpoint_steps 10000 --report_steps 1000 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm
 ```
 
 In addition, We can use SentencePiece to obtain word-based pre-training model：
@@ -268,6 +268,6 @@ python3 pretrain.py --dataset_path book_review_word_dataset.pt \
                     --total_steps 20000 --save_checkpoint_steps 10000 --report_steps 1000 \
                     --learning_rate 1e-4 \
                     --data_processor mlm \
-                    --embedding word_pos_seg --encoder transformer --mask fully_visible --target mlm
+                    --embedding word pos seg --encoder transformer --mask fully_visible --target mlm
 ```
 *--spm_model_path* specifies the path of sentencepiece model. *models/cluecorpussmall_spm.model* is the sentencepiece model trained on CLUECorpusSmall corpus.
