@@ -20,9 +20,9 @@ python3 inference/run_ner_infer.py --load_model_path models/ner_model.bin \
                                    --label2id_path datasets/cluener2020/label2id.json
 ```
 
-The example of fine-tuning and doing inference on CLUENER2020 dataset with [*mixed_corpus_bert_large_model.bin*](https://share.weiyun.com/5G90sMJ):
+The example of fine-tuning and doing inference on CLUENER2020 dataset with [*cluecorpussmall_roberta_wwm_large_seq512_model.bin*](https://share.weiyun.com/RYIQacMJ):
 ```
-python3 finetune/run_ner.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
+python3 finetune/run_ner.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
                             --vocab_path models/google_zh_vocab.txt \
                             --config_path models/bert/large_config.json \
                             --train_path datasets/cluener2020/train.tsv \
