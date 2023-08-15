@@ -1,7 +1,7 @@
 Here is a short summary of our solution on [CLUE NER benchmark](https://www.cluebenchmarks.com/ner.html).
 
 ### CLUENER2020
-The example of fine-tuning and doing inference on CLUENER2020 dataset with [*google_zh_model.bin*](https://share.weiyun.com/A1C49VPb):
+The example of fine-tuning and doing inference on CLUENER2020 dataset with [*google_zh_model.bin*](https://share.weiyun.com/FR4rPxc4):
 ```
 python3 finetune/run_ner.py --pretrained_model_path models/google_zh_model.bin \
                             --vocab_path models/google_zh_vocab.txt \
