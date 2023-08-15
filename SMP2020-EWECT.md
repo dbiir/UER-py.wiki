@@ -102,4 +102,4 @@ python3 scripts/run_lgb.py --train_path datasets/smp2020-ewect/usual/train.tsv \
 ```
 One can change the hyper-parameters in *scripts/run_lgb.py* . *--train_path* and *--test_path* provides the labels of train set and development set. *--train_features_path* and *--test_features_path* provides the features of train set and development set.
 
-It is a simple demonstration of the using stacked model. Nevertheless, the above operations can bring us very competitive results. More improvement will be obtained when we continue to add models with different pre-processing, pre-training, and fine-tuning strategies. One could find more details on [competition's homepage](http://39.97.118.137/).
+It is a simple demonstration of the using stacked model. Nevertheless, the above operations can bring us very competitive results. More improvement will be obtained when we continue to add models with different pre-processing, pre-training, and fine-tuning strategies. One could find more details on [competition's homepage](https://smp2020ewect.github.io/).
