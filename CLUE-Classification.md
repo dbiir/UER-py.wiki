@@ -103,12 +103,12 @@ python3 inference/run_classifier_infer.py --load_model_path models/csl_classifie
 The example of fine-tuning and doing inference on CLUEWSC2020 dataset:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
-                                    --vocab_path models/google_zh_vocab.txt \
-                                    --config_path models/bert/large_config.json \
-                                    --train_path datasets/cluewsc2020/train.tsv \
-                                    --dev_path datasets/cluewsc2020/dev.tsv \
-                                    --output_model_path models/cluewsc2020_classifier_model.bin \
-                                    --learning_rate 5e-6 --epochs_num 20 --batch_size 8
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/large_config.json \
+                                   --train_path datasets/cluewsc2020/train.tsv \
+                                   --dev_path datasets/cluewsc2020/dev.tsv \
+                                   --output_model_path models/cluewsc2020_classifier_model.bin \
+                                   --learning_rate 5e-6 --epochs_num 20 --batch_size 8
 
 python3 inference/run_classifier_infer.py --load_model_path models/cluewsc2020_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
@@ -123,12 +123,12 @@ A useful trick for CLUEWSC2020 is to use the trainset of WSC (the former version
 The example of fine-tuning and doing inference on TNEWS dataset:
 ```
 python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
-                                    --vocab_path models/google_zh_vocab.txt \
-                                    --config_path models/bert/large_config.json \
-                                    --train_path datasets/tnews/train.tsv \
-                                    --dev_path datasets/tnews/dev.tsv \
-                                    --output_model_path models/tnews_classifier_model.bin \
-                                    --epochs_num 3 --batch_size 32
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/large_config.json \
+                                   --train_path datasets/tnews/train.tsv \
+                                   --dev_path datasets/tnews/dev.tsv \
+                                   --output_model_path models/tnews_classifier_model.bin \
+                                   --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/tnews_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
