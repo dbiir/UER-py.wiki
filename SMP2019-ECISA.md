@@ -1,4 +1,4 @@
-Here is an example of doing stacking on SMP2019-ECISA dataset. More information about ensemble can be found [here](https://github.com/dbiir/UER-py/wiki/SMP2020-EWECT). One can download SMP2019-ECISA dataset from Datasets section. The example of fine-tuning (K-fold cross validation) to obtain classifiers and features on train set:
+Here is an example of doing stacking on SMP2019-ECISA dataset. More information about ensemble can be found [here](https://github.com/dbiir/UER-py/wiki/SMP2020-EWECT). One can download SMP2019-ECISA dataset from Downstream datasets section. The example of fine-tuning (K-fold cross validation) to obtain classifiers and features on train set:
 ```
 CUDA_VISIBLE_DEVICES=0,1 python3 finetune/run_classifier_cv.py --pretrained_model_path models/google_zh_model.bin \
                                                                --vocab_path models/google_zh_vocab.txt \
