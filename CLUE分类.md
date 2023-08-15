@@ -1,9 +1,9 @@
-以下是[CLUE分类任务](https://www.cluebenchmarks.com/classification.html)解决方案的简要介绍。本章节主要关注单模型。关于模型集成的更多详细信息，请参见[这里](https://github.com/dbiir/UER-py/wiki/SMP2020微博情绪分类技术评测)。
+以下是[CLUE分类任务](https://www.cluebenchmarks.com/classification.html)解决方案的简要介绍。我们提交了两个结果，单模型结果和模型集成结果。单模型结果基于[*cluecorpussmall_roberta_wwm_large_seq512_model.bin*](https://share.weiyun.com/RYIQacMJ)预训练模型。模型集成结果基于大量的模型。本章节主要关注单模型。关于模型集成的更多详细信息，请参见[这里](https://github.com/dbiir/UER-py/wiki/SMP2020微博情绪分类技术评测)。
 
 ### AFQMC
 首先做多任务学习，选择LCQMC和XNLI作为辅助任务：
 ```
-python3 finetune/run_classifier_mt.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
+python3 finetune/run_classifier_mt.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
                                       --vocab_path models/google_zh_vocab.txt \
                                       --config_path models/bert/large_config.json \
                                       --dataset_path_list datasets/afqmc/ datasets/lcqmc/ datasets/xnli/ \
@@ -33,7 +33,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/afqmc_classif
 ### CMNLI
 首先做多任务学习，选择XNLI作为辅助任务：
 ```
-python3 finetune/run_classifier_mt.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
+python3 finetune/run_classifier_mt.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
                                       --vocab_path models/google_zh_vocab.txt \
                                       --config_path models/bert/large_config.json \
                                       --dataset_path_list datasets/cmnli/ datasets/xnli/ \
@@ -63,7 +63,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/cmnli_classif
 ### IFLYTEK
 在IFLYTEK数据集上做微调和预测示例：
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/large_config.json \
                                    --train_path datasets/iflytek/train.tsv \
@@ -83,7 +83,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/iflytek_class
 中国科学文献任务判断给定的关键词是否是论文的真实关键词。在CSL上取得好结果的关键是使用特殊符号来分割关键词。我们发现CSL中的伪造的关键词通常很短，而特殊符号可以明确告知模型关键词的长度。
 在CSL数据集上做微调和预测的示例：
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
                                    --vocab_path models/google_zh_vocab.txt \
                                    --config_path models/bert/large_config.json \
                                    --train_path datasets/csl/train.tsv \
@@ -99,16 +99,16 @@ python3 inference/run_classifier_infer.py --load_model_path models/csl_classifie
                                           --seq_length 384 --labels_num 2
 ```
 
-### CLUEWSC2020：
+### CLUEWSC2020
 在CLUEWSC2020数据集上做微调和预测示例：
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
-                                    --vocab_path models/google_zh_vocab.txt \
-                                    --config_path models/bert/large_config.json \
-                                    --train_path datasets/cluewsc2020/train.tsv \
-                                    --dev_path datasets/cluewsc2020/dev.tsv \
-                                    --output_model_path models/cluewsc2020_classifier_model.bin \
-                                    --learning_rate 5e-6 --epochs_num 20 --batch_size 8
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/large_config.json \
+                                   --train_path datasets/cluewsc2020/train.tsv \
+                                   --dev_path datasets/cluewsc2020/dev.tsv \
+                                   --output_model_path models/cluewsc2020_classifier_model.bin \
+                                   --learning_rate 5e-6 --epochs_num 20 --batch_size 8
 
 python3 inference/run_classifier_infer.py --load_model_path models/cluewsc2020_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
@@ -122,13 +122,13 @@ python3 inference/run_classifier_infer.py --load_model_path models/cluewsc2020_c
 ### TNEWS
 在TNEWS数据集上做微调和预测示例：
 ```
-python3 finetune/run_classifier.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
-                                    --vocab_path models/google_zh_vocab.txt \
-                                    --config_path models/bert/large_config.json \
-                                    --train_path datasets/tnews/train.tsv \
-                                    --dev_path datasets/tnews/dev.tsv \
-                                    --output_model_path models/tnews_classifier_model.bin \
-                                    --epochs_num 3 --batch_size 32
+python3 finetune/run_classifier.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
+                                   --vocab_path models/google_zh_vocab.txt \
+                                   --config_path models/bert/large_config.json \
+                                   --train_path datasets/tnews/train.tsv \
+                                   --dev_path datasets/tnews/dev.tsv \
+                                   --output_model_path models/tnews_classifier_model.bin \
+                                   --epochs_num 3 --batch_size 32
 
 python3 inference/run_classifier_infer.py --load_model_path models/tnews_classifier_model.bin \
                                           --vocab_path models/google_zh_vocab.txt \
@@ -141,7 +141,7 @@ python3 inference/run_classifier_infer.py --load_model_path models/tnews_classif
 ### OCNLI
 首先做多任务学习，选择XNLI和CMNLI作为辅助任务：
 ```
-python3 finetune/run_classifier_mt.py --pretrained_model_path models/mixed_corpus_bert_large_model.bin \
+python3 finetune/run_classifier_mt.py --pretrained_model_path models/cluecorpussmall_roberta_wwm_large_seq512_model.bin \
                                       --vocab_path models/google_zh_vocab.txt \
                                       --config_path models/bert/large_config.json \
                                       --dataset_path_list datasets/ocnli/ datasets/cmnli/ datasets/xnli/ \
