@@ -28,7 +28,7 @@ python3 finetune/run_chid.py --pretrained_model_path models/cluecorpussmall_robe
                              --train_path datasets/chid/train.json --train_answer_path datasets/chid/train_answer.json \
                              --dev_path datasets/chid/dev.json --dev_answer_path datasets/chid/dev_answer.json \
                              --output_model_path models/multichoice_model.bin \
-                             --report_steps 1000
+                             --report_steps 1000 \
                              --epochs_num 3 --batch_size 16 --seq_length 64 --max_choices_num 10
 
 python3 inference/run_chid_infer.py --load_model_path models/multichoice_model.bin \
