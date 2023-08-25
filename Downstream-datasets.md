@@ -66,12 +66,3 @@ ERNIE provides 5 Chinese datasets in its first version and use them to test ERNI
 | QNLI | https://share.weiyun.com/J7LQKCYY |
 | RTE | https://share.weiyun.com/EnGVoElX |
 | WNLI | https://share.weiyun.com/752vzwjP |
-
-<br/>
-
-## Vision dataset
-
-| Dataset | Link |
-| :----: | :----: |
-| CIFAR10 | https://share.weiyun.com/s4oS4HWN |
-| CIFAR100 | https://share.weiyun.com/7UJfHbib |
