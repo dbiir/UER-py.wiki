@@ -49,7 +49,7 @@ python3 finetune/run_classifier_grid.py --pretrained_model_path models/cluecorpu
 We can reproduce the experimental results reported [here](https://huggingface.co/uer/chinese_roberta_L-2_H-128) through above grid search script.
 
 ## Chinese RoBERTa-WWM Pre-trained Weights
-This is the set of 6 Chinese RoBERTa-WWM weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. Whole word masking (WWM) have better performance according to our experimental results. More details of these pre-trained weights are discussed [here](https://huggingface.co/uer/roberta-tiny-wwm-chinese-cluecorpussmall)
+This is the set of 7 Chinese RoBERTa-WWM weights. CLUECorpusSmall is used as training corpus. Configuration files are in *models/bert/* folder. Whole word masking (WWM) have better performance according to our experimental results. The details of xlarge pre-trained weight is discussed [here](https://huggingface.co/uer/roberta-xlarge-wwm-chinese-cluecorpussmall). The details of other pre-trained weights are discussed [here](https://huggingface.co/uer/roberta-tiny-wwm-chinese-cluecorpussmall)
 
 The pre-trained Chinese weight links of different sizes:
 
@@ -61,6 +61,7 @@ The pre-trained Chinese weight links of different sizes:
 | [**L=8/H=512 (Medium)**][roberta_wwm_medium] |
 | [**L=12/H=768 (Base)**][roberta_wwm_base] |
 | [**L=24/H=1024 (Large)**][roberta_wwm_large] |
+| [**L=36/H=1536 (Xlarge)**][roberta_wwm_xlarge] |
 
 Take the RoBERTa-WWM Tiny weight as an example, we download the RoBERTa-WWM Tiny weight through the above link and put it in *models/* folder. We can either conduct further pre-training upon it:
 ```
@@ -151,6 +152,9 @@ The link and detailed description (Huggingface model hub) of different pre-train
 
 |           Model link           |           Description link          |
 | :-----------------------:| :-----------------------:|
+| [**CLUECorpusSmall GPT-2-xlarge**][gpt2_xlarge_cluecorpussmall] | https://huggingface.co/uer/gpt2-xlarge-chinese-cluecorpussmall |
+| [**CLUECorpusSmall GPT-2-large**][gpt2_large_cluecorpussmall] | https://huggingface.co/uer/gpt2-large-chinese-cluecorpussmall |
+| [**CLUECorpusSmall GPT-2-medium**][gpt2_medium_cluecorpussmall] | https://huggingface.co/uer/gpt2-medium-chinese-cluecorpussmall |
 | [**CLUECorpusSmall GPT-2**][gpt2_cluecorpussmall] | https://huggingface.co/uer/gpt2-chinese-cluecorpussmall |
 | [**CLUECorpusSmall GPT-2-distil**][gpt2_distil_cluecorpussmall] | https://huggingface.co/uer/gpt2-distil-chinese-cluecorpussmall |
 | [**Poem GPT-2**][gpt2_poem] | https://huggingface.co/uer/gpt2-chinese-poem |
@@ -417,6 +421,7 @@ The link and detailed description of different pre-trained weights:
 [roberta_wwm_medium]:https://share.weiyun.com/6XyMKJTW
 [roberta_wwm_base]:https://share.weiyun.com/nz3OtO3X
 [roberta_wwm_large]:https://share.weiyun.com/RYIQacMJ
+[roberta_wwm_xlarge]:https://share.weiyun.com/xvrRp7ZN
 
 [word_tiny]:https://share.weiyun.com/nxl2b09i
 [word_mini]:https://share.weiyun.com/djmNJStO
@@ -424,6 +429,9 @@ The link and detailed description of different pre-trained weights:
 [word_medium]:https://share.weiyun.com/1k5zebnh
 [word_base]:https://share.weiyun.com/7HwK9DH2
 
+[gpt2_xlarge_cluecorpussmall]:https://share.weiyun.com/JxkQT31u
+[gpt2_large_cluecorpussmall]:https://share.weiyun.com/FAbcXWU6
+[gpt2_medium_cluecorpussmall]:https://share.weiyun.com/4DjCZhz2
 [gpt2_cluecorpussmall]:https://share.weiyun.com/e2HnQEvn
 [gpt2_distil_cluecorpussmall]:https://share.weiyun.com/RUrZtSrV
 [gpt2_poem]:https://share.weiyun.com/ighFGoTB
