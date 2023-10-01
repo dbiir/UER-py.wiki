@@ -218,18 +218,51 @@ python3 pretrain.py --dataset_path dataset.pt \
 
 
 ## Word-based pre-training model
-UER-py supports word-based pre-training models. We download [*wiki_bert_word_model.bin*](https://share.weiyun.com/5s4HVMi) and its vocabulary [*wiki_word_vocab.txt*](https://share.weiyun.com/5NWYbYn). <br>
-The following steps show an example of doing incremental pre-training upon *wiki_bert_word_model.bin* : <br>
+UER-py supports word-based pre-training models. We download [*cluecorpussmall_word_bert_base_seq512_model.bin*](https://share.weiyun.com/jGpvJBqQ) and its vocabulary [*cluecorpussmall_word_vocab.txt*](https://share.weiyun.com/F4AX5xjc). The model is pre-trained on CLUECorpusSmall corpus (jieba is used as word segmentation tool and words are separated by space):
+```
+python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_word_jieba_bert.txt \
+                      --tokenizer space --vocab_path models/cluecorpussmall_word_vocab.txt \
+                      --dataset_path dataset.pt \
+                      --processes_num 8 --dynamic_masking \
+                      --data_processor bert
+
+python3 pretrain.py --dataset_path dataset.pt \
+                    --tokenizer space --vocab_path models/cluecorpussmall_word_vocab.txt \
+                    --config_path models/bert/base_config.json \
+                    --output_model_path models/cluecorpussmall_word_bert_base_seq128_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --total_steps 1000000 --save_checkpoint_steps 100000 --report_steps 50000 \
+                    --learning_rate 1e-4 --batch_size 64 \
+                    --data_processor bert
+
+python3 preprocess.py --corpus_path corpora/CLUECorpusSmall_word_jieba_bert.txt \
+                      --tokenizer space --vocab_path models/cluecorpussmall_word_vocab.txt \
+                      --dataset_path dataset.pt \
+                      --processes_num 8 --dynamic_masking \
+                      --data_processor bert --seq_length 512
+
+python3 pretrain.py --dataset_path dataset.pt \
+                    --pretrained_model_path models/cluecorpussmall_word_bert_base_seq128_model.bin-1000000 \
+                    --tokenizer space --vocab_path models/cluecorpussmall_word_vocab.txt \
+                    --config_path models/bert/base_config.json \
+                    --output_model_path models/cluecorpussmall_word_bert_base_seq512_model.bin \
+                    --world_size 8 --gpu_ranks 0 1 2 3 4 5 6 7 \
+                    --total_steps 250000 --save_checkpoint_steps 50000 --report_steps 10000 \
+                    --learning_rate 5e-5 --batch_size 16 \
+                    --data_processor bert
+```
+
+The following steps show an example of doing incremental pre-training upon *cluecorpussmall_word_bert_base_seq512_model.bin* : <br>
 Suppose that the training corpus is *corpora/book_review.txt* . First we do segmentation and obtain *book_review_seg.txt* . *book_review_seg.txt* is of MLM target format and words are separated by space. Then we build vocabulary upon the corpus:
 ```
 python3 scripts/build_vocab.py --corpus_path corpora/book_review_seg.txt \
                                --output_path models/book_review_word_vocab.txt \
                                --delimiter space --workers_num 8 --min_count 5
 ```
-Then we adapt the pre-trained model *wiki_bert_word_model.bin* . Embedding layer and output layer before softmax are adapted according to the difference between the old vocabulary and the new vocabulary. The embedding of new word is randomly initialized. The adapted model is compatible with the new vocabulary:
+Then we adapt the pre-trained model *cluecorpussmall_word_bert_base_seq512_model.bin* . Embedding layer and output layer before softmax are adapted according to the difference between the old vocabulary and the new vocabulary. The embedding of new word is randomly initialized. The adapted model is compatible with the new vocabulary:
 ```
-python3 scripts/dynamic_vocab_adapter.py --old_model_path models/wiki_bert_word_model.bin \
-                                         --old_vocab_path models/wiki_word_vocab.txt \
+python3 scripts/dynamic_vocab_adapter.py --old_model_path models/cluecorpussmall_word_bert_base_seq512_model.bin \
+                                         --old_vocab_path models/cluecorpussmall_word_vocab.txt \
                                          --new_vocab_path models/book_review_word_vocab.txt \
                                          --new_model_path models/book_review_word_model.bin
 ```
