@@ -237,7 +237,7 @@ Pegasus: Taking the [pegasus-base-chinese-cluecorpussmall](https://huggingface.c
 ```
 python3 scripts/convert_pegasus_from_huggingface_to_uer.py --input_model_path pytorch_model.bin \
                                                            --output_model_path uer_pytorch_model.bin \
-                                                           --layers_num 12
+                                                           --layers_num 12 --decoder_layers_num 12
 ```
 XLM-RoBERTa: Taking the [xlm-roberta-base](https://huggingface.co/xlm-roberta-base) model in Huggingface as an example：
 ```
